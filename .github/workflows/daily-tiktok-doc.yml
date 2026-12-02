@@ -2,8 +2,10 @@ name: Daily TikTok Map Documentary (24/7 Cloud)
 
 on:
   schedule:
-    # 4:00 AM PKT (23:00 UTC), 12:00 PM PKT (07:00 UTC), 9:00 PM PKT (16:00 UTC)
-    - cron: "0 23,7,16 * * *"
+    # Off-peak minute (:47 avoids GitHub :00 top-of-hour queue delays!)
+    # Starts 3:47 AM PKT (22:47 UTC), 11:47 AM PKT (06:47 UTC), 8:47 PM PKT (15:47 UTC)
+    # -> finishes render + Zapier RSS publish right around 4:00 AM, 12:00 PM & 9:00 PM PKT
+    - cron: "47 22,6,15 * * *"
   workflow_dispatch:
     inputs:
       slug:
