@@ -192,12 +192,14 @@ def render_sfx_track(total_dur: float, cues: list, sfx_dir: Path, out_wav: Path)
     buf = np.zeros((n, 2), dtype=np.float32)
 
     file_map = {
-        "whoosh": ("sfx_whoosh.mp3", 0.52),
-        "boom": ("sfx_boom.mp3", 0.62),
-        "shutter": ("sfx_shutter.mp3", 0.48),
-        "paper": ("sfx_paper.mp3", 0.58),
-        "type": ("sfx_typewriter.mp3", 0.28),
-        "ping": ("sfx_radar.mp3", 0.42),
+        "whoosh": ("sfx_whoosh.mp3", 0.85),
+        "boom": ("sfx_boom.mp3", 0.92),
+        "shutter": ("sfx_shutter.mp3", 0.78),
+        "paper": ("sfx_paper.mp3", 0.84),
+        "type": ("sfx_typewriter.mp3", 0.62),
+        "ping": ("sfx_radar.mp3", 0.74),
+        "riser": ("sfx_riser.mp3", 0.78),
+        "glitch": ("sfx_glitch.mp3", 0.76),
     }
     cache = {}
     for kind, (fname, gain) in file_map.items():
@@ -240,11 +242,11 @@ def assemble_master_audio(act_mp3s: list, act_starts: list, bed_mp3: Path, sfx_w
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
-    # Loop seamless thriller score cleanly across full duration, sidechain-ducked smoothly under voice!
+    # Loop seamless thriller score with vocal-clarity EQ carve so music feels rich and punchy without masking narrator!
     fc_final = (
-        f"[0:a]volume=1.08[v];"
-        f"[1:a]aloop=loop=-1:size=48000*24,atrim=0:{total_dur:.2f},volume=0.28,afade=t=in:st=0:d=1.0,afade=t=out:st={total_dur-1.8:.2f}:d=1.8[b];"
-        f"[2:a]volume=0.88[s];"
+        f"[0:a]volume=1.06[v];"
+        f"[1:a]aloop=loop=-1:size=48000*24,atrim=0:{total_dur:.2f},equalizer=f=2400:t=q:w=1.4:g=-4,volume=0.38,afade=t=in:st=0:d=0.9,afade=t=out:st={total_dur-1.8:.2f}:d=1.8[b];"
+        f"[2:a]volume=1.05[s];"
         f"[v][b][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[out]"
     )
     subprocess.run([
@@ -954,16 +956,16 @@ def main():
     d1, d4, d6 = e1 - s1, e4 - s4, e6 - s6
     sfx_cues = [
         ("type", s1), ("ping", s1 + 0.35), ("shutter", s1 + 1.0),
-        ("whoosh", s1 + d1 * 0.50), ("ping", s1 + d1 * 0.50 + 1.05), ("shutter", s1 + d1 * 0.50 + 1.6),
-        ("whoosh", s2), ("type", s2), ("boom", s2 + 0.55),
-        ("type", s3), ("ping", s3 + 0.15), ("whoosh", s3 + 1.4),
-        ("shutter", s3 + 1.8), ("shutter", s3 + 2.1), ("paper", s3 + 2.4),
-        ("ping", s4), ("ping", s4 + d4 * 0.16), ("ping", s4 + d4 * 0.32),
-        ("whoosh", s4 + d4 * 0.45), ("type", s4 + d4 * 0.45),
-        ("shutter", s4 + d4 * 0.48), ("shutter", s4 + d4 * 0.67), ("shutter", s4 + d4 * 0.83),
-        ("whoosh", s5), ("boom", s5 + 0.6), ("shutter", s5 + 1.4), ("shutter", s5 + 2.0),
-        ("whoosh", s6), ("boom", s6 + 0.15), ("ping", s6 + 1.2),
-        ("shutter", s6 + d6 * 0.36), ("shutter", s6 + d6 * 0.54), ("shutter", s6 + d6 * 0.72),
+        ("whoosh", s1 + d1 * 0.48), ("ping", s1 + d1 * 0.50 + 1.05), ("shutter", s1 + d1 * 0.50 + 1.6),
+        ("riser", max(0.0, s2 - 1.5)), ("whoosh", s2), ("type", s2), ("boom", s2 + 0.55), ("glitch", s2 + 0.6),
+        ("type", s3), ("ping", s3 + 0.15), ("whoosh", s3 + 1.35),
+        ("shutter", s3 + 1.8), ("shutter", s3 + 2.1), ("paper", s3 + 2.35),
+        ("whoosh", s4), ("ping", s4 + 0.1), ("ping", s4 + d4 * 0.16), ("ping", s4 + d4 * 0.32),
+        ("whoosh", s4 + d4 * 0.44), ("type", s4 + d4 * 0.45),
+        ("shutter", s4 + d4 * 0.48), ("glitch", s4 + d4 * 0.67), ("shutter", s4 + d4 * 0.83), ("glitch", e4 - 0.75),
+        ("riser", max(0.0, s5 - 1.4)), ("whoosh", s5), ("boom", s5 + 0.55), ("glitch", s5 + 0.6), ("shutter", s5 + 1.4), ("shutter", s5 + 2.0),
+        ("riser", max(0.0, s6 - 1.4)), ("whoosh", s6), ("boom", s6 + 0.15), ("ping", s6 + 1.2),
+        ("shutter", s6 + d6 * 0.36), ("shutter", s6 + d6 * 0.54), ("glitch", s6 + d6 * 0.72),
         ("whoosh", s7), ("type", s7 + 0.1), ("shutter", s7 + 0.45),
     ]
     sfx_wav = ep_assets / "audio" / "_sfx.wav"
