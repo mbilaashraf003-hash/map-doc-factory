@@ -221,7 +221,7 @@
   },
   {
     "slug": "taiwan-microchip-monopoly",
-    "status": "pending",
+    "status": "posted",
     "title": "THE SILICON SHIELD",
     "subtitle": "HOW ONE TINY ISLAND CONTROLS 90% OF THE WORLD'S ADVANCED CHIPS.",
     "tiktok_title": "Why 90% of the World's Most Advanced Microchips Come From One Island",
@@ -563,7 +563,9 @@
         "zoom": 2.0,
         "text": "Until new foundries finish years from now, the entire modern world still rests on one island."
       }
-    ]
+    ],
+    "posted_at": "2026-12-02T12:24:10+00:00",
+    "last_video_url": "https://h.uguu.se/CbgbQAaJHsLN.mp4"
   },
   {
     "slug": "blood-gold-dubai",
