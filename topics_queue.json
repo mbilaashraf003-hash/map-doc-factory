@@ -426,6 +426,143 @@
       "taipei city skyline night",
       "server data center lights",
       "electronic circuit board macro"
+    ],
+    "acts_narration": [
+      "Almost every smartphone, artificial intelligence server, and fighter jet on Earth depends on one tiny island: Taiwan, building the chips designed in the United States.",
+      "Intelligence reports now call it the single greatest chokepoint in the global economy — a supply chain no nation on Earth can replace overnight.",
+      "Every advanced chip begins its journey across continents, starting in the Netherlands where the only company on Earth builds extreme ultraviolet lithography machines.",
+      "Two-hundred-million-dollar Dutch optics meet ultra-pure silicon chemicals from Japan, before lasers inside spotless Taiwanese foundries etch billions of transistors onto sand.",
+      "Economists warn a blockade of Taiwan could wipe out ten trillion dollars from global GDP, halting AI data centers, hospitals, and modern defense systems within weeks.",
+      "Nine in ten of the world's leading-edge processors come from this single flashpoint just one hundred miles off China's coast, with zero backup factories ready.",
+      "Until new foundries finish years from now, the entire digital world still rests on one hundred miles of water."
+    ],
+    "scenes": [
+      {
+        "kind": "map_photo",
+        "country": "Taiwan",
+        "label": "TAIWAN",
+        "lon": 121.0,
+        "lat": 23.7,
+        "zoom": 4.8,
+        "color": "red",
+        "photo_idx": 0,
+        "stat_big": "90% OF CHIPS",
+        "stat_sub": "WORLD'S MOST ADVANCED SILICON",
+        "text": "Ninety percent of the world's most advanced microchips come from one tiny island: Taiwan."
+      },
+      {
+        "kind": "map_photo",
+        "country": "United States of America",
+        "label": "UNITED STATES",
+        "lon": -98.5,
+        "lat": 39.5,
+        "zoom": 2.3,
+        "from_country": "Taiwan",
+        "from_lon": 121.0,
+        "from_lat": 23.7,
+        "color": "green",
+        "photo_idx": 1,
+        "stat_big": "SILICON VALLEY",
+        "stat_sub": "EVERY IPHONE & AI SERVER",
+        "text": "From here, they power almost every smartphone and artificial intelligence server designed in the United States."
+      },
+      {
+        "kind": "bbc",
+        "country": "",
+        "label": "",
+        "lon": 121.0,
+        "lat": 23.7,
+        "zoom": 2.6,
+        "text": "Global intelligence reports call it a single point of failure that no country on Earth can replace overnight."
+      },
+      {
+        "kind": "map_photo",
+        "country": "Netherlands",
+        "label": "NETHERLANDS",
+        "lon": 5.3,
+        "lat": 52.1,
+        "zoom": 5.5,
+        "color": "green",
+        "photo_idx": 2,
+        "stat_big": "$200 MILLION",
+        "stat_sub": "EUV LASER MACHINES",
+        "text": "The supply chain starts in the Netherlands, home to the only two-hundred-million-dollar EUV laser machines on Earth."
+      },
+      {
+        "kind": "map_photo",
+        "country": "Japan",
+        "label": "JAPAN",
+        "lon": 138.0,
+        "lat": 36.2,
+        "zoom": 4.2,
+        "from_country": "Netherlands",
+        "from_lon": 5.3,
+        "from_lat": 52.1,
+        "color": "purple",
+        "photo_idx": 5,
+        "stat_big": "ULTRA-PURE",
+        "stat_sub": "JAPANESE SILICON & CHEMICALS",
+        "text": "Next, ultra-pure silicon wafers and photo-chemicals flow in from Japan."
+      },
+      {
+        "kind": "map_photo",
+        "country": "Taiwan",
+        "label": "TAIWAN",
+        "lon": 121.0,
+        "lat": 23.7,
+        "zoom": 5.2,
+        "from_country": "Japan",
+        "from_lon": 138.0,
+        "from_lat": 36.2,
+        "color": "red",
+        "photo_idx": 3,
+        "stat_big": "3 NANOMETERS",
+        "stat_sub": "ETCHED INSIDE TAIWANESE FABS",
+        "text": "Everything converges inside spotless Taiwanese foundries, where lasers etch billions of transistors onto sand."
+      },
+      {
+        "kind": "stat_hero",
+        "country": "",
+        "label": "",
+        "lon": 95.0,
+        "lat": 30.0,
+        "zoom": 2.1,
+        "text": "Economists warn a blockade of Taiwan could wipe out ten trillion dollars from global GDP within weeks."
+      },
+      {
+        "kind": "map_photo",
+        "country": "China",
+        "label": "CHINA",
+        "lon": 108.0,
+        "lat": 32.0,
+        "zoom": 2.5,
+        "from_country": "Taiwan",
+        "from_lon": 121.0,
+        "from_lat": 23.7,
+        "color": "red",
+        "photo_idx": 4,
+        "stat_big": "100 MILES",
+        "stat_sub": "FROM MAINLAND CHINA",
+        "text": "Yet this entire digital lifeline sits barely one hundred miles off the coast of mainland China."
+      },
+      {
+        "kind": "network",
+        "country": "",
+        "label": "",
+        "lon": 95.0,
+        "lat": 30.0,
+        "zoom": 2.15,
+        "text": "Nine in ten leading-edge processors still depend on this one narrow stretch of ocean, with zero backup factories ready."
+      },
+      {
+        "kind": "finale",
+        "country": "",
+        "label": "",
+        "lon": 95.0,
+        "lat": 30.0,
+        "zoom": 2.0,
+        "text": "Until new foundries finish years from now, the entire modern world still rests on one island."
+      }
     ]
   },
   {
