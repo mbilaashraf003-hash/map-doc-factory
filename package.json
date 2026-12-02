@@ -1,0 +1,10 @@
+{
+  "name": "counterfeit-doc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx --yes hyperframes preview",
+    "lint": "npx --yes hyperframes lint",
+    "render": "npx --yes hyperframes render --fps 30 --quality high --output out/Hidden_Supply_Chain.mp4"
+  }
+}

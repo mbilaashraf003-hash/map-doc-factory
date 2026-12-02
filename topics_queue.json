@@ -1,0 +1,3357 @@
+[
+  {
+    "slug": "shadow-oil-fleet",
+    "status": "posted",
+    "title": "THE SHADOW OIL FLEET",
+    "subtitle": "HOW HUNDREDS OF GHOST TANKERS MOVE BILLIONS IN SANCTIONED CRUDE.",
+    "tiktok_title": "How 600 Ghost Tankers Move $100B in Hidden Oil Across the World",
+    "tiktok_caption": "Over 600 aging tankers switch off their GPS transponders in open water, transfer millions of barrels ship-to-ship, and erase the true origin of global oil. By the time it reaches refineries, the paper trail is gone. Would you know where your fuel really came from? #documentary #geopolitics #oil #supplychain #mapanimation #darktruth #worldnews #shipping #exposed #fyp #viral",
+    "origin": {
+      "name": "Russia",
+      "label": "RUSSIA",
+      "lon": 60.0,
+      "lat": 61.0,
+      "zoom": 1.65,
+      "card_title": "DARK FLEET",
+      "card_sub": "GPS TRANSPONDERS DISABLED"
+    },
+    "dest": {
+      "name": "India",
+      "label": "INDIA",
+      "lon": 78.5,
+      "lat": 22.0,
+      "zoom": 2.45,
+      "card_title": "REFINERY HUB",
+      "card_sub": "BLENDED & RE-EXPORTED WORLDWIDE"
+    },
+    "act2": {
+      "title": "THE BLIND SPOT",
+      "sub": "SHIP-TO-SHIP TRANSFERS IN INTERNATIONAL WATERS",
+      "badge_top": "AIS SIGNAL",
+      "badge_sub": "SWITCHED OFF"
+    },
+    "act3": {
+      "title": "THE MAIN CORRIDORS",
+      "sub": "SATELLITE TRACKING REVEALS MASSIVE OFFSHORE TRANSFERS",
+      "country_a": {
+        "name": "Russia",
+        "label": "RUSSIA",
+        "lon": 55.0,
+        "lat": 58.0
+      },
+      "country_b": {
+        "name": "India",
+        "label": "INDIA",
+        "lon": 78.5,
+        "lat": 22.0
+      },
+      "cam": {
+        "lon": 66.0,
+        "lat": 32.0,
+        "zoom": 1.55
+      },
+      "doc_title": "MARITIME DATA",
+      "doc_meta": "SATELLITE AIS · PORT RECORDS",
+      "doc_sec": "PRIMARY ROUTES",
+      "rows": [
+        {
+          "left": "BALTIC PORTS",
+          "right": "ORIGIN HUB"
+        },
+        {
+          "left": "GULF TRANSFERS",
+          "right": "RE-FLAGGED"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE ORIGIN DISAPPEARS",
+      "sub": "TANKERS CHANGE FLAGS, SHELL OWNERS AND CERTIFICATES MID-VOYAGE",
+      "hubs": [
+        {
+          "name": "Greece",
+          "label": "Greece",
+          "lon": 22.5,
+          "lat": 38.5,
+          "zoom": 14.0,
+          "color": "mint"
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "blue"
+        },
+        {
+          "name": "Singapore",
+          "label": "Singapore",
+          "lon": 103.82,
+          "lat": 1.35,
+          "zoom": 210.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 62.0,
+        "lat": 22.0,
+        "zoom": 1.75
+      },
+      "stamp1": "CRUDE ORIGIN: SANCTIONED PORT",
+      "stamp2": "SHIP-TO-SHIP BLEND · OPEN SEA",
+      "stamp3": "RE-CERTIFIED: GLOBAL MARKET"
+    },
+    "act5": {
+      "ticker_red": "MARITIME INTELLIGENCE",
+      "ticker_main": "GLOBAL SHADOW TANKER NETWORK",
+      "kicker": "ESTIMATED ANNUAL ILLICIT FLOW",
+      "big_num": "$100",
+      "big_unit": "BILLION",
+      "divider": "MOVED BY UNINSURED GHOST SHIPS",
+      "pill": "600+ VESSELS",
+      "left_stamp": "DARK AIS",
+      "left_title": "GHOST VOYAGES",
+      "left_sub": "SPOOFED SATELLITE SIGNALS",
+      "right_title": "SHELL COMPANIES",
+      "right_sub": "UNTRACEABLE OWNERSHIP"
+    },
+    "act6": {
+      "org": "IMO",
+      "org_sub": "WARNING",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "6",
+      "desc": "GLOBAL OIL TANKERS NOW OPERATE IN THE SHADOW FLEET",
+      "cam": {
+        "lon": 54.0,
+        "lat": 28.0,
+        "zoom": 1.65
+      },
+      "countries": [
+        {
+          "name": "Russia",
+          "label": "RUSSIA",
+          "lon": 55.0,
+          "lat": 57.0,
+          "ox": -45,
+          "oy": -25
+        },
+        {
+          "name": "Greece",
+          "label": "GREECE",
+          "lon": 22.5,
+          "lat": 38.5,
+          "ox": -45,
+          "oy": 35
+        },
+        {
+          "name": "Turkey",
+          "label": "TURKEY",
+          "lon": 35.0,
+          "lat": 39.0,
+          "ox": 30,
+          "oy": -25
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "UAE",
+          "lon": 54.3,
+          "lat": 24.1,
+          "ox": 35,
+          "oy": 28
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": 35,
+          "oy": -12
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": -35,
+          "oy": 40
+        }
+      ],
+      "cards": [
+        {
+          "title": "AGING HULLS",
+          "sub": "20+ YEAR OLD UNINSURED VESSELS"
+        },
+        {
+          "title": "SPILL RISK",
+          "sub": "ZERO WESTERN LIABILITY COVERAGE"
+        },
+        {
+          "title": "HIDDEN FUEL",
+          "sub": "BLENDED INTO EVERYDAY SUPPLY",
+          "stamp": "UNTRACEABLE"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE INVISIBLE OCEAN",
+      "sub": "BILLIONS IN ENERGY MOVE RIGHT PAST EVERY RADAR ON EARTH."
+    },
+    "narration": "Right now, more than six hundred aging oil tankers are crossing the world's oceans completely invisible. They are called the shadow fleet, and they move over one hundred billion dollars of sanctioned crude oil every single year. It starts at northern export terminals, where vessels load millions of barrels before sailing into international waters. Once far from shore, their captains switch off satellite tracking transponders, vanishing from global maritime radar. Off the coasts of Greece, the United Arab Emirates, and Singapore, these ghost ships pull side by side in the dark to pump crude directly into clean tankers. On paper, the cargo is blended, re-flagged under tiny island registries, and sold through layers of shell companies. By the time the refined fuel reaches major ports across Asia and Europe, its true origin has completely disappeared. Maritime agencies now warn that roughly one in six oil tankers worldwide operates inside this unregulated network, often without insurance and far past its safe lifespan. Every day, billions in hidden energy quietly power the global economy, leaving almost no trace behind.",
+    "last_built_at": "2026-12-02T12:22:52",
+    "photo_queries": [
+      "oil tanker ship ocean",
+      "oil refinery night",
+      "cargo ship sea aerial",
+      "shipping port terminal crane",
+      "ship bridge radar ocean",
+      "crude oil storage tanks"
+    ],
+    "acts_narration": [
+      "Right now, more than six hundred aging oil tankers are crossing global oceans completely invisible. They depart northern Russian terminals carrying sanctioned crude bound for massive refineries in India and Asia.",
+      "Once far from shore in international waters, their captains switch off satellite tracking transponders, completely vanishing from global maritime radar.",
+      "Satellite tracking and port records reveal massive offshore corridors linking Baltic terminals directly to shadowy gulf transfers where ships change flags mid-voyage.",
+      "Off the coasts of Greece, the United Arab Emirates, and Singapore, these ghost ships pull side by side in the dark to pump crude into clean tankers—erasing its true origin on paper forever.",
+      "Maritime intelligence estimates this hidden shadow network now moves over one hundred billion dollars of untraceable crude oil every single year across more than six hundred uninsured vessels.",
+      "International maritime agencies warn that roughly one in six oil tankers worldwide now operates inside this dark network—aging hulls sailing past Greece, Turkey, the UAE, India, and China with zero Western insurance.",
+      "Every single day, billions in hidden energy quietly slip past every radar on Earth, powering the global economy while leaving almost no trace behind."
+    ],
+    "buffer_update_id": "6b0fcdf9bedfcada80080092"
+  },
+  {
+    "slug": "taiwan-microchip-monopoly",
+    "status": "pending",
+    "title": "THE SILICON SHIELD",
+    "subtitle": "HOW ONE TINY ISLAND CONTROLS 90% OF THE WORLD'S ADVANCED CHIPS.",
+    "tiktok_title": "Why 90% of the World's Most Advanced Microchips Come From One Island",
+    "tiktok_caption": "Every iPhone, AI server, fighter jet, and data center on Earth depends on microscopic transistors etched on a single island 100 miles off China's coast. One disruption here could freeze the entire global economy overnight. #documentary #microchips #taiwan #geopolitics #technology #supplychain #mapanimation #worldnews #ai #fyp #viral",
+    "origin": {
+      "name": "Taiwan",
+      "label": "TAIWAN",
+      "lon": 121.0,
+      "lat": 23.7,
+      "zoom": 5.5,
+      "card_title": "SILICON CORE",
+      "card_sub": "3-NANOMETER LITHOGRAPHY"
+    },
+    "dest": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -96.5,
+      "lat": 38.0,
+      "zoom": 2.2,
+      "card_title": "TECH GIANTS",
+      "card_sub": "DESIGNED IN SILICON VALLEY"
+    },
+    "act2": {
+      "title": "THE CHOKEPOINT",
+      "sub": "A SINGLE SUPPLY CHAIN NO NATION CAN REPLACE OVERNIGHT",
+      "badge_top": "CRITICAL RISK",
+      "badge_sub": "SINGLE POINT"
+    },
+    "act3": {
+      "title": "THE GLOBAL CHAIN",
+      "sub": "EVERY CHIP CROSSES FOUR CONTINENTS BEFORE IT EVER POWERS ON",
+      "country_a": {
+        "name": "Netherlands",
+        "label": "NETHERLANDS",
+        "lon": 5.3,
+        "lat": 52.1
+      },
+      "country_b": {
+        "name": "Taiwan",
+        "label": "TAIWAN",
+        "lon": 121.0,
+        "lat": 23.7
+      },
+      "cam": {
+        "lon": 68.0,
+        "lat": 35.0,
+        "zoom": 1.45
+      },
+      "doc_title": "FAB INTEL",
+      "doc_meta": "SEMICONDUCTOR SUPPLY REPORT",
+      "doc_sec": "IRREPLACEABLE LINKS",
+      "rows": [
+        {
+          "left": "NETHERLANDS",
+          "right": "EUV MACHINES"
+        },
+        {
+          "left": "TAIWAN",
+          "right": "90% ADVANCED"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE PRECISION WEB",
+      "sub": "OPTICS FROM EUROPE, CHEMICALS FROM JAPAN, ETCHING IN TAIWAN",
+      "hubs": [
+        {
+          "name": "Netherlands",
+          "label": "Netherlands",
+          "lon": 5.3,
+          "lat": 52.1,
+          "zoom": 18.0,
+          "color": "mint"
+        },
+        {
+          "name": "Japan",
+          "label": "Japan",
+          "lon": 138.0,
+          "lat": 36.2,
+          "zoom": 8.5,
+          "color": "blue"
+        },
+        {
+          "name": "Taiwan",
+          "label": "Taiwan",
+          "lon": 121.0,
+          "lat": 23.7,
+          "zoom": 24.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 78.0,
+        "lat": 32.0,
+        "zoom": 1.55
+      },
+      "stamp1": "DUTCH EUV MIRRORS · $200M EACH",
+      "stamp2": "JAPANESE ULTRA-PURE SILICON",
+      "stamp3": "ASSEMBLED FOR GLOBAL AI"
+    },
+    "act5": {
+      "ticker_red": "ECONOMIC ANALYSIS",
+      "ticker_main": "GLOBAL SEMICONDUCTOR DEPENDENCY",
+      "kicker": "ESTIMATED GLOBAL SHOCK IF HALTED",
+      "big_num": "$10",
+      "big_unit": "TRILLION",
+      "divider": "IN LOST GLOBAL ECONOMIC OUTPUT",
+      "pill": "90% SHARE",
+      "left_stamp": "CRITICAL",
+      "left_title": "AI INFRASTRUCTURE",
+      "left_sub": "EVERY DATA CENTER DEPENDS ON IT",
+      "right_title": "MODERN DEFENSE",
+      "right_sub": "RADAR, JETS & SATELLITES"
+    },
+    "act6": {
+      "org": "GLOBAL",
+      "org_sub": "DEPENDENCY",
+      "stat_a": "9",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "LEADING-EDGE AI & PHONE CHIPS MADE ON ONE ISLAND",
+      "cam": {
+        "lon": 95.0,
+        "lat": 30.0,
+        "zoom": 1.55
+      },
+      "countries": [
+        {
+          "name": "Taiwan",
+          "label": "TAIWAN",
+          "lon": 121.0,
+          "lat": 23.7,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "Japan",
+          "label": "JAPAN",
+          "lon": 138.0,
+          "lat": 36.2,
+          "ox": -45,
+          "oy": -35
+        },
+        {
+          "name": "South Korea",
+          "label": "SOUTH KOREA",
+          "lon": 127.8,
+          "lat": 36.5,
+          "ox": -55,
+          "oy": -12
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 35.0,
+          "ox": -40,
+          "oy": -30
+        },
+        {
+          "name": "Netherlands",
+          "label": "NETHERLANDS",
+          "lon": 5.3,
+          "lat": 52.1,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Germany",
+          "label": "GERMANY",
+          "lon": 10.5,
+          "lat": 51.2,
+          "ox": 35,
+          "oy": 28
+        }
+      ],
+      "cards": [
+        {
+          "title": "ZERO BACKUP",
+          "sub": "FACTORIES TAKE 5+ YEARS TO BUILD"
+        },
+        {
+          "title": "GEOPOLITICAL FLASHPOINT",
+          "sub": "100 MILES FROM MAINLAND CHINA"
+        },
+        {
+          "title": "GLOBAL FREEZE",
+          "sub": "CARS, PHONES & HOSPITALS HALT",
+          "stamp": "HIGH RISK"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE FRAGILE FUTURE",
+      "sub": "THE ENTIRE DIGITAL WORLD RESTS ON ONE HUNDRED MILES OF WATER."
+    },
+    "narration": "Almost every smartphone, artificial intelligence server, and modern fighter jet on Earth depends on a single island barely a hundred miles wide. Over ninety percent of the world's most advanced microchips are manufactured in Taiwan, making it the single most critical chokepoint in the global economy. Yet no country can build these chips alone. The silicon journey begins in the Netherlands, where only one company on Earth produces extreme ultraviolet lithography machines costing two hundred million dollars each. Ultra-pure chemicals and wafers flow in from Japan and South Korea, while leading chip blueprints are designed in California. Everything converges inside spotless Taiwanese foundries, where lasers etch billions of transistors smaller than a human virus onto a piece of sand. Economists estimate that a prolonged blockade or conflict in the Taiwan Strait could wipe out up to ten trillion dollars from global GDP, freezing auto factories, hospitals, and cloud networks within weeks. Nine in ten of the processors driving the twenty-first century come from this one narrow stretch of ocean, proving how fragile our connected world truly is.",
+    "photo_queries": [
+      "silicon wafer microchip",
+      "semiconductor cleanroom",
+      "computer processor circuit",
+      "taipei city skyline night",
+      "server data center lights",
+      "electronic circuit board macro"
+    ]
+  },
+  {
+    "slug": "blood-gold-dubai",
+    "status": "pending",
+    "title": "THE HIDDEN GOLD TRAIL",
+    "subtitle": "HOW BILLIONS IN SMUGGLED AFRICAN GOLD VANISH INTO LEGAL MARKETS.",
+    "tiktok_title": "How $30 Billion in Smuggled Gold Disappears Through Global Hubs",
+    "tiktok_caption": "Hundreds of tons of untraceable artisanal gold leave conflict zones in suitcases every year, get melted down in major trading hubs, and emerge stamped as certified investment bullion. #documentary #gold #supplychain #geopolitics #darktruth #mapanimation #finance #exposed #worldnews #fyp #viral",
+    "origin": {
+      "name": "Sudan",
+      "label": "SUDAN",
+      "lon": 30.2,
+      "lat": 15.5,
+      "zoom": 2.8,
+      "card_title": "ARTISANAL MINES",
+      "card_sub": "UNREGULATED EXTRACTION ZONES"
+    },
+    "dest": {
+      "name": "Switzerland",
+      "label": "SWITZERLAND",
+      "lon": 8.2,
+      "lat": 46.8,
+      "zoom": 5.2,
+      "card_title": "GLOBAL REFINERIES",
+      "card_sub": "STAMPED INTO CERTIFIED BARS"
+    },
+    "act2": {
+      "title": "THE MELTING POINT",
+      "sub": "ONCE GOLD IS MELTED, ITS ORIGIN CAN NEVER BE PROVEN",
+      "badge_top": "UNTRACEABLE",
+      "badge_sub": "ILLICIT GOLD"
+    },
+    "act3": {
+      "title": "THE SMUGGLING BELT",
+      "sub": "CUSTOMS GAPS REVEAL HUNDREDS OF UNDECLARED TONS EVERY YEAR",
+      "country_a": {
+        "name": "Sudan",
+        "label": "SUDAN",
+        "lon": 30.2,
+        "lat": 15.5
+      },
+      "country_b": {
+        "name": "Mali",
+        "label": "MALI",
+        "lon": -3.9,
+        "lat": 17.5
+      },
+      "cam": {
+        "lon": 16.0,
+        "lat": 18.0,
+        "zoom": 2.1
+      },
+      "doc_title": "TRADE AUDIT",
+      "doc_meta": "EXPORT VS IMPORT DISCREPANCY",
+      "doc_sec": "TOP UNDECLARED FLOWS",
+      "rows": [
+        {
+          "left": "SAHEL BELT",
+          "right": "HAND-CARRIED"
+        },
+        {
+          "left": "GULF REFINERS",
+          "right": "RE-CAST BARS"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE ORIGIN DISAPPEARS",
+      "sub": "CONFLICT GOLD IS SMELTED AND MIXED WITH LEGAL BULLION",
+      "hubs": [
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "mint"
+        },
+        {
+          "name": "Switzerland",
+          "label": "Switzerland",
+          "lon": 8.2,
+          "lat": 46.8,
+          "zoom": 20.0,
+          "color": "blue"
+        },
+        {
+          "name": "United Kingdom",
+          "label": "United Kingdom",
+          "lon": -2.5,
+          "lat": 54.5,
+          "zoom": 10.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 32.0,
+        "lat": 28.0,
+        "zoom": 1.85
+      },
+      "stamp1": "RAW DORE · UNDECLARED ORIGIN",
+      "stamp2": "RE-SMELTED & MIXED AT HUB",
+      "stamp3": "CERTIFIED 999.9 BULLION"
+    },
+    "act5": {
+      "ticker_red": "SWISSAID REPORT",
+      "ticker_main": "UNDECLARED AFRICAN GOLD EXPORTS",
+      "kicker": "ESTIMATED ANNUAL SMUGGLED VALUE",
+      "big_num": "$30",
+      "big_unit": "BILLION",
+      "divider": "IN UNDECLARED GOLD EVERY YEAR",
+      "pill": "435+ TONS",
+      "left_stamp": "UNDECLARED",
+      "left_title": "CASH COURIERS",
+      "left_sub": "HAND-CARRIED ON COMMERCIAL FLIGHTS",
+      "right_title": "REFINERY BLEND",
+      "right_sub": "CHEMICAL FINGERPRINT ERASED"
+    },
+    "act6": {
+      "org": "AUDIT",
+      "org_sub": "FINDINGS",
+      "stat_a": "4",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "AFRICAN GOLD EXPORTS LEAVE WITHOUT OFFICIAL CUSTOMS RECORDS",
+      "cam": {
+        "lon": 24.0,
+        "lat": 16.0,
+        "zoom": 1.85
+      },
+      "countries": [
+        {
+          "name": "Sudan",
+          "label": "SUDAN",
+          "lon": 30.2,
+          "lat": 15.5,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Mali",
+          "label": "MALI",
+          "lon": -3.9,
+          "lat": 17.5,
+          "ox": -40,
+          "oy": -18
+        },
+        {
+          "name": "Ghana",
+          "label": "GHANA",
+          "lon": -1.0,
+          "lat": 7.9,
+          "ox": -40,
+          "oy": 24
+        },
+        {
+          "name": "Democratic Republic of the Congo",
+          "label": "DR CONGO",
+          "lon": 23.6,
+          "lat": -2.9,
+          "ox": 35,
+          "oy": 20
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "UAE",
+          "lon": 54.3,
+          "lat": 24.1,
+          "ox": 28,
+          "oy": -22
+        },
+        {
+          "name": "Switzerland",
+          "label": "SWITZERLAND",
+          "lon": 8.2,
+          "lat": 46.8,
+          "ox": 35,
+          "oy": -15
+        }
+      ],
+      "cards": [
+        {
+          "title": "CONFLICT FINANCE",
+          "sub": "FUNDS ARMED MILITIAS & NETWORKS"
+        },
+        {
+          "title": "ZERO TAXES",
+          "sub": "BILLIONS LOST BY PRODUCER NATIONS"
+        },
+        {
+          "title": "CLEAN STAMP",
+          "sub": "SOLD IN JEWELRY & TECH GLOBALLY",
+          "stamp": "LAUNDERED"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE SHINING ILLUSION",
+      "sub": "WHEN GOLD MELTS, THE HUMAN COST VANISHES INTO THE VAULT."
+    },
+    "narration": "Every year, more than four hundred metric tons of gold vanish from official export records across Africa, only to reappear cleanly inside global bullion vaults. Worth over thirty billion dollars annually, this hidden trade begins in remote artisanal mines across Sudan, Mali, Ghana, and the Democratic Republic of the Congo. Rather than passing through national customs, raw gold is bought with untraceable cash and carried across borders in ordinary luggage on commercial flights. Once it reaches major trading hubs in the Middle East, the metal enters high-capacity refineries. At over one thousand degrees Celsius, illicit gold is melted and blended with legal supply, permanently erasing its geological fingerprint. From there, freshly stamped nine-nine-nine-point-nine bars move seamlessly into Swiss vaults, London banks, luxury jewelry counters, and even the circuit boards of everyday electronics. Investigative trade audits show that roughly four in ten tons of African gold leave without proper declaration, starving local economies of billions while quietly funding armed groups. Once melted, the metal gleams identically, hiding every mile of the trail behind it.",
+    "photo_queries": [
+      "gold bullion bars vault",
+      "gold mining excavation",
+      "molten gold furnace",
+      "dubai skyline night",
+      "swiss bank gold bars",
+      "mining quarry aerial"
+    ]
+  },
+  {
+    "slug": "lithium-triangle-phones",
+    "status": "pending",
+    "title": "THE WHITE GOLD RUSH",
+    "subtitle": "THREE HIGH-ALTITUDE DESERTS POWERING EVERY BATTERY ON EARTH.",
+    "tiktok_title": "The Hidden Lithium Triangle Powering Every Phone and EV on Earth",
+    "tiktok_caption": "More than half of the world's lithium sits beneath three South American salt flats—yet China refines the majority before it ever reaches a Western EV or smartphone. Here is the real map behind the green energy race. #documentary #lithium #electricvehicles #geopolitics #supplychain #mapanimation #energy #worldnews #fyp #viral",
+    "origin": {
+      "name": "Chile",
+      "label": "CHILE",
+      "lon": -70.0,
+      "lat": -24.0,
+      "zoom": 2.6,
+      "card_title": "SALT FLATS",
+      "card_sub": "BRINE EVAPORATION PONDS"
+    },
+    "dest": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 104.0,
+      "lat": 34.0,
+      "zoom": 2.2,
+      "card_title": "REFINING GIANT",
+      "card_sub": "65% OF GLOBAL LITHIUM PROCESSING"
+    },
+    "act2": {
+      "title": "THE WATER COST",
+      "sub": "MILLIONS OF LITERS EVAPORATED IN THE DRIEST DESERT ON EARTH",
+      "badge_top": "DEPLETION",
+      "badge_sub": "DESERT BRINE"
+    },
+    "act3": {
+      "title": "THE TRIANGLE",
+      "sub": "CHILE, ARGENTINA AND BOLIVIA HOLD OVER HALF OF EARTH'S RESERVES",
+      "country_a": {
+        "name": "Chile",
+        "label": "CHILE",
+        "lon": -70.0,
+        "lat": -24.0
+      },
+      "country_b": {
+        "name": "Argentina",
+        "label": "ARGENTINA",
+        "lon": -65.0,
+        "lat": -32.0
+      },
+      "cam": {
+        "lon": -66.0,
+        "lat": -24.0,
+        "zoom": 2.35
+      },
+      "doc_title": "MINERAL DATA",
+      "doc_meta": "USGS GLOBAL RESERVES REPORT",
+      "doc_sec": "LITHIUM TRIANGLE",
+      "rows": [
+        {
+          "left": "SOUTH AMERICA",
+          "right": "56% RESERVES"
+        },
+        {
+          "left": "EAST ASIA",
+          "right": "65% REFINED"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE REFINING CHOKEPOINT",
+      "sub": "RAW ORE TRAVELS TEN THOUSAND MILES TO BECOME BATTERY CELLS",
+      "hubs": [
+        {
+          "name": "Bolivia",
+          "label": "Bolivia",
+          "lon": -65.0,
+          "lat": -17.0,
+          "zoom": 7.5,
+          "color": "mint"
+        },
+        {
+          "name": "Australia",
+          "label": "Australia",
+          "lon": 134.0,
+          "lat": -25.0,
+          "zoom": 3.4,
+          "color": "blue"
+        },
+        {
+          "name": "China",
+          "label": "China",
+          "lon": 104.0,
+          "lat": 34.0,
+          "zoom": 2.6,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 15.0,
+        "lat": -6.0,
+        "zoom": 1.35
+      },
+      "stamp1": "RAW BRINE · ATACAMA DESERT",
+      "stamp2": "SHIPPED ACROSS THE PACIFIC",
+      "stamp3": "REFINED BATTERY GRADE"
+    },
+    "act5": {
+      "ticker_red": "ENERGY INTELLIGENCE",
+      "ticker_main": "GLOBAL BATTERY MINERAL RACE",
+      "kicker": "PROJECTED DEMAND JUMP BY 2035",
+      "big_num": "500%",
+      "big_unit": "SURGE",
+      "divider": "IN GLOBAL LITHIUM DEMAND",
+      "pill": "CLEAN TECH",
+      "left_stamp": "MONOPOLY",
+      "left_title": "REFINING CONTROL",
+      "left_sub": "DOMINATED BY ASIAN PLANTS",
+      "right_title": "WATER SCARCITY",
+      "right_sub": "500K GALLONS PER TON"
+    },
+    "act6": {
+      "org": "IEA",
+      "org_sub": "FORECAST",
+      "stat_a": "6",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "EV BATTERIES DEPEND ON ONE REFINING CORRIDOR",
+      "cam": {
+        "lon": -66.0,
+        "lat": -22.0,
+        "zoom": 2.15
+      },
+      "countries": [
+        {
+          "name": "Chile",
+          "label": "CHILE",
+          "lon": -70.0,
+          "lat": -25.0,
+          "ox": -42,
+          "oy": -10
+        },
+        {
+          "name": "Argentina",
+          "label": "ARGENTINA",
+          "lon": -65.0,
+          "lat": -34.0,
+          "ox": 35,
+          "oy": 20
+        },
+        {
+          "name": "Bolivia",
+          "label": "BOLIVIA",
+          "lon": -65.0,
+          "lat": -17.0,
+          "ox": 38,
+          "oy": -22
+        },
+        {
+          "name": "Peru",
+          "label": "PERU",
+          "lon": -75.0,
+          "lat": -10.0,
+          "ox": -38,
+          "oy": -22
+        },
+        {
+          "name": "Brazil",
+          "label": "BRAZIL",
+          "lon": -52.0,
+          "lat": -12.0,
+          "ox": 32,
+          "oy": -15
+        },
+        {
+          "name": "Ecuador",
+          "label": "ECUADOR",
+          "lon": -78.5,
+          "lat": -1.5,
+          "ox": -38,
+          "oy": -15
+        }
+      ],
+      "cards": [
+        {
+          "title": "SALT DESERTS",
+          "sub": "EVAPORATED UNDER ANDEAN SUN"
+        },
+        {
+          "title": "STRATEGIC RACE",
+          "sub": "US & EUROPE SCRAMBLE FOR SUPPLY"
+        },
+        {
+          "title": "GREEN PARADOX",
+          "sub": "CLEAN CARS REQUIRE HEAVY MINING",
+          "stamp": "CONTESTED"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE BATTERY MAP",
+      "sub": "WHOEVER CONTROLS THE MINERALS CONTROLS THE NEXT CENTURY OF POWER."
+    },
+    "narration": "Every electric car, laptop, and smartphone in your pocket runs on a metal nicknamed white gold. More than half of Earth's known lithium reserves lie locked beneath a high-altitude region in South America known as the Lithium Triangle, spanning Chile, Argentina, and Bolivia. High in the Atacama Desert, giant pumps pull mineral-rich brine from underground aquifers into turquoise evaporation ponds that stretch for miles. Producing a single ton of battery-grade lithium can evaporate hundreds of thousands of gallons of water in one of the driest landscapes on the planet. Yet mining is only half the story. Once extracted from South America and Australia, the raw material is loaded onto cargo ships bound ten thousand miles across the Pacific to China, which controls roughly sixty-five percent of global lithium refining. With clean energy demand projected to surge five hundred percent over the next decade, six in ten electric vehicle batteries depend directly on this single refining corridor. The race away from oil hasn't ended resource geopolitics; it has simply redrawn the map.",
+    "photo_queries": [
+      "atacama salt flat lithium",
+      "electric car charging battery",
+      "desert evaporation ponds aerial",
+      "lithium mine excavation",
+      "cargo ship ocean port",
+      "solar panels desert"
+    ]
+  },
+  {
+    "slug": "undersea-internet-cables",
+    "status": "pending",
+    "title": "THE UNDERSEA SPINE",
+    "subtitle": "99% OF THE GLOBAL INTERNET TRAVELS THROUGH CABLES NO THICKER THAN A GARDEN HOSE.",
+    "tiktok_title": "The Underwater Cables That Could Shut Down the Entire Internet",
+    "tiktok_caption": "People think the internet lives in satellites and the cloud—in reality, 99% of global data and $10 trillion in daily financial transfers run through fragile fiber-optic cables resting on the ocean floor. #documentary #internet #cables #geopolitics #technology #mapanimation #redsea #worldnews #fyp #viral",
+    "origin": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -80.0,
+      "lat": 37.0,
+      "zoom": 2.2,
+      "card_title": "LANDING STATIONS",
+      "card_sub": "TRANSATLANTIC FIBER TRUNKS"
+    },
+    "dest": {
+      "name": "United Kingdom",
+      "label": "UK",
+      "lon": -2.5,
+      "lat": 54.0,
+      "zoom": 4.2,
+      "card_title": "EUROPE GATEWAY",
+      "card_sub": "TRILLIONS IN DAILY TRANSFERS"
+    },
+    "act2": {
+      "title": "THE FRAGILE FLOOR",
+      "sub": "A SINGLE DRAGGED ANCHOR CAN SEVER CONTINENTS",
+      "badge_top": "CABLE CUT",
+      "badge_sub": "SIGNAL LOST"
+    },
+    "act3": {
+      "title": "THE BOTTLENECKS",
+      "sub": "SEVEN HUNDRED MILLION USERS DEPEND ON ONE NARROW SEA",
+      "country_a": {
+        "name": "Egypt",
+        "label": "EGYPT",
+        "lon": 30.8,
+        "lat": 26.8
+      },
+      "country_b": {
+        "name": "Saudi Arabia",
+        "label": "SAUDI ARABIA",
+        "lon": 45.0,
+        "lat": 24.0
+      },
+      "cam": {
+        "lon": 38.0,
+        "lat": 22.0,
+        "zoom": 2.4
+      },
+      "doc_title": "NETWORK MAP",
+      "doc_meta": "SUBMARINE FIBER INFRASTRUCTURE",
+      "doc_sec": "CRITICAL CHOKEPOINTS",
+      "rows": [
+        {
+          "left": "RED SEA",
+          "right": "17% GLOBAL TRAFFIC"
+        },
+        {
+          "left": "MALACCA",
+          "right": "ASIA BACKBONE"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE DIGITAL ARTERIES",
+      "sub": "ONLY A HANDFUL OF REPAIR SHIPS EXIST WORLDWIDE",
+      "hubs": [
+        {
+          "name": "United Kingdom",
+          "label": "United Kingdom",
+          "lon": -2.5,
+          "lat": 54.0,
+          "zoom": 9.5,
+          "color": "mint"
+        },
+        {
+          "name": "Egypt",
+          "label": "Egypt",
+          "lon": 30.8,
+          "lat": 26.8,
+          "zoom": 8.0,
+          "color": "blue"
+        },
+        {
+          "name": "Singapore",
+          "label": "Singapore",
+          "lon": 103.82,
+          "lat": 1.35,
+          "zoom": 210.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 50.0,
+        "lat": 26.0,
+        "zoom": 1.6
+      },
+      "stamp1": "550+ SUBSEA FIBER LINES",
+      "stamp2": "200+ FAULTS EVERY YEAR",
+      "stamp3": "GLOBAL CLOUD VULNERABLE"
+    },
+    "act5": {
+      "ticker_red": "TELECOM SECURITY",
+      "ticker_main": "DAILY FINANCIAL FLOWS UNDERSEA",
+      "kicker": "DAILY BANKING DATA THROUGH CABLES",
+      "big_num": "$10",
+      "big_unit": "TRILLION",
+      "divider": "IN DAILY FINANCIAL TRANSACTIONS",
+      "pill": "99% TRAFFIC",
+      "left_stamp": "VULNERABLE",
+      "left_title": "SHALLOW SEAS",
+      "left_sub": "EXPOSED TO ANCHORS & SABOTAGE",
+      "right_title": "SATELLITE MYTH",
+      "right_sub": "SPACE CARRIES LESS THAN 1%"
+    },
+    "act6": {
+      "org": "SUBSEA",
+      "org_sub": "NETWORK",
+      "stat_a": "99",
+      "stat_mid": "OF",
+      "stat_b": "100",
+      "desc": "INTERCONTINENTAL DATA PACKETS TRAVEL ON THE OCEAN FLOOR",
+      "cam": {
+        "lon": 48.0,
+        "lat": 22.0,
+        "zoom": 1.75
+      },
+      "countries": [
+        {
+          "name": "Egypt",
+          "label": "EGYPT",
+          "lon": 30.8,
+          "lat": 26.8,
+          "ox": -42,
+          "oy": -22
+        },
+        {
+          "name": "Saudi Arabia",
+          "label": "SAUDI ARABIA",
+          "lon": 45.0,
+          "lat": 24.0,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Oman",
+          "label": "OMAN",
+          "lon": 56.0,
+          "lat": 21.0,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": 35,
+          "oy": -12
+        },
+        {
+          "name": "United Kingdom",
+          "label": "UK",
+          "lon": -2.5,
+          "lat": 54.0,
+          "ox": -38,
+          "oy": -20
+        },
+        {
+          "name": "France",
+          "label": "FRANCE",
+          "lon": 2.2,
+          "lat": 46.2,
+          "ox": 32,
+          "oy": 22
+        }
+      ],
+      "cards": [
+        {
+          "title": "GARDEN-HOSE THIN",
+          "sub": "HAIR-THIN GLASS FIBERS INSIDE"
+        },
+        {
+          "title": "RED SEA RISKS",
+          "sub": "SEVERED CABLES SLOWED ASIA BY 25%"
+        },
+        {
+          "title": "NO INSTANT FIX",
+          "sub": "DEEP REPAIRS CAN TAKE WEEKS",
+          "stamp": "CRITICAL"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE INVISIBLE WIRE",
+      "sub": "THE CLOUD DOES NOT FLOAT IN THE SKY—IT RESTS IN THE DARKNESS BELOW."
+    },
+    "narration": "We call it the cloud, yet ninety-nine percent of the global internet does not travel through space at all. It pulses as beams of laser light inside more than five hundred fiber-optic cables lying exposed along the ocean floor, most no thicker than a garden hose. Every single day, these hidden lines carry over ten trillion dollars in banking transfers, military communications, and streaming traffic between North America, Europe, and Asia. Satellites handle less than one percent of intercontinental volume. The greatest danger lies where dozens of cables squeeze through narrow shallow waterways like the Red Sea, Egypt's Suez corridor, and the Strait of Malacca. More than two hundred faults happen each year from fishing trawlers, dragged ship anchors, and suspected subsea sabotage. When just three cables were severed in the Red Sea, internet traffic between Europe and Asia slowed by a quarter almost instantly, forcing specialized repair ships to locate broken glass fibers miles underwater. Our entire modern world depends on fragile glass threads resting silently in pitch-black water.",
+    "photo_queries": [
+      "fiber optic cables glowing",
+      "submarine cable ship ocean",
+      "suez canal ship aerial",
+      "server room network cables",
+      "deep ocean dark water",
+      "telecommunications satellite dish"
+    ]
+  },
+  {
+    "slug": "cobalt-congo-batteries",
+    "status": "pending",
+    "title": "THE COBALT ENGINE",
+    "subtitle": "HOW 70% OF A CRITICAL TECH METAL COMES FROM ONE REGION.",
+    "tiktok_title": "Why 70% of the World's Cobalt Comes From One Country",
+    "tiktok_caption": "Without cobalt, lithium batteries overheat and fail. Over 70% of the planet's supply is dug from southern DR Congo, trucked across borders, and shipped to Asian refineries before landing inside phones and EVs worldwide. #documentary #cobalt #congo #technology #supplychain #geopolitics #mapanimation #worldnews #fyp #viral",
+    "origin": {
+      "name": "Democratic Republic of the Congo",
+      "label": "DR CONGO",
+      "lon": 23.6,
+      "lat": -2.9,
+      "zoom": 2.8,
+      "card_title": "KATANGA BELT",
+      "card_sub": "70% OF GLOBAL COBALT SUPPLY"
+    },
+    "dest": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 104.0,
+      "lat": 34.0,
+      "zoom": 2.2,
+      "card_title": "BATTERY REFINERS",
+      "card_sub": "75% OF GLOBAL COBALT PROCESSING"
+    },
+    "act2": {
+      "title": "THE HUMAN COST",
+      "sub": "HAND-DUG TUNNELS MIXED INTO INDUSTRIAL SUPPLY CHAINS",
+      "badge_top": "UNREGULATED",
+      "badge_sub": "ARTISANAL ORE"
+    },
+    "act3": {
+      "title": "THE EXPORT ROAD",
+      "sub": "TRUCKED THOUSANDS OF MILES TO SOUTHERN AFRICAN PORTS",
+      "country_a": {
+        "name": "Democratic Republic of the Congo",
+        "label": "DR CONGO",
+        "lon": 23.6,
+        "lat": -2.9
+      },
+      "country_b": {
+        "name": "South Africa",
+        "label": "SOUTH AFRICA",
+        "lon": 24.0,
+        "lat": -29.0
+      },
+      "cam": {
+        "lon": 24.0,
+        "lat": -16.0,
+        "zoom": 2.25
+      },
+      "doc_title": "SUPPLY AUDIT",
+      "doc_meta": "GLOBAL COBALT CONCENTRATION",
+      "doc_sec": "DOMINANT SHARE",
+      "rows": [
+        {
+          "left": "DR CONGO",
+          "right": "70% MINED"
+        },
+        {
+          "left": "CHINA",
+          "right": "75% REFINED"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE TRACE VANISHES",
+      "sub": "DEPOTS BLEND HAND-MINED BAGS WITH INDUSTRIAL ORE",
+      "hubs": [
+        {
+          "name": "South Africa",
+          "label": "South Africa",
+          "lon": 24.0,
+          "lat": -29.0,
+          "zoom": 4.8,
+          "color": "mint"
+        },
+        {
+          "name": "China",
+          "label": "China",
+          "lon": 104.0,
+          "lat": 34.0,
+          "zoom": 2.6,
+          "color": "blue"
+        },
+        {
+          "name": "South Korea",
+          "label": "South Korea",
+          "lon": 127.8,
+          "lat": 36.5,
+          "zoom": 10.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 68.0,
+        "lat": 6.0,
+        "zoom": 1.45
+      },
+      "stamp1": "MIXED ORE · KATANGA DEPOTS",
+      "stamp2": "SHIPPED FROM DURBAN PORT",
+      "stamp3": "INSIDE GLOBAL BATTERIES"
+    },
+    "act5": {
+      "ticker_red": "MINERAL INTELLIGENCE",
+      "ticker_main": "GLOBAL COBALT MARKET CONCENTRATION",
+      "kicker": "SHARE OF WORLD COBALT FROM ONE NATION",
+      "big_num": "70%",
+      "big_unit": "SUPPLY",
+      "divider": "MINED IN SOUTHERN DR CONGO",
+      "pill": "HIGH RISK",
+      "left_stamp": "BLENDED",
+      "left_title": "UNTRACEABLE BAGS",
+      "left_sub": "MIXED BEFORE EXPORT",
+      "right_title": "TECH DEMAND",
+      "right_sub": "PHONES, LAPTOPS & EVS"
+    },
+    "act6": {
+      "org": "GLOBAL",
+      "org_sub": "SUPPLY RISK",
+      "stat_a": "7",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "RECHARGEABLE BATTERIES RELY ON ONE AFRICAN MINERAL BELT",
+      "cam": {
+        "lon": 48.0,
+        "lat": 4.0,
+        "zoom": 1.55
+      },
+      "countries": [
+        {
+          "name": "Democratic Republic of the Congo",
+          "label": "DR CONGO",
+          "lon": 23.6,
+          "lat": -2.9,
+          "ox": -40,
+          "oy": -22
+        },
+        {
+          "name": "South Africa",
+          "label": "SOUTH AFRICA",
+          "lon": 24.0,
+          "lat": -29.0,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": -35,
+          "oy": -25
+        },
+        {
+          "name": "South Korea",
+          "label": "SOUTH KOREA",
+          "lon": 127.8,
+          "lat": 36.5,
+          "ox": -45,
+          "oy": 30
+        },
+        {
+          "name": "Japan",
+          "label": "JAPAN",
+          "lon": 138.0,
+          "lat": 36.2,
+          "ox": -40,
+          "oy": -30
+        },
+        {
+          "name": "Germany",
+          "label": "GERMANY",
+          "lon": 10.5,
+          "lat": 51.2,
+          "ox": 32,
+          "oy": -15
+        }
+      ],
+      "cards": [
+        {
+          "title": "BOTTLENECK",
+          "sub": "UNMATCHED GEOLOGICAL CONCENTRATION"
+        },
+        {
+          "title": "AUDIT GAPS",
+          "sub": "DIFFICULT TO SEPARATE SOURCES"
+        },
+        {
+          "title": "BATTERY SHIFT",
+          "sub": "COMPANIES RUSH FOR ALTERNATIVES",
+          "stamp": "CRITICAL"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE HIDDEN CHARGE",
+      "sub": "EVERY FULL BATTERY CARRIES A JOURNEY HALFWAY AROUND THE PLANET."
+    },
+    "narration": "Look at the battery percentage on your screen right now. Chances are, the metal keeping it from overheating came from one narrow belt of earth in central Africa. Over seventy percent of the world's cobalt is mined in the Democratic Republic of the Congo, a concentration unmatched by almost any other resource on the planet. While massive industrial sites produce the majority, tens of thousands of informal diggers work hand-dug pits nearby, selling sacks of ore to local trading depots where legal and unregulated material often gets blended together. From there, convoys of heavy trucks haul cobalt hydroxide thousands of miles south to ports in South Africa, before container ships carry it across the Indian Ocean to China, which refines roughly three quarters of the world's supply. Battery makers in South Korea, Japan, and Europe then assemble those refined chemicals into cells powering smartphones, laptops, and electric vehicles. Seven in ten tons trace back to one single region, exposing just how tightly our modern gadgets are tied to one corner of the map.",
+    "photo_queries": [
+      "mining pit excavation africa",
+      "cargo truck mining road",
+      "lithium battery cells factory",
+      "shipping port containers cranes",
+      "smartphone electronics circuit",
+      "industrial refinery plant"
+    ]
+  },
+  {
+    "slug": "strait-of-hormuz-oil",
+    "status": "pending",
+    "title": "THE TWENTY-ONE MILE GATE",
+    "subtitle": "HOW ONE NARROW STRAIT CONTROLS A FIFTH OF THE WORLD'S OIL.",
+    "tiktok_title": "Why One 21-Mile Strait Controls 20% of the World's Oil Supply",
+    "tiktok_caption": "At its narrowest point, the Strait of Hormuz is just 21 miles wide—yet 20 million barrels of oil squeeze through it every single day. If it ever closes, global fuel prices shock within hours. #documentary #geopolitics #oil #hormuz #middleeast #mapanimation #worldnews #economy #fyp #viral",
+    "origin": {
+      "name": "Iran",
+      "label": "IRAN",
+      "lon": 53.7,
+      "lat": 32.4,
+      "zoom": 3.0,
+      "card_title": "NORTHERN SHORE",
+      "card_sub": "21-MILE SHIPPING CORRIDOR"
+    },
+    "dest": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 104.0,
+      "lat": 34.0,
+      "zoom": 2.2,
+      "card_title": "ASIAN BUYERS",
+      "card_sub": "80%+ OF HORMUZ CRUDE GOES EAST"
+    },
+    "act2": {
+      "title": "THE SHIPPING LANE",
+      "sub": "TWO MILES WIDE IN EACH DIRECTION FOR SUPERTANKERS",
+      "badge_top": "CHOKEPOINT",
+      "badge_sub": "2 MILES WIDE"
+    },
+    "act3": {
+      "title": "THE ENERGY CORRIDOR",
+      "sub": "SAUDI ARABIA, IRAQ, UAE, QATAR AND KUWAIT ALL EXIT HERE",
+      "country_a": {
+        "name": "Saudi Arabia",
+        "label": "SAUDI ARABIA",
+        "lon": 45.0,
+        "lat": 24.0
+      },
+      "country_b": {
+        "name": "Iran",
+        "label": "IRAN",
+        "lon": 53.7,
+        "lat": 32.4
+      },
+      "cam": {
+        "lon": 52.0,
+        "lat": 26.5,
+        "zoom": 3.2
+      },
+      "doc_title": "ENERGY DATA",
+      "doc_meta": "US EIA MARITIME CHOKEPOINTS",
+      "doc_sec": "DAILY TRANSIT VOLUME",
+      "rows": [
+        {
+          "left": "CRUDE OIL",
+          "right": "20M BARRELS/DAY"
+        },
+        {
+          "left": "LIQUEFIED GAS",
+          "right": "20% WORLD LNG"
+        }
+      ]
+    },
+    "act4": {
+      "title": "NO EASY BYPASS",
+      "sub": "PIPELINES CAN ONLY DIVERT A FRACTION OF GULF EXPORTS",
+      "hubs": [
+        {
+          "name": "Oman",
+          "label": "Oman",
+          "lon": 56.0,
+          "lat": 21.0,
+          "zoom": 8.0,
+          "color": "mint"
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "blue"
+        },
+        {
+          "name": "India",
+          "label": "India",
+          "lon": 78.5,
+          "lat": 22.0,
+          "zoom": 3.2,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 62.0,
+        "lat": 24.0,
+        "zoom": 2.1
+      },
+      "stamp1": "PERSIAN GULF LOADING TERMINALS",
+      "stamp2": "21-MILE MARITIME BOTTLENECK",
+      "stamp3": "BOUND FOR ASIA & EUROPE"
+    },
+    "act5": {
+      "ticker_red": "ENERGY SECURITY",
+      "ticker_main": "STRAIT OF HORMUZ GLOBAL EXPOSURE",
+      "kicker": "DAILY OIL FLOW THROUGH ONE GATE",
+      "big_num": "20M",
+      "big_unit": "BARRELS",
+      "divider": "EVERY SINGLE DAY OF THE YEAR",
+      "pill": "20% OF EARTH",
+      "left_stamp": "CRITICAL",
+      "left_title": "SHIPPING LANES",
+      "left_sub": "ONLY TWO MILES WIDE EACH WAY",
+      "right_title": "PRICE SHOCK",
+      "right_sub": "INSTANT GLOBAL INFLATION"
+    },
+    "act6": {
+      "org": "EIA",
+      "org_sub": "CHOKEPOINT",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "5",
+      "desc": "BARRELS OF OIL CONSUMED ON EARTH PASSES THIS STRAIT",
+      "cam": {
+        "lon": 68.0,
+        "lat": 26.0,
+        "zoom": 1.75
+      },
+      "countries": [
+        {
+          "name": "Iran",
+          "label": "IRAN",
+          "lon": 53.7,
+          "lat": 32.4,
+          "ox": -35,
+          "oy": -28
+        },
+        {
+          "name": "Saudi Arabia",
+          "label": "SAUDI ARABIA",
+          "lon": 45.0,
+          "lat": 24.0,
+          "ox": -42,
+          "oy": 24
+        },
+        {
+          "name": "Oman",
+          "label": "OMAN",
+          "lon": 56.0,
+          "lat": 21.0,
+          "ox": 35,
+          "oy": 28
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": 35,
+          "oy": 20
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": -35,
+          "oy": -25
+        },
+        {
+          "name": "Japan",
+          "label": "JAPAN",
+          "lon": 138.0,
+          "lat": 36.2,
+          "ox": -45,
+          "oy": 24
+        }
+      ],
+      "cards": [
+        {
+          "title": "80% TO ASIA",
+          "sub": "CHINA, INDIA, JAPAN & KOREA RELY ON IT"
+        },
+        {
+          "title": "LNG SHOCK",
+          "sub": "ONE-FIFTH OF GLOBAL GAS EXITS HERE"
+        },
+        {
+          "title": "INSTANT SPIKE",
+          "sub": "INSURANCE & FUEL JUMP OVERNIGHT",
+          "stamp": "FLASHPOINT"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE NARROWEST LINE",
+      "sub": "TWENTY-ONE MILES OF SEA WATER THAT DECIDE THE COST OF LIVING WORLDWIDE."
+    },
+    "narration": "At its narrowest point, the Strait of Hormuz is barely twenty-one miles wide, with actual shipping lanes only two miles across in each direction. Yet every single day, twenty million barrels of petroleum and one-fifth of the world's liquefied natural gas must squeeze through this single corridor between Iran and Oman. Almost the entire energy output of Saudi Arabia, Iraq, Kuwait, Qatar, and the United Arab Emirates depends on this narrow passage to reach open ocean. Although overland pipelines have been built to bypass the strait, they can only carry a small fraction of daily volume. More than eighty percent of the crude exiting Hormuz sails directly east to fuel factories and power grids in China, India, Japan, and South Korea. That means one in every five barrels of oil burned anywhere on Earth travels through this single chokepoint. Whenever tensions flare or a single tanker is seized, maritime insurance rates soar and fuel prices ripple from Tokyo to New York within hours.",
+    "photo_queries": [
+      "oil tanker persian gulf",
+      "oil refinery industrial night",
+      "cargo ship strait ocean",
+      "oil pipeline desert",
+      "petroleum terminal port",
+      "gas station fuel pumps"
+    ]
+  },
+  {
+    "slug": "stolen-cars-ocean-trade",
+    "status": "pending",
+    "title": "THE VANISHING CARS",
+    "subtitle": "HOW STOLEN NORTH AMERICAN SUVS APPEAR OVERSEAS IN LESS THAN A WEEK.",
+    "tiktok_title": "How Stolen SUVs From Canada and the US Vanish Across Oceans in Days",
+    "tiktok_caption": "GPS trackers left inside stolen SUVs keep pinging from shipping containers—straight from North American driveways to ports in West Africa and the Middle East within weeks. #documentary #crime #supplychain #geopolitics #mapanimation #canada #usa #darktruth #worldnews #fyp #viral",
+    "origin": {
+      "name": "Canada",
+      "label": "CANADA",
+      "lon": -79.4,
+      "lat": 45.5,
+      "zoom": 2.4,
+      "card_title": "PORT OF MONTREAL",
+      "card_sub": "THOUSANDS OF CONTAINERS DAILY"
+    },
+    "dest": {
+      "name": "Ghana",
+      "label": "GHANA",
+      "lon": -1.0,
+      "lat": 7.9,
+      "zoom": 3.5,
+      "card_title": "OVERSEAS LOTS",
+      "card_sub": "RESOLD WITH NEW DOCUMENTS"
+    },
+    "act2": {
+      "title": "SIXTY SECONDS",
+      "sub": "RELAY HACKERS CLONE KEYLESS FOBS WITHOUT BREAKING A WINDOW",
+      "badge_top": "STOLEN SUV",
+      "badge_sub": "PORT BOUND"
+    },
+    "act3": {
+      "title": "THE EXPORT PIPELINE",
+      "sub": "ONLY A TINY FRACTION OF OUTBOUND CONTAINERS ARE PHYSICALLY INSPECTED",
+      "country_a": {
+        "name": "Canada",
+        "label": "CANADA",
+        "lon": -79.4,
+        "lat": 48.0
+      },
+      "country_b": {
+        "name": "United States of America",
+        "label": "USA",
+        "lon": -84.0,
+        "lat": 38.0
+      },
+      "cam": {
+        "lon": -82.0,
+        "lat": 42.0,
+        "zoom": 2.2
+      },
+      "doc_title": "INTERPOL DATA",
+      "doc_meta": "CROSS-BORDER VEHICLE THEFT",
+      "doc_sec": "EXPORT HOTSPOTS",
+      "rows": [
+        {
+          "left": "NORTH AMERICA",
+          "right": "HIGH-END SUVS"
+        },
+        {
+          "left": "SEA CONTAINERS",
+          "right": "UNDER 1% CHECKED"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE VIN DISAPPEARS",
+      "sub": "SEALED INSIDE CONTAINERS LABELED HOUSEHOLD GOODS",
+      "hubs": [
+        {
+          "name": "Canada",
+          "label": "Canada",
+          "lon": -73.6,
+          "lat": 45.5,
+          "zoom": 4.2,
+          "color": "mint"
+        },
+        {
+          "name": "Ghana",
+          "label": "Ghana",
+          "lon": -1.0,
+          "lat": 7.9,
+          "zoom": 11.0,
+          "color": "blue"
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": -15.0,
+        "lat": 26.0,
+        "zoom": 1.45
+      },
+      "stamp1": "DECLARED: HOUSEHOLD GOODS",
+      "stamp2": "SEALED AT MARITIME PORT",
+      "stamp3": "SOLD OVERSEAS FOR DOUBLE"
+    },
+    "act5": {
+      "ticker_red": "INSURANCE BUREAU DATA",
+      "ticker_main": "TRANSNATIONAL AUTO THEFT RING",
+      "kicker": "ANNUAL STOLEN VEHICLE CLAIMS IN CANADA ALONE",
+      "big_num": "$1.5",
+      "big_unit": "BILLION",
+      "divider": "IN ORGANIZED EXPORT AUTO THEFT",
+      "pill": "1 EVERY 5 MIN",
+      "left_stamp": "TRACKED",
+      "left_title": "AIRTAG TRAILS",
+      "left_sub": "OWNERS WATCH CARS CROSS OCEANS",
+      "right_title": "DOUBLE PROFIT",
+      "right_sub": "LUXURY SUVS FETCH PREMIUM PRICES"
+    },
+    "act6": {
+      "org": "INTERPOL",
+      "org_sub": "ALERT",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "100",
+      "desc": "OUTBOUND SHIPPING CONTAINERS GET PHYSICALLY OPENED AT PORT",
+      "cam": {
+        "lon": -12.0,
+        "lat": 24.0,
+        "zoom": 1.45
+      },
+      "countries": [
+        {
+          "name": "Canada",
+          "label": "CANADA",
+          "lon": -79.4,
+          "lat": 48.0,
+          "ox": -30,
+          "oy": -28
+        },
+        {
+          "name": "United States of America",
+          "label": "USA",
+          "lon": -84.0,
+          "lat": 37.0,
+          "ox": -35,
+          "oy": 24
+        },
+        {
+          "name": "Ghana",
+          "label": "GHANA",
+          "lon": -1.0,
+          "lat": 7.9,
+          "ox": -38,
+          "oy": 26
+        },
+        {
+          "name": "Nigeria",
+          "label": "NIGERIA",
+          "lon": 8.6,
+          "lat": 9.0,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "UAE",
+          "lon": 54.3,
+          "lat": 24.1,
+          "ox": -35,
+          "oy": -26
+        },
+        {
+          "name": "United Kingdom",
+          "label": "UK",
+          "lon": -2.5,
+          "lat": 54.0,
+          "ox": 32,
+          "oy": -15
+        }
+      ],
+      "cards": [
+        {
+          "title": "60-SECOND HACK",
+          "sub": "KEYLESS SIGNAL RELAY DEVICES"
+        },
+        {
+          "title": "PORT OVERLOAD",
+          "sub": "MILLIONS OF BOXES EXIT YEARLY"
+        },
+        {
+          "title": "NEW IDENTITY",
+          "sub": "CLONED VINS & FAKE PAPERWORK",
+          "stamp": "EXPORTED"
+        }
+      ]
+    },
+    "act7": {
+      "title": "GONE BY SUNRISE",
+      "sub": "BY THE TIME POLICE TAKE A REPORT, THE CAR IS ALREADY AT SEA."
+    },
+    "narration": "Every five minutes, a vehicle is stolen in Canada, and hundreds of thousands more vanish across the United States each year. But most high-end SUVs are never chopped up locally. Instead, organized syndicates use cheap electronic relay devices to clone keyless entry signals in under sixty seconds, driving cars straight to hidden cooling-off lots while they check for GPS trackers. Within forty-eight hours, the vehicles are packed tightly inside steel shipping containers falsely labeled as household furniture and trucked into massive ports like Montreal, Newark, and Savannah. Because border agencies can physically inspect less than one in a hundred outbound containers, the ships sail almost uninterrupted across the Atlantic. Weeks later, stunned owners tracking hidden AirTags watch their stolen cars ping live from open-air dealerships in Ghana, Nigeria, and the United Arab Emirates, where luxury SUVs sell for up to double their North American value. Generating over one point five billion dollars in annual claims in Canada alone, modern car theft has become a seamless global export industry.",
+    "photo_queries": [
+      "shipping container port crane",
+      "luxury suv dark street",
+      "cargo ship containers sea",
+      "car dealership lot outdoor",
+      "port terminal aerial night",
+      "customs inspection container"
+    ]
+  },
+  {
+    "slug": "illegal-sand-mining",
+    "status": "pending",
+    "title": "THE SAND MAFIA",
+    "subtitle": "WHY THE WORLD IS RUNNING OUT OF THE ONE RESOURCE WE NEVER THINK ABOUT.",
+    "tiktok_title": "Why Sand Mafias Are Smuggling Billions of Tons Across Borders",
+    "tiktok_caption": "Desert sand is too smooth to make concrete—modern cities need angular river and seabed sand. As skyscrapers boom, illegal dredgers are erasing entire islands and rivers overnight. #documentary #sand #cities #geopolitics #supplychain #mapanimation #environment #darktruth #worldnews #fyp #viral",
+    "origin": {
+      "name": "Cambodia",
+      "label": "CAMBODIA",
+      "lon": 105.0,
+      "lat": 12.6,
+      "zoom": 4.2,
+      "card_title": "RIVER DREDGERS",
+      "card_sub": "STRIPPING ESTUARIES AT NIGHT"
+    },
+    "dest": {
+      "name": "Singapore",
+      "label": "SINGAPORE",
+      "lon": 103.82,
+      "lat": 1.35,
+      "zoom": 10.0,
+      "card_title": "LAND RECLAMATION",
+      "card_sub": "EXPANDED LAND AREA BY 25%"
+    },
+    "act2": {
+      "title": "THE DESERT MYTH",
+      "sub": "WIND-ROUNDED DESERT SAND CANNOT HOLD CONCRETE TOGETHER",
+      "badge_top": "ILLEGAL",
+      "badge_sub": "RIVER SAND"
+    },
+    "act3": {
+      "title": "THE VANISHING COASTS",
+      "sub": "DOZENS OF INDONESIAN ISLANDS HAVE DISAPPEARED SINCE 2005",
+      "country_a": {
+        "name": "Indonesia",
+        "label": "INDONESIA",
+        "lon": 113.9,
+        "lat": -2.0
+      },
+      "country_b": {
+        "name": "Cambodia",
+        "label": "CAMBODIA",
+        "lon": 105.0,
+        "lat": 12.6
+      },
+      "cam": {
+        "lon": 108.0,
+        "lat": 5.0,
+        "zoom": 2.4
+      },
+      "doc_title": "UN ENVIRONMENT",
+      "doc_meta": "GLOBAL AGGREGATES AUDIT",
+      "doc_sec": "LARGEST DEMAND",
+      "rows": [
+        {
+          "left": "CONSTRUCTION",
+          "right": "50B TONS/YEAR"
+        },
+        {
+          "left": "DESERT SAND",
+          "right": "UNUSABLE FOR CONCRETE"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE NIGHT BARGES",
+      "sub": "EVEN DUBAI IMPORTS CONSTRUCTION SAND FROM AUSTRALIA",
+      "hubs": [
+        {
+          "name": "Australia",
+          "label": "Australia",
+          "lon": 134.0,
+          "lat": -25.0,
+          "zoom": 3.4,
+          "color": "mint"
+        },
+        {
+          "name": "Singapore",
+          "label": "Singapore",
+          "lon": 103.82,
+          "lat": 1.35,
+          "zoom": 210.0,
+          "color": "blue"
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 95.0,
+        "lat": 4.0,
+        "zoom": 1.55
+      },
+      "stamp1": "DREDGED UNDER COVER OF NIGHT",
+      "stamp2": "TRANSFERRED TO SEA BARGES",
+      "stamp3": "POURED INTO MEGACITIES"
+    },
+    "act5": {
+      "ticker_red": "UNITED NATIONS REPORT",
+      "ticker_main": "GLOBAL SAND & GRAVEL EXTRACTION",
+      "kicker": "ANNUAL CONSUMPTION WORLDWIDE",
+      "big_num": "50",
+      "big_unit": "BILLION",
+      "divider": "TONS OF SAND USED EVERY YEAR",
+      "pill": "#2 RESOURCE",
+      "left_stamp": "DEPLETING",
+      "left_title": "2ND TO WATER",
+      "left_sub": "MOST CONSUMED NATURAL MATERIAL",
+      "right_title": "BLACK MARKET",
+      "right_sub": "ARMED RIVER DREDGING GANGS"
+    },
+    "act6": {
+      "org": "UNEP",
+      "org_sub": "WARNING",
+      "stat_a": "24",
+      "stat_mid": "PLUS",
+      "stat_b": "ISLANDS",
+      "desc": "ERASED BY COASTAL SAND DREDGING IN SOUTHEAST ASIA",
+      "cam": {
+        "lon": 96.0,
+        "lat": 12.0,
+        "zoom": 1.85
+      },
+      "countries": [
+        {
+          "name": "Indonesia",
+          "label": "INDONESIA",
+          "lon": 113.9,
+          "lat": -2.0,
+          "ox": 30,
+          "oy": 24
+        },
+        {
+          "name": "Cambodia",
+          "label": "CAMBODIA",
+          "lon": 105.0,
+          "lat": 12.6,
+          "ox": -38,
+          "oy": -20
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": -40,
+          "oy": -15
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": 32,
+          "oy": -22
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "UAE",
+          "lon": 54.3,
+          "lat": 24.1,
+          "ox": -35,
+          "oy": 24
+        },
+        {
+          "name": "Singapore",
+          "label": "SINGAPORE",
+          "lon": 103.82,
+          "lat": 1.35,
+          "ox": -35,
+          "oy": 32
+        }
+      ],
+      "cards": [
+        {
+          "title": "COLLAPSING BRIDGES",
+          "sub": "RIVERBEDS DROPPING METERS DEEP"
+        },
+        {
+          "title": "IMPORTED BY DUBAI",
+          "sub": "SAHARA SAND FAILS STRUCTURAL TESTS"
+        },
+        {
+          "title": "SILENT CRISIS",
+          "sub": "USED TWICE AS FAST AS RIVERS RENEW",
+          "stamp": "SCARCE"
+        }
+      ]
+    },
+    "act7": {
+      "title": "BUILT ON STOLEN GROUND",
+      "sub": "MODERN SKYLINES RISE WHILE ENTIRE COASTLINES QUIETLY SINK."
+    },
+    "narration": "After fresh water, the most heavily consumed natural resource on Earth isn't oil, coal, or iron—it is sand. Every year, humanity uses roughly fifty billion tons of sand and gravel to pour highways, glass towers, and concrete cities. You might wonder why deserts aren't enough. Wind-blown desert grains are too smooth and round to lock together inside concrete, forcing builders to hunt for sharp, angular sand formed by rivers and ocean currents. That is why even Dubai had to import construction sand all the way from Australia to build its tallest skyscrapers. As megacities boom across Asia, armed sand mafias now operate illegal dredgers under cover of darkness across rivers in India, Cambodia, and Indonesia, where more than two dozen small islands have literally vanished into the sea. Barges quietly ferry millions of undocumented tons to land reclamation projects, collapsing riverbanks, destroying fisheries, and undermining bridges. We are mining river sand twice as fast as nature can replace it, turning the cheapest substance on Earth into a multi-billion-dollar black market.",
+    "photo_queries": [
+      "dredger ship river sand",
+      "skyscraper construction concrete",
+      "desert sand dunes sahara",
+      "singapore skyline marina",
+      "cargo barge river aerial",
+      "coastal beach erosion"
+    ]
+  },
+  {
+    "slug": "rare-earth-monopoly",
+    "status": "pending",
+    "title": "THE RARE EARTH TRAP",
+    "subtitle": "SEVENTEEN OBSCURE ELEMENTS INSIDE EVERY JET, WIND TURBINE AND PHONE.",
+    "tiktok_title": "The Secret Rare Earth Monopoly Inside Every Fighter Jet and Phone",
+    "tiktok_caption": "They aren't actually rare in the Earth's crust—but refining them is toxic and brutal, so the West outsourced almost 90% of processing to one country. Now every defense and tech giant is racing to escape the trap. #documentary #rareearths #geopolitics #china #usa #supplychain #mapanimation #worldnews #fyp #viral",
+    "origin": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 104.0,
+      "lat": 36.0,
+      "zoom": 2.3,
+      "card_title": "BAOTOU REFINERIES",
+      "card_sub": "90% OF GLOBAL PROCESSING"
+    },
+    "dest": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -96.5,
+      "lat": 38.0,
+      "zoom": 2.2,
+      "card_title": "DEFENSE & TECH",
+      "card_sub": "900 LBS PER F-35 FIGHTER JET"
+    },
+    "act2": {
+      "title": "THE DIRTY SECRET",
+      "sub": "EVERY TON REFINED LEAVES THOUSANDS OF TONS OF TOXIC WASTE",
+      "badge_top": "MONOPOLY",
+      "badge_sub": "90% REFINED"
+    },
+    "act3": {
+      "title": "THE SHADOW MINES",
+      "sub": "HEAVY RARE EARTHS FLOW ACROSS MOUNTAINS FROM MYANMAR",
+      "country_a": {
+        "name": "Myanmar",
+        "label": "MYANMAR",
+        "lon": 96.5,
+        "lat": 21.0
+      },
+      "country_b": {
+        "name": "China",
+        "label": "CHINA",
+        "lon": 104.0,
+        "lat": 34.0
+      },
+      "cam": {
+        "lon": 101.0,
+        "lat": 27.0,
+        "zoom": 2.35
+      },
+      "doc_title": "DEFENSE AUDIT",
+      "doc_meta": "CRITICAL MINERALS REPORT",
+      "doc_sec": "PROCESSING SHARE",
+      "rows": [
+        {
+          "left": "CHINA",
+          "right": "87% REFINING"
+        },
+        {
+          "left": "MAGNETS",
+          "right": "92% SHARE"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE BOOMERANG ROUTE",
+      "sub": "EVEN AMERICAN-MINED ORE SHIPS TO ASIA TO BE SEPARATED",
+      "hubs": [
+        {
+          "name": "United States of America",
+          "label": "USA",
+          "lon": -115.5,
+          "lat": 35.5,
+          "zoom": 4.2,
+          "color": "mint"
+        },
+        {
+          "name": "Myanmar",
+          "label": "Myanmar",
+          "lon": 96.5,
+          "lat": 21.0,
+          "zoom": 8.0,
+          "color": "blue"
+        },
+        {
+          "name": "Japan",
+          "label": "Japan",
+          "lon": 138.0,
+          "lat": 36.2,
+          "zoom": 8.5,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 105.0,
+        "lat": 28.0,
+        "zoom": 1.65
+      },
+      "stamp1": "RAW CONCENTRATE · MINED WEST",
+      "stamp2": "SEPARATED IN ASIAN REFINERIES",
+      "stamp3": "PERMANENT MAGNETS EXPORTED"
+    },
+    "act5": {
+      "ticker_red": "STRATEGIC INTELLIGENCE",
+      "ticker_main": "GLOBAL PERMANENT MAGNET CONTROL",
+      "kicker": "SHARE OF RARE EARTH MAGNETS PRODUCED IN CHINA",
+      "big_num": "92%",
+      "big_unit": "CONTROL",
+      "divider": "CRITICAL FOR MOTORS, MISSILES & TURBINES",
+      "pill": "17 ELEMENTS",
+      "left_stamp": "LEVERAGE",
+      "left_title": "EXPORT CONTROLS",
+      "left_sub": "RESTRICTIONS HIT GLOBAL TECH",
+      "right_title": "F-35 DEPENDENCY",
+      "right_sub": "900+ POUNDS PER AIRCRAFT"
+    },
+    "act6": {
+      "org": "USGS",
+      "org_sub": "REPORT",
+      "stat_a": "9",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "HIGH-POWER MAGNETS TRACE BACK TO ONE REFINING NETWORK",
+      "cam": {
+        "lon": 95.0,
+        "lat": 28.0,
+        "zoom": 1.65
+      },
+      "countries": [
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 35.0,
+          "ox": -35,
+          "oy": -28
+        },
+        {
+          "name": "Myanmar",
+          "label": "MYANMAR",
+          "lon": 96.5,
+          "lat": 20.5,
+          "ox": -38,
+          "oy": 35
+        },
+        {
+          "name": "Australia",
+          "label": "AUSTRALIA",
+          "lon": 134.0,
+          "lat": -25.0,
+          "ox": -35,
+          "oy": -15
+        },
+        {
+          "name": "Japan",
+          "label": "JAPAN",
+          "lon": 138.0,
+          "lat": 36.2,
+          "ox": -40,
+          "oy": -25
+        },
+        {
+          "name": "Germany",
+          "label": "GERMANY",
+          "lon": 10.5,
+          "lat": 51.2,
+          "ox": 32,
+          "oy": -15
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": -35,
+          "oy": 24
+        }
+      ],
+      "cards": [
+        {
+          "title": "TOXIC LAKES",
+          "sub": "ACID SEPARATION COSTS THE EARTH"
+        },
+        {
+          "title": "GREEN ENERGY",
+          "sub": "WIND TURBINES NEED TONS OF MAGNETS"
+        },
+        {
+          "title": "TRADE WEAPON",
+          "sub": "EXPORT BANS SHAKE SUPPLY CHAINS",
+          "stamp": "RESTRICTED"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE INVISIBLE LEVER",
+      "sub": "SEVENTEEN METALS FEW CAN PRONOUNCE QUIETLY DECIDE GLOBAL POWER."
+    },
+    "narration": "Inside every smartphone speaker, electric vehicle motor, wind turbine, and stealth fighter jet hide seventeen obscure metals called rare earth elements. Despite their name, they aren't actually rare in the Earth's crust. What makes them extraordinary is how brutal they are to separate, requiring intense acid baths that generate radioactive waste. Decades ago, Western nations closed their polluting refineries and outsourced the dirty work to China, which steadily built nearly ninety percent of the world's processing capacity and ninety-two percent of permanent magnet production. Even ore dug from America's largest rare earth mine in California has historically been shipped across the Pacific to Asia just to be refined. Meanwhile, heavy rare earths flow across remote mountain borders from Myanmar to feed those same plants. A single modern stealth jet requires over nine hundred pounds of these elements. Today, nine in ten high-power magnets depend on one nation's refineries, turning quiet chemical plants into the ultimate geopolitical lever.",
+    "photo_queries": [
+      "open pit mine aerial",
+      "fighter jet military aircraft",
+      "wind turbines landscape",
+      "industrial chemical plant",
+      "electric motor magnet",
+      "cargo freighter ocean"
+    ]
+  },
+  {
+    "slug": "panama-canal-drought",
+    "status": "pending",
+    "title": "THE DRYING SHORTCUT",
+    "subtitle": "HOW DROUGHT IN ONE RAINFOREST IS REWRITING GLOBAL SHIPPING ROUTES.",
+    "tiktok_title": "Why the Panama Canal Is Running Out of Water and Shaking Global Trade",
+    "tiktok_caption": "Every ship crossing the Panama Canal drains 50 million gallons of fresh rainwater into the ocean. Severe drought slashed daily transits, forcing cargo vessels to detour thousands of miles around South America. #documentary #panama #shipping #geopolitics #supplychain #mapanimation #economy #worldnews #fyp #viral",
+    "origin": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -92.0,
+      "lat": 32.0,
+      "zoom": 2.3,
+      "card_title": "GULF EXPORTS",
+      "card_sub": "GRAIN & GAS BOUND FOR ASIA"
+    },
+    "dest": {
+      "name": "Panama",
+      "label": "PANAMA",
+      "lon": -80.0,
+      "lat": 8.8,
+      "zoom": 5.5,
+      "card_title": "GATUN LAKE",
+      "card_sub": "50M GALLONS PER SHIP TRANSIT"
+    },
+    "act2": {
+      "title": "THE FRESHWATER LOCK",
+      "sub": "UNLIKE SUEZ, PANAMA RUNS ENTIRELY ON RAINWATER",
+      "badge_top": "WATER LOW",
+      "badge_sub": "TRANSITS CUT"
+    },
+    "act3": {
+      "title": "THE TRAFFIC JAM",
+      "sub": "HUNDREDS OF SHIPS ANCHOR WAITING OR PAY MILLIONS TO SKIP THE LINE",
+      "country_a": {
+        "name": "Panama",
+        "label": "PANAMA",
+        "lon": -80.0,
+        "lat": 8.8
+      },
+      "country_b": {
+        "name": "United States of America",
+        "label": "USA",
+        "lon": -96.5,
+        "lat": 38.0
+      },
+      "cam": {
+        "lon": -86.0,
+        "lat": 22.0,
+        "zoom": 2.0
+      },
+      "doc_title": "CANAL AUTHORITY",
+      "doc_meta": "MARITIME TRANSIT BULLETIN",
+      "doc_sec": "CAPACITY DROP",
+      "rows": [
+        {
+          "left": "NORMAL FLOW",
+          "right": "38 SHIPS / DAY"
+        },
+        {
+          "left": "DROUGHT CAP",
+          "right": "22 SHIPS / DAY"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE 8,000-MILE DETOUR",
+      "sub": "CARGO SHIPS FORCED AROUND THE TIP OF SOUTH AMERICA",
+      "hubs": [
+        {
+          "name": "Panama",
+          "label": "Panama",
+          "lon": -80.0,
+          "lat": 8.8,
+          "zoom": 14.0,
+          "color": "mint"
+        },
+        {
+          "name": "Chile",
+          "label": "Chile",
+          "lon": -71.0,
+          "lat": -35.0,
+          "zoom": 3.5,
+          "color": "blue"
+        },
+        {
+          "name": "Brazil",
+          "label": "Brazil",
+          "lon": -52.0,
+          "lat": -12.0,
+          "zoom": 3.2,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": -72.0,
+        "lat": -8.0,
+        "zoom": 1.65
+      },
+      "stamp1": "AUCTION SLOTS · $4M RECORD FEE",
+      "stamp2": "TWO WEEKS ADDED AT SEA",
+      "stamp3": "GROCERY & FUEL COSTS RISE"
+    },
+    "act5": {
+      "ticker_red": "TRADE LOGISTICS",
+      "ticker_main": "ANNUAL CARGO THROUGH PANAMA",
+      "kicker": "VALUE OF GOODS MOVED THROUGH ONE CANAL",
+      "big_num": "$270",
+      "big_unit": "BILLION",
+      "divider": "EVERY YEAR BETWEEN TWO OCEANS",
+      "pill": "5% WORLD TRADE",
+      "left_stamp": "DELAYED",
+      "left_title": "50M GALLONS",
+      "left_sub": "FRESH WATER FLUSHED PER SHIP",
+      "right_title": "RECORD BIDS",
+      "right_sub": "UP TO $4M JUST TO JUMP QUEUE"
+    },
+    "act6": {
+      "org": "TRADE",
+      "org_sub": "IMPACT",
+      "stat_a": "40",
+      "stat_mid": "PCT",
+      "stat_b": "US",
+      "desc": "CONTAINER TRAFFIC TO ASIA DEPENDS ON PANAMA SHORTCUT",
+      "cam": {
+        "lon": -78.0,
+        "lat": 8.0,
+        "zoom": 1.65
+      },
+      "countries": [
+        {
+          "name": "Panama",
+          "label": "PANAMA",
+          "lon": -80.0,
+          "lat": 8.8,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "United States of America",
+          "label": "USA",
+          "lon": -96.5,
+          "lat": 38.0,
+          "ox": -35,
+          "oy": -22
+        },
+        {
+          "name": "Peru",
+          "label": "PERU",
+          "lon": -75.0,
+          "lat": -10.0,
+          "ox": -38,
+          "oy": 20
+        },
+        {
+          "name": "Chile",
+          "label": "CHILE",
+          "lon": -70.0,
+          "lat": -28.0,
+          "ox": -38,
+          "oy": 25
+        },
+        {
+          "name": "Brazil",
+          "label": "BRAZIL",
+          "lon": -52.0,
+          "lat": -12.0,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Canada",
+          "label": "CANADA",
+          "lon": -96.0,
+          "lat": 54.0,
+          "ox": 35,
+          "oy": -15
+        }
+      ],
+      "cards": [
+        {
+          "title": "RAIN DEPENDENT",
+          "sub": "GATUN LAKE SUPPLIES CANAL & CITIES"
+        },
+        {
+          "title": "LIGHTER LOADS",
+          "sub": "SHIPS CUT CARGO TO FLOAT HIGHER"
+        },
+        {
+          "title": "GLOBAL RIPPLE",
+          "sub": "DELAYS HIT SHELVES WORLDWIDE",
+          "stamp": "BOTTLENECK"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE THIRSTY GATE",
+      "sub": "WHEN ONE TROPICAL LAKE FALLS, GLOBAL TRADE TAKES THE LONG WAY HOME."
+    },
+    "narration": "Most people assume the Panama Canal runs on ocean water. In reality, it is a giant freshwater elevator powered entirely by rain. Every single ship lifted eighty-five feet over the continental divide flushes roughly fifty million gallons of fresh water from man-made Gatun Lake straight out to sea—enough to supply half a million people for a day. Normally, thirty-eight vessels cross daily, carrying two hundred seventy billion dollars of grain, fuel, and electronics between the Atlantic and Pacific each year. But severe El Nino droughts dropped lake levels to historic lows, forcing authorities to slash daily crossings and restrict ship weights. Desperate shipping lines paid record auction fees reaching four million dollars just to jump the queue, while hundreds of other vessels were forced onto an eight-thousand-mile detour around the stormy tip of South America. Because forty percent of US container traffic to Asia relies on this shortcut, a few missing inches of rain in one Central American forest quietly drive up prices in supermarkets around the world.",
+    "photo_queries": [
+      "panama canal locks ship",
+      "cargo ship canal aerial",
+      "dry cracked lake drought",
+      "container vessel ocean",
+      "shipping port cranes",
+      "grain cargo bulk ship"
+    ]
+  },
+  {
+    "slug": "fast-fashion-graveyard",
+    "status": "pending",
+    "title": "THE CLOTHING GRAVEYARD",
+    "subtitle": "WHERE YOUR DONATED CLOTHES ACTUALLY END UP ON THE WORLD MAP.",
+    "tiktok_title": "Where Your Donated Clothes Actually End Up — Seen From Space",
+    "tiktok_caption": "You drop old clothes in a charity bin thinking they help locally. In reality, millions of tons are bundled into bales, shipped across oceans, and dumped into massive deserts and beaches in Chile and Ghana. #documentary #fastfashion #environment #supplychain #mapanimation #ghana #chile #darktruth #worldnews #fyp #viral",
+    "origin": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -95.0,
+      "lat": 38.0,
+      "zoom": 2.2,
+      "card_title": "DONATION BINS",
+      "card_sub": "80% NEVER SOLD LOCALLY"
+    },
+    "dest": {
+      "name": "Ghana",
+      "label": "GHANA",
+      "lon": -1.0,
+      "lat": 7.9,
+      "zoom": 3.5,
+      "card_title": "KANTAMANTO MARKET",
+      "card_sub": "15 MILLION GARMENTS EVERY WEEK"
+    },
+    "act2": {
+      "title": "THE PLASTIC THREAD",
+      "sub": "POLYESTER CLOTHES TAKE TWO HUNDRED YEARS TO BREAK DOWN",
+      "badge_top": "TEXTILE WASTE",
+      "badge_sub": "40% UNSELLABLE"
+    },
+    "act3": {
+      "title": "THE EXPORT DUMP",
+      "sub": "WESTERN SURPLUS FLOODS WEST AFRICA AND SOUTH AMERICA",
+      "country_a": {
+        "name": "United Kingdom",
+        "label": "UK",
+        "lon": -2.5,
+        "lat": 54.0
+      },
+      "country_b": {
+        "name": "Ghana",
+        "label": "GHANA",
+        "lon": -1.0,
+        "lat": 7.9
+      },
+      "cam": {
+        "lon": -2.0,
+        "lat": 32.0,
+        "zoom": 1.65
+      },
+      "doc_title": "CUSTOMS LOGS",
+      "doc_meta": "SECONDHAND TEXTILE EXPORTS",
+      "doc_sec": "MASSIVE INFLOWS",
+      "rows": [
+        {
+          "left": "ACCRA, GHANA",
+          "right": "15M ITEMS / WEEK"
+        },
+        {
+          "left": "ATACAMA, CHILE",
+          "right": "39K TONS / YEAR"
+        }
+      ]
+    },
+    "act4": {
+      "title": "VISIBLE FROM SPACE",
+      "sub": "MOUNTAINS OF UNSOLD FAST FASHION COVER DESERT SANDS",
+      "hubs": [
+        {
+          "name": "United Kingdom",
+          "label": "United Kingdom",
+          "lon": -2.5,
+          "lat": 54.0,
+          "zoom": 9.5,
+          "color": "mint"
+        },
+        {
+          "name": "Ghana",
+          "label": "Ghana",
+          "lon": -1.0,
+          "lat": 7.9,
+          "zoom": 11.0,
+          "color": "blue"
+        },
+        {
+          "name": "Chile",
+          "label": "Chile",
+          "lon": -70.0,
+          "lat": -20.2,
+          "zoom": 5.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": -28.0,
+        "lat": 12.0,
+        "zoom": 1.45
+      },
+      "stamp1": "SORTED & BALED IN THE WEST",
+      "stamp2": "SOLD BY WEIGHT TO TRADERS",
+      "stamp3": "40% DUMPED STRAIGHT TO LANDFILL"
+    },
+    "act5": {
+      "ticker_red": "ENVIRONMENTAL REPORT",
+      "ticker_main": "GLOBAL FAST FASHION WASTE CRISIS",
+      "kicker": "TEXTILE WASTE GENERATED GLOBALLY EACH YEAR",
+      "big_num": "92M",
+      "big_unit": "TONS",
+      "divider": "ONE GARBAGE TRUCK BURNED EVERY SECOND",
+      "pill": "60% PLASTIC",
+      "left_stamp": "DUMPED",
+      "left_title": "ATACAMA PILES",
+      "left_sub": "SPOTTED BY ORBITING SATELLITES",
+      "right_title": "TANGLED BEACHES",
+      "right_sub": "CLOTHING WASHES INTO THE SEA"
+    },
+    "act6": {
+      "org": "GLOBAL",
+      "org_sub": "WASTE MAP",
+      "stat_a": "4",
+      "stat_mid": "IN",
+      "stat_b": "10",
+      "desc": "SHIPPED GARMENTS ARRIVE TOO DAMAGED TO EVER BE WORN",
+      "cam": {
+        "lon": -22.0,
+        "lat": 16.0,
+        "zoom": 1.45
+      },
+      "countries": [
+        {
+          "name": "United States of America",
+          "label": "USA",
+          "lon": -96.5,
+          "lat": 38.0,
+          "ox": -35,
+          "oy": -20
+        },
+        {
+          "name": "United Kingdom",
+          "label": "UK",
+          "lon": -2.5,
+          "lat": 54.0,
+          "ox": 32,
+          "oy": -15
+        },
+        {
+          "name": "Germany",
+          "label": "GERMANY",
+          "lon": 10.5,
+          "lat": 51.2,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "Ghana",
+          "label": "GHANA",
+          "lon": -1.0,
+          "lat": 7.9,
+          "ox": 35,
+          "oy": 22
+        },
+        {
+          "name": "Chile",
+          "label": "CHILE",
+          "lon": -70.0,
+          "lat": -22.0,
+          "ox": -38,
+          "oy": 20
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": -38,
+          "oy": 20
+        }
+      ],
+      "cards": [
+        {
+          "title": "100B GARMENTS",
+          "sub": "PRODUCED EVERY SINGLE YEAR"
+        },
+        {
+          "title": "TOXIC FIRES",
+          "sub": "UNSOLD PILES BURNED IN DESERTS"
+        },
+        {
+          "title": "OUT OF SIGHT",
+          "sub": "WESTERN WASTE EXPORTED SOUTH",
+          "stamp": "OVERFLOW"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE PRICE OF CHEAP",
+      "sub": "A FIVE-DOLLAR SHIRT NEVER REALLY DISAPPEARS—IT JUST CHANGES CONTINENTS."
+    },
+    "narration": "When you drop a bag of unwanted clothes into a neighborhood donation bin, it feels like a clean ending. In truth, it is the start of a global journey. More than eighty percent of donated garments in the United States, the United Kingdom, and Europe are never resold locally. Instead, commercial exporters compress them into massive bales and ship them by weight to the Global South. Every single week, fifteen million used garments flood into Accra, Ghana alone—far more than any city could ever wear. Because modern fast fashion is stitched cheaply from plastic polyester, roughly four in ten items arrive torn, stained, or unsellable, piling up along beaches and overflowing landfills. Halfway across the world in Chile's Atacama Desert, thirty-nine thousand tons of unsold brand-new clothes are dumped each year, forming textile mountains large enough to be photographed from space. Generating ninety-two million tons of textile waste annually, the fast fashion machine hasn't solved overproduction—it has simply turned distant countries into its closet.",
+    "photo_queries": [
+      "textile waste clothing pile",
+      "garment factory sewing",
+      "shipping containers port",
+      "atacama desert aerial",
+      "clothing store racks",
+      "beach trash ocean pollution"
+    ]
+  },
+  {
+    "slug": "malacca-strait-chokepoint",
+    "status": "pending",
+    "title": "THE ASIAN BOTTLENECK",
+    "subtitle": "HOW A 1.7-MILE SEA CHANNEL CARRIES A THIRD OF ALL GLOBAL SHIPPING.",
+    "tiktok_title": "The 1.7-Mile Sea Channel Carrying One-Third of All Global Trade",
+    "tiktok_caption": "Over 90,000 ships squeeze through the Strait of Malacca every year—making it the busiest and most strategic shipping chokepoint on Earth. Here's why global superpowers obsess over it. #documentary #malacca #geopolitics #china #singapore #shipping #mapanimation #worldnews #fyp #viral",
+    "origin": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 112.0,
+      "lat": 28.0,
+      "zoom": 2.3,
+      "card_title": "FACTORY PORTS",
+      "card_sub": "80% OF OIL IMPORTS PASS HERE"
+    },
+    "dest": {
+      "name": "Singapore",
+      "label": "SINGAPORE",
+      "lon": 103.82,
+      "lat": 1.35,
+      "zoom": 9.5,
+      "card_title": "PHILLIPS CHANNEL",
+      "card_sub": "1.7 MILES WIDE AT NARROWEST POINT"
+    },
+    "act2": {
+      "title": "THE MALACCA DILEMMA",
+      "sub": "ONE BLOCKADE COULD CUT OFF EAST ASIA'S ENERGY LIFELINE",
+      "badge_top": "CHOKEPOINT",
+      "badge_sub": "1.7 MILES WIDE"
+    },
+    "act3": {
+      "title": "THE BUSIEST SEA",
+      "sub": "THREE HUNDRED VESSELS SQUEEZE THROUGH EVERY SINGLE DAY",
+      "country_a": {
+        "name": "Indonesia",
+        "label": "INDONESIA",
+        "lon": 102.0,
+        "lat": 0.5
+      },
+      "country_b": {
+        "name": "China",
+        "label": "CHINA",
+        "lon": 108.0,
+        "lat": 28.0
+      },
+      "cam": {
+        "lon": 105.0,
+        "lat": 14.0,
+        "zoom": 2.2
+      },
+      "doc_title": "PORT AUTHORITY",
+      "doc_meta": "MARITIME TRAFFIC REPORT",
+      "doc_sec": "ANNUAL VOLUME",
+      "rows": [
+        {
+          "left": "VESSELS / YEAR",
+          "right": "90,000+ SHIPS"
+        },
+        {
+          "left": "GLOBAL TRADE",
+          "right": "30% SHARE"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE PIPELINE RACE",
+      "sub": "BILLIONS SPENT BUILDING OVERLAND BYPASSES THROUGH MYANMAR",
+      "hubs": [
+        {
+          "name": "Singapore",
+          "label": "Singapore",
+          "lon": 103.82,
+          "lat": 1.35,
+          "zoom": 210.0,
+          "color": "mint"
+        },
+        {
+          "name": "Myanmar",
+          "label": "Myanmar",
+          "lon": 96.5,
+          "lat": 20.5,
+          "zoom": 7.5,
+          "color": "blue"
+        },
+        {
+          "name": "India",
+          "label": "India",
+          "lon": 78.5,
+          "lat": 22.0,
+          "zoom": 3.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 96.0,
+        "lat": 12.0,
+        "zoom": 2.0
+      },
+      "stamp1": "16M BARRELS OIL DAILY",
+      "stamp2": "1,000-MILE DETOUR IF CLOSED",
+      "stamp3": "WORLD'S TOP PORT HUB"
+    },
+    "act5": {
+      "ticker_red": "MARITIME ECONOMY",
+      "ticker_main": "STRAIT OF MALACCA TRADE VALUE",
+      "kicker": "ANNUAL GOODS CROSSING ONE CHANNEL",
+      "big_num": "$3.5",
+      "big_unit": "TRILLION",
+      "divider": "PASSING PAST SINGAPORE EVERY YEAR",
+      "pill": "90K+ SHIPS",
+      "left_stamp": "CONGESTED",
+      "left_title": "300 SHIPS DAILY",
+      "left_sub": "NON-STOP CONTAINER CONVOY",
+      "right_title": "ENERGY ARTERY",
+      "right_sub": "80% OF CHINA'S SEA OIL"
+    },
+    "act6": {
+      "org": "GLOBAL",
+      "org_sub": "SHIPPING",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "3",
+      "desc": "OCEAN CARGO SHIPS ON EARTH CROSS THIS SINGLE STRAIT",
+      "cam": {
+        "lon": 98.0,
+        "lat": 15.0,
+        "zoom": 1.85
+      },
+      "countries": [
+        {
+          "name": "Singapore",
+          "label": "SINGAPORE",
+          "lon": 103.82,
+          "lat": 1.35,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "Indonesia",
+          "label": "INDONESIA",
+          "lon": 110.0,
+          "lat": -3.0,
+          "ox": 32,
+          "oy": 24
+        },
+        {
+          "name": "Myanmar",
+          "label": "MYANMAR",
+          "lon": 96.5,
+          "lat": 20.5,
+          "ox": -38,
+          "oy": -15
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": -38,
+          "oy": 22
+        },
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": 32,
+          "oy": -24
+        },
+        {
+          "name": "Japan",
+          "label": "JAPAN",
+          "lon": 138.0,
+          "lat": 36.2,
+          "ox": -42,
+          "oy": 24
+        }
+      ],
+      "cards": [
+        {
+          "title": "1.7 MILES WIDE",
+          "sub": "NARROWER THAN MOST CITY BRIDGES"
+        },
+        {
+          "title": "SUPERPOWER FOCUS",
+          "sub": "NAVAL BASES WATCH EVERY ENTRY"
+        },
+        {
+          "title": "GLOBAL IMPACT",
+          "sub": "CLOSING IT HALTS FACTORIES FAST",
+          "stamp": "STRATEGIC"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE PULSE OF ASIA",
+      "sub": "ONE NARROW STRIP OF WATER HOLDS THE ENTIRE GLOBAL SUPPLY CHAIN TOGETHER."
+    },
+    "narration": "Squeezed between the Malay Peninsula and Indonesia's Sumatra island lies the busiest shipping lane on planet Earth. The Strait of Malacca stretches five hundred miles, yet narrows down to just one point seven miles wide near Singapore. Every single year, more than ninety thousand vessels—nearly one in three cargo ships sailing the world's oceans—pass through this single channel, carrying three point five trillion dollars in electronics, food, and fuel. For East Asia, it is an absolute lifeline. Roughly eighty percent of China's seaborne oil imports, along with vital energy supplies for Japan and South Korea, must transit here—a vulnerability strategists famously call the Malacca Dilemma. If conflict or a major collision ever blocked the channel, giant tankers would be forced onto a thousand-mile detour through Indonesian straits, instantly overwhelming global shipping capacity. That is why nations have poured billions into overland pipelines through Myanmar and naval outposts across the Indian Ocean, all trying to secure a corridor barely wider than a city harbor.",
+    "photo_queries": [
+      "singapore port container ships",
+      "busy shipping lane tankers",
+      "oil tanker ocean aerial",
+      "container terminal cranes night",
+      "malacca strait sea",
+      "cargo ship bow ocean"
+    ]
+  },
+  {
+    "slug": "illegal-fishing-fleets",
+    "status": "pending",
+    "title": "THE DARK FISHING FLEETS",
+    "subtitle": "HUNDREDS OF FACTORY SHIPS STRIPPING THE OCEANS JUST BEYOND NATIONAL BORDERS.",
+    "tiktok_title": "How Floating Factory Fleets Empty the Oceans Right Outside Border Lines",
+    "tiktok_caption": "From space at night, hundreds of industrial fishing vessels form glowing cities right along the 200-mile maritime border of South America—then switch off tracking and slip inside. #documentary #oceans #fishing #geopolitics #supplychain #mapanimation #darktruth #worldnews #fyp #viral",
+    "origin": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 118.0,
+      "lat": 30.0,
+      "zoom": 2.3,
+      "card_title": "DISTANT-WATER FLEET",
+      "card_sub": "THOUSANDS OF INDUSTRIAL TRAWLERS"
+    },
+    "dest": {
+      "name": "Peru",
+      "label": "PERU",
+      "lon": -76.0,
+      "lat": -10.0,
+      "zoom": 2.6,
+      "card_title": "200-MILE BORDER",
+      "card_sub": "HUGGING PROTECTED WATERS"
+    },
+    "act2": {
+      "title": "GOING DARK",
+      "sub": "VESSELS DISABLE TRACKERS AND TRANSFER CATCH AT SEA",
+      "badge_top": "ILLEGAL CATCH",
+      "badge_sub": "UNREPORTED"
+    },
+    "act3": {
+      "title": "THE BORDER LINE",
+      "sub": "SATELLITES SPOT FLOATING CITIES OFF PERU, ECUADOR AND ARGENTINA",
+      "country_a": {
+        "name": "Peru",
+        "label": "PERU",
+        "lon": -76.0,
+        "lat": -10.0
+      },
+      "country_b": {
+        "name": "Argentina",
+        "label": "ARGENTINA",
+        "lon": -64.0,
+        "lat": -38.0
+      },
+      "cam": {
+        "lon": -70.0,
+        "lat": -20.0,
+        "zoom": 2.0
+      },
+      "doc_title": "OCEAN WATCH",
+      "doc_meta": "GLOBAL FISHING SATELLITE LOGS",
+      "doc_sec": "PRESSURE ZONES",
+      "rows": [
+        {
+          "left": "GALAPAGOS EDGE",
+          "right": "300+ VESSELS"
+        },
+        {
+          "left": "SOUTH ATLANTIC",
+          "right": "YEAR-ROUND"
+        }
+      ]
+    },
+    "act4": {
+      "title": "NEVER TOUCHING PORT",
+      "sub": "REFRIGERATED MOTHER SHIPS REFUEL TRAWLERS FOR YEARS AT SEA",
+      "hubs": [
+        {
+          "name": "Ecuador",
+          "label": "Ecuador",
+          "lon": -78.5,
+          "lat": -1.5,
+          "zoom": 8.0,
+          "color": "mint"
+        },
+        {
+          "name": "Peru",
+          "label": "Peru",
+          "lon": -76.0,
+          "lat": -10.0,
+          "zoom": 5.5,
+          "color": "blue"
+        },
+        {
+          "name": "Argentina",
+          "label": "Argentina",
+          "lon": -64.0,
+          "lat": -38.0,
+          "zoom": 3.5,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": -72.0,
+        "lat": -18.0,
+        "zoom": 1.85
+      },
+      "stamp1": "CAUGHT OUTSIDE RADAR",
+      "stamp2": "FROZEN ON MOTHER SHIPS",
+      "stamp3": "SOLD IN GLOBAL SUPERMARKETS"
+    },
+    "act5": {
+      "ticker_red": "UN FAO ESTIMATE",
+      "ticker_main": "ILLEGAL & UNREPORTED OCEAN FISHING",
+      "kicker": "ESTIMATED ANNUAL BLACK-MARKET CATCH",
+      "big_num": "$23",
+      "big_unit": "BILLION",
+      "divider": "IN STOLEN SEAFOOD EVERY YEAR",
+      "pill": "1 IN 5 FISH",
+      "left_stamp": "UNREPORTED",
+      "left_title": "SEA TRANSFERS",
+      "left_sub": "CATCH MIXED ON FACTORY SHIPS",
+      "right_title": "EMPTY SEAS",
+      "right_sub": "LOCAL FISHERMEN LEFT BEHIND"
+    },
+    "act6": {
+      "org": "FAO",
+      "org_sub": "ESTIMATE",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "5",
+      "desc": "WILD FISH SOLD GLOBALLY COMES FROM ILLEGAL FISHING",
+      "cam": {
+        "lon": -72.0,
+        "lat": -18.0,
+        "zoom": 1.85
+      },
+      "countries": [
+        {
+          "name": "Ecuador",
+          "label": "ECUADOR",
+          "lon": -78.5,
+          "lat": -1.5,
+          "ox": -38,
+          "oy": -22
+        },
+        {
+          "name": "Peru",
+          "label": "PERU",
+          "lon": -76.0,
+          "lat": -10.0,
+          "ox": -38,
+          "oy": 18
+        },
+        {
+          "name": "Chile",
+          "label": "CHILE",
+          "lon": -71.0,
+          "lat": -30.0,
+          "ox": -38,
+          "oy": 24
+        },
+        {
+          "name": "Argentina",
+          "label": "ARGENTINA",
+          "lon": -64.0,
+          "lat": -38.0,
+          "ox": 35,
+          "oy": 22
+        },
+        {
+          "name": "Brazil",
+          "label": "BRAZIL",
+          "lon": -52.0,
+          "lat": -12.0,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Panama",
+          "label": "PANAMA",
+          "lon": -80.0,
+          "lat": 8.8,
+          "ox": 35,
+          "oy": -20
+        }
+      ],
+      "cards": [
+        {
+          "title": "VISIBLE FROM SPACE",
+          "sub": "SQUID LIGHTS BRIGHTER THAN CITIES"
+        },
+        {
+          "title": "YEARS AT SEA",
+          "sub": "SHIPS REFUEL WITHOUT PORT CHECKS"
+        },
+        {
+          "title": "MISLABELED",
+          "sub": "ILLEGAL CATCH MIXED IN PROCESSING",
+          "stamp": "UNTRACEABLE"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE SILENT OCEAN",
+      "sub": "BEYOND THE TWO-HUNDRED-MILE LINE, ALMOST NOBODY IS WATCHING."
+    },
+    "narration": "If you look at South America from space at night, a glowing city appears in the middle of the pitch-black ocean. It isn't an island—it is hundreds of industrial fishing vessels lined up inch-by-inch along the exact two-hundred-mile maritime boundary of Ecuador, Peru, and Argentina. Using blinding floodlights to draw squid to the surface, distant-water fleets operate for years without ever entering a port. Giant refrigerated mother ships meet them at sea to deliver fuel, swap crews, and haul away millions of pounds of frozen catch, mixing legal fish with illegal harvests captured whenever trawlers turn off their GPS transponders and slip inside protected waters. The United Nations estimates that illegal and unreported fishing strips up to twenty-three billion dollars of seafood from the oceans every single year—meaning roughly one in five wild fish served around the world was caught outside the law. By the time it reaches grocery freezers, the origin is completely erased, leaving coastal ecosystems and local fishermen facing empty seas.",
+    "photo_queries": [
+      "fishing trawler ship ocean",
+      "fishing boats harbor night",
+      "commercial fishing net sea",
+      "frozen fish factory ship",
+      "galapagos ocean coast",
+      "seafood market fish"
+    ]
+  },
+  {
+    "slug": "fake-electronics-chain",
+    "status": "pending",
+    "title": "THE CLONE FACTORIES",
+    "subtitle": "HOW BILLIONS IN COUNTERFEIT CHIPS AND CHARGERS ENTER OFFICIAL MARKETS.",
+    "tiktok_title": "The $30 Billion Fake Electronics Supply Chain Hiding in Plain Sight",
+    "tiktok_caption": "Counterfeit chargers, earbuds, and even recycled computer chips are laser-etched with real logos, routed through free-trade zones, and mixed right into online marketplaces. #documentary #electronics #counterfeit #supplychain #geopolitics #mapanimation #tech #exposed #worldnews #fyp #viral",
+    "origin": {
+      "name": "China",
+      "label": "CHINA",
+      "lon": 113.5,
+      "lat": 23.0,
+      "zoom": 2.5,
+      "card_title": "GHOST SHIFTS",
+      "card_sub": "UNOFFICIAL NIGHT PRODUCTION"
+    },
+    "dest": {
+      "name": "United States of America",
+      "label": "USA",
+      "lon": -96.5,
+      "lat": 38.0,
+      "zoom": 2.2,
+      "card_title": "ONLINE WAREHOUSES",
+      "card_sub": "COMMINGLED INVENTORY BINS"
+    },
+    "act2": {
+      "title": "THE HIDDEN DANGER",
+      "sub": "CHEAP FAKE CHARGERS LACK BASIC SAFETY INSULATION",
+      "badge_top": "COUNTERFEIT",
+      "badge_sub": "FIRE HAZARD"
+    },
+    "act3": {
+      "title": "THE RECYCLING TRICK",
+      "sub": "USED E-WASTE CHIPS SANDED DOWN AND LASER-PRINTED AS NEW",
+      "country_a": {
+        "name": "China",
+        "label": "CHINA",
+        "lon": 110.0,
+        "lat": 30.0
+      },
+      "country_b": {
+        "name": "India",
+        "label": "INDIA",
+        "lon": 78.5,
+        "lat": 22.0
+      },
+      "cam": {
+        "lon": 96.0,
+        "lat": 24.0,
+        "zoom": 2.1
+      },
+      "doc_title": "OECD REPORT",
+      "doc_meta": "CUSTOMS ELECTRONICS SEIZURES",
+      "doc_sec": "HIGHEST RISK ITEMS",
+      "rows": [
+        {
+          "left": "CHARGERS & BATTERIES",
+          "right": "TOP SEIZED"
+        },
+        {
+          "left": "RE-MARKED CHIPS",
+          "right": "SAFETY RISK"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE FREE-TRADE WASH",
+      "sub": "SMALL PARCELS BYPASS BULK CUSTOMS INSPECTIONS",
+      "hubs": [
+        {
+          "name": "Hong Kong",
+          "label": "Hong Kong",
+          "lon": 114.15,
+          "lat": 22.34,
+          "zoom": 150.0,
+          "color": "mint"
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "United Arab Emirates",
+          "lon": 54.3,
+          "lat": 24.1,
+          "zoom": 20.0,
+          "color": "blue"
+        },
+        {
+          "name": "Germany",
+          "label": "Germany",
+          "lon": 10.5,
+          "lat": 51.2,
+          "zoom": 10.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 68.0,
+        "lat": 32.0,
+        "zoom": 1.55
+      },
+      "stamp1": "ASSEMBLED WITHOUT SAFETY TESTS",
+      "stamp2": "SHIPPED VIA FREE-TRADE HUBS",
+      "stamp3": "MIXED INTO RETAIL STOCK"
+    },
+    "act5": {
+      "ticker_red": "OECD / EUIPO DATA",
+      "ticker_main": "GLOBAL COUNTERFEIT ELECTRONICS",
+      "kicker": "ESTIMATED ANNUAL FAKE TECH TRADE",
+      "big_num": "$30",
+      "big_unit": "BILLION",
+      "divider": "IN FAKE CHIPS, BATTERIES & CABLES",
+      "pill": "HIGH HAZARD",
+      "left_stamp": "SEIZED",
+      "left_title": "FIRE RISK",
+      "left_sub": "99% OF FAKE CHARGERS FAIL TESTS",
+      "right_title": "SMALL PARCELS",
+      "right_sub": "MILLIONS MAILED DIRECTLY"
+    },
+    "act6": {
+      "org": "OECD",
+      "org_sub": "SEIZURES",
+      "stat_a": "99",
+      "stat_mid": "PCT",
+      "stat_b": "FAIL",
+      "desc": "COUNTERFEIT PHONE CHARGERS FAIL BASIC ELECTRICAL SAFETY TESTS",
+      "cam": {
+        "lon": 60.0,
+        "lat": 32.0,
+        "zoom": 1.55
+      },
+      "countries": [
+        {
+          "name": "China",
+          "label": "CHINA",
+          "lon": 104.0,
+          "lat": 34.0,
+          "ox": 32,
+          "oy": -22
+        },
+        {
+          "name": "Hong Kong",
+          "label": "HONG KONG",
+          "lon": 114.15,
+          "lat": 22.34,
+          "ox": 35,
+          "oy": 24
+        },
+        {
+          "name": "United Arab Emirates",
+          "label": "UAE",
+          "lon": 54.3,
+          "lat": 24.1,
+          "ox": -35,
+          "oy": 24
+        },
+        {
+          "name": "Germany",
+          "label": "GERMANY",
+          "lon": 10.5,
+          "lat": 51.2,
+          "ox": 32,
+          "oy": -15
+        },
+        {
+          "name": "United Kingdom",
+          "label": "UK",
+          "lon": -2.5,
+          "lat": 54.0,
+          "ox": -38,
+          "oy": -15
+        },
+        {
+          "name": "India",
+          "label": "INDIA",
+          "lon": 78.5,
+          "lat": 22.0,
+          "ox": -38,
+          "oy": 22
+        }
+      ],
+      "cards": [
+        {
+          "title": "SANDED CHIPS",
+          "sub": "OLD PARTS RE-STAMPED AS BRAND NEW"
+        },
+        {
+          "title": "OVERHEATING",
+          "sub": "MISSING SURGE PROTECTION CIRCUITRY"
+        },
+        {
+          "title": "IDENTICAL BOX",
+          "sub": "PACKAGING FOOLS EVEN EXPERTS",
+          "stamp": "COUNTERFEIT"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE FAKE SPARK",
+      "sub": "THE LOGO LOOKS IDENTICAL—UNTIL THE CIRCUIT FAILS."
+    },
+    "narration": "Inside the box, the cable, charger, and earbuds look completely authentic, down to the embossed serial number and shrink-wrapped seal. Yet counterfeit electronics have grown into a thirty-billion-dollar global industry. Production often happens in unauthorized night shifts or backroom workshops that strip used chips from discarded e-waste, sand off the original markings, and laser-etch brand-new premium logos on top. To evade bulk port inspections, shipments are split into millions of tiny parcels routed through free-trade hubs like Hong Kong and Dubai before entering European and American warehouses. Once mixed into third-party online marketplace inventory, buyers can barely tell real from fake. The danger goes far beyond wasted money: independent laboratory testing found that ninety-nine percent of counterfeit phone chargers fail basic electrical insulation tests, risking shocks and house fires. Even critical industrial and automotive supply chains have had to recall components after recycled fake microchips slipped past inspection. On the outside, the branding is flawless—until the missing safety layer fails.",
+    "photo_queries": [
+      "electronics circuit board factory",
+      "phone charger usb cable",
+      "shipping parcels warehouse",
+      "hong kong harbor night",
+      "microchip soldering closeup",
+      "electronic waste circuit boards"
+    ]
+  },
+  {
+    "slug": "ukraine-grain-corridor",
+    "status": "pending",
+    "title": "THE BREADBASKET LINE",
+    "subtitle": "HOW ONE SEA CORRIDOR FEEDS FOUR HUNDRED MILLION PEOPLE.",
+    "tiktok_title": "How One Narrow Black Sea Corridor Feeds 400 Million People Worldwide",
+    "tiktok_caption": "A single maritime route out of the Black Sea carries wheat, corn, and sunflower oil that entire nations in Africa and the Middle East rely on to survive. Here's how fragile global food really is. #documentary #food #geopolitics #blacksea #ukraine #turkey #mapanimation #worldnews #fyp #viral",
+    "origin": {
+      "name": "Ukraine",
+      "label": "UKRAINE",
+      "lon": 31.2,
+      "lat": 48.4,
+      "zoom": 3.5,
+      "card_title": "BLACK SEA PORTS",
+      "card_sub": "400M PEOPLE FED BY EXPORTS"
+    },
+    "dest": {
+      "name": "Egypt",
+      "label": "EGYPT",
+      "lon": 30.8,
+      "lat": 26.8,
+      "zoom": 3.2,
+      "card_title": "WORLD'S TOP BUYER",
+      "card_sub": "RELIANT ON BLACK SEA WHEAT"
+    },
+    "act2": {
+      "title": "THE BOSPORUS GATE",
+      "sub": "EVERY GRAIN SHIP MUST PASS THROUGH ISTANBUL",
+      "badge_top": "FOOD SHOCK",
+      "badge_sub": "ROUTE BLOCKED"
+    },
+    "act3": {
+      "title": "THE WHEAT BELT",
+      "sub": "BLACK SOIL FARMS SUPPLY HALF THE WORLD'S SUNFLOWER OIL",
+      "country_a": {
+        "name": "Ukraine",
+        "label": "UKRAINE",
+        "lon": 31.2,
+        "lat": 48.4
+      },
+      "country_b": {
+        "name": "Turkey",
+        "label": "TURKEY",
+        "lon": 35.0,
+        "lat": 39.0
+      },
+      "cam": {
+        "lon": 33.0,
+        "lat": 42.0,
+        "zoom": 3.0
+      },
+      "doc_title": "UN WFP DATA",
+      "doc_meta": "GLOBAL GRAIN EXPORT SHARE",
+      "doc_sec": "BLACK SEA OUTPUT",
+      "rows": [
+        {
+          "left": "SUNFLOWER OIL",
+          "right": "50% WORLD SUPPLY"
+        },
+        {
+          "left": "GLOBAL WHEAT",
+          "right": "10% EXPORTS"
+        }
+      ]
+    },
+    "act4": {
+      "title": "THE COASTAL LIFELINE",
+      "sub": "BULK CARRIERS HUG SHALLOW WATERS TO REACH OPEN SEA",
+      "hubs": [
+        {
+          "name": "Ukraine",
+          "label": "Ukraine",
+          "lon": 31.2,
+          "lat": 48.4,
+          "zoom": 7.0,
+          "color": "mint"
+        },
+        {
+          "name": "Turkey",
+          "label": "Turkey",
+          "lon": 35.0,
+          "lat": 39.0,
+          "zoom": 6.5,
+          "color": "blue"
+        },
+        {
+          "name": "Egypt",
+          "label": "Egypt",
+          "lon": 30.8,
+          "lat": 26.8,
+          "zoom": 7.0,
+          "color": "gold"
+        }
+      ],
+      "cam": {
+        "lon": 32.0,
+        "lat": 36.0,
+        "zoom": 2.3
+      },
+      "stamp1": "LOADED AT ODESA SILOS",
+      "stamp2": "THROUGH THE BOSPORUS STRAIT",
+      "stamp3": "BOUND FOR AFRICA & ASIA"
+    },
+    "act5": {
+      "ticker_red": "WORLD FOOD PROGRAMME",
+      "ticker_main": "GLOBAL BLACK SEA FOOD DEPENDENCY",
+      "kicker": "PEOPLE FED BY ONE REGIONAL CORRIDOR",
+      "big_num": "400M",
+      "big_unit": "PEOPLE",
+      "divider": "RELY ON BLACK SEA GRAIN EXPORTS",
+      "pill": "FOOD SECURITY",
+      "left_stamp": "CRITICAL",
+      "left_title": "BREAD PRICES",
+      "left_sub": "SPIKE WITHIN DAYS OF BLOCKADE",
+      "right_title": "FERTILIZER LINK",
+      "right_sub": "AFFECTS HARVESTS WORLDWIDE"
+    },
+    "act6": {
+      "org": "WFP",
+      "org_sub": "ALERT",
+      "stat_a": "1",
+      "stat_mid": "IN",
+      "stat_b": "2",
+      "desc": "LITERS OF EXPORTED SUNFLOWER OIL ORIGINATES IN THIS REGION",
+      "cam": {
+        "lon": 34.0,
+        "lat": 24.0,
+        "zoom": 1.85
+      },
+      "countries": [
+        {
+          "name": "Ukraine",
+          "label": "UKRAINE",
+          "lon": 31.2,
+          "lat": 48.4,
+          "ox": 35,
+          "oy": -15
+        },
+        {
+          "name": "Turkey",
+          "label": "TURKEY",
+          "lon": 35.0,
+          "lat": 39.0,
+          "ox": 35,
+          "oy": 18
+        },
+        {
+          "name": "Egypt",
+          "label": "EGYPT",
+          "lon": 30.8,
+          "lat": 26.8,
+          "ox": -38,
+          "oy": 20
+        },
+        {
+          "name": "Ethiopia",
+          "label": "ETHIOPIA",
+          "lon": 39.8,
+          "lat": 8.8,
+          "ox": 35,
+          "oy": -10
+        },
+        {
+          "name": "Kenya",
+          "label": "KENYA",
+          "lon": 37.9,
+          "lat": 0.5,
+          "ox": 35,
+          "oy": 22
+        },
+        {
+          "name": "Sudan",
+          "label": "SUDAN",
+          "lon": 30.2,
+          "lat": 15.5,
+          "ox": -38,
+          "oy": 18
+        }
+      ],
+      "cards": [
+        {
+          "title": "BLACK SOIL",
+          "sub": "RICHEST FARMLAND ON EARTH"
+        },
+        {
+          "title": "NARROW EXIT",
+          "sub": "ISTANBUL STRAIT CONTROLS ACCESS"
+        },
+        {
+          "title": "HUNGER SHOCK",
+          "sub": "IMPORTING NATIONS HIT HARDEST",
+          "stamp": "VULNERABLE"
+        }
+      ]
+    },
+    "act7": {
+      "title": "THE GLOBAL TABLE",
+      "sub": "A HARVEST THOUSANDS OF MILES AWAY DECIDES THE PRICE OF BREAD AT HOME."
+    },
+    "narration": "A loaf of bread in Cairo, Nairobi, or Beirut begins its story thousands of miles north on the dark, fertile plains bordering the Black Sea. Known as Europe's breadbasket, Ukraine alone normally grows enough wheat, corn, and sunflower oil to help feed four hundred million people worldwide—including roughly half of the world's exported sunflower oil. Every grain carrier leaving Odesa must cross the Black Sea and thread through Istanbul's narrow Bosporus Strait before reaching the Mediterranean and Suez Canal. When war halted those ports, global wheat prices jumped over fifty percent within weeks, triggering acute food inflation across Egypt, Sudan, Kenya, and Ethiopia, where millions depend on subsidized bread to survive. Moving grain overland by rail costs far more and carries only a fraction of a single ocean freighter. Even with new coastal shipping corridors keeping exports alive, the crisis exposed a stark truth: the global food system relies on just a handful of narrow waterways to keep entire continents fed.",
+    "photo_queries": [
+      "wheat harvest field tractor",
+      "grain silo port terminal",
+      "bulk carrier ship sea",
+      "istanbul bosphorus ship",
+      "bread bakery loaves",
+      "cargo ship black sea"
+    ]
+  }
+]

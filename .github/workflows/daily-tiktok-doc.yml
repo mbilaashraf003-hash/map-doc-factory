@@ -1,0 +1,72 @@
+name: Daily TikTok Map Documentary (24/7 Cloud)
+
+on:
+  schedule:
+    # 4:00 AM PKT (23:00 UTC), 12:00 PM PKT (07:00 UTC), 9:00 PM PKT (16:00 UTC)
+    - cron: "0 23,7,16 * * *"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Optional specific topic slug from topics_queue.json (leave blank for next pending)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout factory repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg curl libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y -qq ffmpeg curl libasound2
+          pip install --quiet -r requirements.txt
+
+      - name: Build next 1-min+ English 9:16 Map Documentary episode
+        id: build
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then
+            python build_episode.py --slug "${{ github.event.inputs.slug }}" > build_out.json
+          else
+            python build_episode.py > build_out.json
+          fi
+          cat build_out.json
+          python -c "import json; d=json.load(open('build_out.json')); print('slug=' + d['slug']); print('ep_dir=' + d['episode_dir']); print('mp4=' + d['output_mp4'])" >> "$GITHUB_OUTPUT"
+
+      - name: Render 1080x1920 30fps TikTok MP4 with HyperFrames
+        run: |
+          cd "${{ steps.build.outputs.ep_dir }}"
+          npx --yes hyperframes lint
+          npx --yes hyperframes render --fps 30 --quality high --output "${{ steps.build.outputs.mp4 }}"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "${{ steps.build.outputs.mp4 }}"
+
+      - name: Upload MP4 to verified temp host and update RSS feed for Zapier -> Buffer TikTok
+        run: |
+          VIDEO_URL=$(python upload_temp.py "${{ steps.build.outputs.mp4 }}")
+          echo "Verified Video URL: $VIDEO_URL"
+          python update_rss_feed.py "${{ steps.build.outputs.ep_dir }}/post_meta.json" "$VIDEO_URL"
+
+      - name: Commit updated feed.xml and topics_queue.json
+        run: |
+          git config user.name "MapDoc Cloud Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add feed.xml feed_items.json topics_queue.json
+          git diff --staged --quiet || git commit -m "Publish episode: ${{ steps.build.outputs.slug }}"
+          git push
