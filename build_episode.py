@@ -3,7 +3,6 @@ import html as html_lib
 import json
 import math
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -19,17 +18,12 @@ from PIL import Image, ImageEnhance
 
 FACTORY_DIR = Path(__file__).resolve().parent
 QUEUE_PATH = FACTORY_DIR / "topics_queue.json"
-ISO2_PATH = FACTORY_DIR / "assets" / "map" / "country_iso2.json"
-VOICE = "en-US-AndrewMultilingualNeural"
+VOICE = "en-US-AndrewMultilingualNeural"  # Warm, natural, authoritative English documentary narrator
 SR = 48000
 
 
-def esc(s: str) -> str:
-    return html_lib.escape(str(s), quote=True)
-
-
-def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6) -> list:
-    """Fetch 6 real, unique, crisp documentary photographs from Openverse (zero reuse across topics)."""
+def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6):
+    """Fetch real, unique, high-res landscape documentary photographs from Openverse (100% free)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     saved = []
     used_urls = set()
@@ -37,18 +31,15 @@ def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6) -> list:
     for idx in range(count):
         q = queries[idx % len(queries)]
         dest = out_dir / f"shot_{idx+1}.jpg"
-        if dest.exists() and dest.stat().st_size > 12000:
-            saved.append({"slot": idx + 1, "query": q, "src": f"assets/photos/shot_{idx+1}.jpg"})
-            continue
         ok = False
         try:
             url = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode({
                 "q": q,
-                "page_size": 14,
+                "page_size": 12,
                 "aspect_ratio": "wide",
                 "mature": "false",
             })
-            req = urllib.request.Request(url, headers={"User-Agent": "MapDocFactory/3.5"})
+            req = urllib.request.Request(url, headers={"User-Agent": "MapDocFactory/2.0"})
             data = json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
             for item in data.get("results", []):
                 img_url = item.get("url") or item.get("thumbnail")
@@ -64,9 +55,10 @@ def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6) -> list:
                     with Image.open(tmp) as im:
                         im = im.convert("RGB")
                         w, h = im.size
-                        if w < 640 or h < 360 or w < h * 1.05:
+                        if w < 640 or h < 360 or w < h * 1.1:
                             tmp.unlink(missing_ok=True)
                             continue
+                        # Crop/resize cleanly to 1280x720 16:9 documentary grade
                         target_ratio = 16 / 9
                         cur_ratio = w / h
                         if cur_ratio > target_ratio:
@@ -77,15 +69,13 @@ def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6) -> list:
                             nh = int(w / target_ratio)
                             top = (h - nh) // 2
                             im = im.crop((0, top, w, top + nh))
-                        im = im.resize((960, 540), Image.LANCZOS)
-                        # Bright, vivid editorial polish matching crisp Esri satellite!
-                        im = ImageEnhance.Contrast(im).enhance(1.10)
-                        im = ImageEnhance.Color(im).enhance(1.10)
-                        im = ImageEnhance.Sharpness(im).enhance(1.15)
+                        im = im.resize((1280, 720), Image.LANCZOS)
+                        im = ImageEnhance.Contrast(im).enhance(1.14)
+                        im = ImageEnhance.Color(im).enhance(0.88)
                         im.save(dest, "JPEG", quality=90)
                     tmp.unlink(missing_ok=True)
                     used_urls.add(img_url)
-                    saved.append({"slot": idx + 1, "query": q, "src": f"assets/photos/shot_{idx+1}.jpg"})
+                    saved.append({"slot": idx + 1, "query": q, "url": img_url, "title": item.get("title", "")[:60]})
                     ok = True
                     break
                 except Exception:
@@ -93,98 +83,17 @@ def fetch_topic_photos(queries: list, out_dir: Path, count: int = 6) -> list:
         except Exception:
             pass
         if not ok:
+            # Never fall back to unrelated medicine photos! Reuse an already-fetched topic photo if one slot failed.
             if saved:
                 shutil.copyfile(out_dir / f"shot_{saved[0]['slot']}.jpg", dest)
-                saved.append({"slot": idx + 1, "query": q, "src": f"assets/photos/shot_{idx+1}.jpg"})
+                saved.append({"slot": idx + 1, "query": q, "url": "reused_topic_shot"})
             else:
-                # Generate clean dark-blue fallback only if network completely blocked
-                im = Image.new("RGB", (960, 540), (14, 30, 52))
-                im.save(dest, "JPEG", quality=85)
-                saved.append({"slot": idx + 1, "query": q, "src": f"assets/photos/shot_{idx+1}.jpg"})
+                raise RuntimeError(f"Could not fetch real topic photo for query: {q}")
     return saved
 
 
-def fetch_country_flags(country_names: list, flags_dir: Path) -> dict:
-    """Download crisp HD national flags (640px PNG) from flagcdn.com for every featured country."""
-    flags_dir.mkdir(parents=True, exist_ok=True)
-    iso_map = json.loads(ISO2_PATH.read_text(encoding="utf-8"))
-    result = {}
-    for cname in sorted(set(country_names)):
-        iso = iso_map.get(cname)
-        if not iso:
-            continue
-        dest = flags_dir / f"{iso}.png"
-        if not dest.exists() or dest.stat().st_size < 200:
-            url = f"https://flagcdn.com/w640/{iso}.png"
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                raw = urllib.request.urlopen(req, timeout=15).read()
-                if len(raw) > 200:
-                    dest.write_bytes(raw)
-            except Exception:
-                continue
-        if dest.exists() and dest.stat().st_size > 200:
-            result[cname] = f"assets/flags/{iso}.png"
-    return result
-
-
-def fetch_esri_tiles_doc(stops: list, tiles_dir: Path) -> dict:
-    """Fetch pixel-exact Esri World Imagery HD satellite tiles via f=json so extent aligns 100% with GeoJSON."""
-    tiles_dir.mkdir(parents=True, exist_ok=True)
-    result = {}
-    for key, lon, lat, zoom in stops:
-        z = max(1.4, min(float(zoom), 9.5))
-        # Compute viewport lon/lat span on 1360x2240 canvas (with comfortable 1.35x pan buffer)
-        half_lon = (1360.0 / (2400.0 * z)) * 180.0 * 1.35
-        half_lat = (2240.0 / (1200.0 * z)) * 90.0 * 1.35
-        min_lon = max(-179.5, round(lon - half_lon, 4))
-        max_lon = min(179.5, round(lon + half_lon, 4))
-        min_lat = max(-82.0, round(lat - half_lat, 4))
-        max_lat = min(82.0, round(lat + half_lat, 4))
-        dest = tiles_dir / f"tile_{key}.jpg"
-        meta_path = tiles_dir / f"tile_{key}.json"
-        if dest.exists() and meta_path.exists() and dest.stat().st_size > 8000:
-            result[key] = json.loads(meta_path.read_text(encoding="utf-8"))
-            continue
-        url = (
-            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?"
-            + urllib.parse.urlencode({
-                "bbox": f"{min_lon},{min_lat},{max_lon},{max_lat}",
-                "bboxSR": "4326",
-                "imageSR": "4326",
-                "size": "1024,1536",
-                "format": "jpg",
-                "f": "json",
-            })
-        )
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            meta = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
-            href = meta.get("href")
-            ext = meta.get("extent")
-            if not href or not ext:
-                continue
-            img_raw = urllib.request.urlopen(
-                urllib.request.Request(href, headers={"User-Agent": "Mozilla/5.0"}), timeout=25
-            ).read()
-            if len(img_raw) > 8000:
-                dest.write_bytes(img_raw)
-                info = {
-                    "src": f"assets/tiles/tile_{key}.jpg",
-                    "minLon": float(ext["xmin"]),
-                    "maxLon": float(ext["xmax"]),
-                    "minLat": float(ext["ymin"]),
-                    "maxLat": float(ext["ymax"]),
-                }
-                meta_path.write_text(json.dumps(info), encoding="utf-8")
-                result[key] = info
-        except Exception:
-            continue
-    return result
-
-
-async def _stream_edge_tts(clean: str, voice_name: str, out_mp3: Path):
-    communicate = edge_tts.Communicate(clean, voice_name, rate="+4%", boundary="WordBoundary")
+async def _stream_tts(clean: str, voice_name: str, out_mp3: Path):
+    communicate = edge_tts.Communicate(clean, voice_name, rate="-4%", boundary="WordBoundary")
     words = []
     got_audio = False
     with open(out_mp3, "wb") as f:
@@ -205,9 +114,9 @@ async def synth_segment(text: str, out_mp3: Path):
     clean = text.replace("—", ", ").replace("–", ", ")
     for voice_name in (VOICE, VOICE, "en-US-ChristopherNeural", "en-US-GuyNeural"):
         try:
-            return await asyncio.wait_for(_stream_edge_tts(clean, voice_name, out_mp3), timeout=28.0)
+            return await asyncio.wait_for(_stream_tts(clean, voice_name, out_mp3), timeout=28.0)
         except Exception:
-            await asyncio.sleep(0.6)
+            await asyncio.sleep(0.5)
             continue
     raise RuntimeError("All Edge TTS voices failed for segment")
 
@@ -236,44 +145,46 @@ def probe_duration(path: Path) -> float:
 def split_into_7_acts(ep: dict) -> list:
     if "acts_narration" in ep and len(ep["acts_narration"]) == 7:
         return ep["acts_narration"]
+    # Auto-split sentence-cleanly into 7 balanced acts if legacy single narration string
+    import re
     sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", ep["narration"].strip()) if s.strip()]
     if len(sents) < 7:
         words = ep["narration"].split()
         step = max(1, len(words) // 7)
-        return [" ".join(words[i * step:(i + 1) * step if i < 6 else len(words)]) for i in range(7)]
+        return [" ".join(words[i*step:(i+1)*step if i < 6 else len(words)]) for i in range(7)]
     groups = [[] for _ in range(7)]
     for i, s in enumerate(sents):
         groups[min(6, int(i * 7 / len(sents)))].append(s)
     return [" ".join(g) for g in groups]
 
 
-def build_karaoke_lines(words: list, max_words: int = 4) -> list:
-    """Group words into crisp 3-4 word karaoke caption lines per act (zero bleed across acts)."""
-    lines = []
+def build_caption_chunks(words, max_words=4):
+    chunks = []
     cur = []
     for w in words:
         cur.append(w)
-        ends = w["text"].endswith((".", "!", "?", ",", ";", ":"))
+        ends = w["text"].endswith((".", ",", "?", "!", ";", "—"))
         if len(cur) >= max_words or (ends and len(cur) >= 2):
-            lines.append({
+            chunks.append({
+                "text": " ".join(x["text"] for x in cur),
                 "start": round(cur[0]["start"], 3),
-                "end": round(max(cur[-1]["end"] + 0.08, cur[0]["start"] + 0.35), 3),
-                "words": [{"t": x["text"], "s": round(x["start"], 3), "e": round(x["end"], 3)} for x in cur],
+                "end": round(max(cur[-1]["end"], cur[0]["start"] + 0.42), 3),
             })
             cur = []
     if cur:
-        lines.append({
+        chunks.append({
+            "text": " ".join(x["text"] for x in cur),
             "start": round(cur[0]["start"], 3),
-            "end": round(max(cur[-1]["end"] + 0.12, cur[0]["start"] + 0.35), 3),
-            "words": [{"t": x["text"], "s": round(x["start"], 3), "e": round(x["end"], 3)} for x in cur],
+            "end": round(max(cur[-1]["end"], cur[0]["start"] + 0.42), 3),
         })
-    for i in range(len(lines) - 1):
-        if lines[i]["end"] > lines[i + 1]["start"]:
-            lines[i]["end"] = lines[i + 1]["start"]
-    return lines
+    for i in range(len(chunks) - 1):
+        if chunks[i]["end"] > chunks[i + 1]["start"] - 0.04:
+            chunks[i]["end"] = round(max(chunks[i]["start"] + 0.22, chunks[i + 1]["start"] - 0.04), 3)
+    return chunks
 
 
 def load_sfx_pcm(mp3_path: Path) -> np.ndarray:
+    """Decode an MP3 sound effect into stereo float32 PCM at SR (48kHz)."""
     raw = subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(mp3_path),
         "-f", "f32le", "-acodec", "pcm_f32le", "-ar", str(SR), "-ac", "2", "pipe:1"
@@ -282,1352 +193,832 @@ def load_sfx_pcm(mp3_path: Path) -> np.ndarray:
 
 
 def render_sfx_track(total_dur: float, cues: list, sfx_dir: Path, out_wav: Path):
-    """Place crisp studio ElevenLabs SFX clips at exact camera/reveal/stat animation beats."""
-    n_total = int((total_dur + 1.5) * SR)
-    buf = np.zeros((n_total, 2), dtype=np.float32)
+    """Place real studio-grade ElevenLabs SFX stereo clips at exact documentary animation beats."""
+    n = int(SR * total_dur)
+    buf = np.zeros((n, 2), dtype=np.float32)
+
+    file_map = {
+        "whoosh": ("sfx_whoosh.mp3", 0.85),
+        "boom": ("sfx_boom.mp3", 0.92),
+        "shutter": ("sfx_shutter.mp3", 0.78),
+        "paper": ("sfx_paper.mp3", 0.84),
+        "type": ("sfx_typewriter.mp3", 0.62),
+        "ping": ("sfx_radar.mp3", 0.74),
+        "riser": ("sfx_riser.mp3", 0.78),
+        "glitch": ("sfx_glitch.mp3", 0.76),
+    }
     cache = {}
-    for t_sec, fname, gain in cues:
-        p = sfx_dir / fname
-        if not p.exists():
+    for kind, (fname, gain) in file_map.items():
+        fpath = sfx_dir / fname
+        if fpath.exists():
+            cache[kind] = (load_sfx_pcm(fpath), gain)
+
+    for kind, t0 in cues:
+        if kind not in cache:
             continue
-        if fname not in cache:
-            cache[fname] = load_sfx_pcm(p)
-        clip = cache[fname]
-        s_idx = int(max(0.0, t_sec) * SR)
-        e_idx = min(n_total, s_idx + len(clip))
-        if e_idx > s_idx:
-            buf[s_idx:e_idx] += clip[:e_idx - s_idx] * float(gain)
-    buf = np.tanh(buf * 0.96)
-    pcm16 = (np.clip(buf, -0.98, 0.98) * 32767.0).astype(np.int16)
+        sig, gain = cache[kind]
+        i0 = int(t0 * SR)
+        if i0 < 0 or i0 >= n:
+            continue
+        i1 = min(n, i0 + len(sig))
+        buf[i0:i1] += sig[: i1 - i0] * gain
+
+    pcm = (np.clip(buf, -0.95, 0.95) * 32767).astype(np.int16)
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
         wf.setframerate(SR)
-        wf.writeframes(pcm16.tobytes())
+        wf.writeframes(pcm.tobytes())
 
 
-def clamp_zoom(z: float, lo: float = 1.92, hi: float = 7.2) -> float:
-    return round(max(lo, min(hi, float(z))), 2)
-
-
-def generate_doc_v35_html(
-    ep: dict,
-    total_dur: float,
-    act_windows: list,
-    flag_paths: dict,
-    tile_info: dict,
-    photo_srcs: list,
-    karaoke_lines: list,
-) -> str:
-    """V3.5 Viral Investigative Documentary HTML: Esri HD Tiles + Real Clipped National Flags + Animated Routes + Fresh Photo Popups + Yellow Karaoke."""
-
-    t0, e0 = act_windows[0]
-    t1, e1 = act_windows[1]
-    t2, e2 = act_windows[2]
-    t3, e3 = act_windows[3]
-    t4, e4 = act_windows[4]
-    t5, e5 = act_windows[5]
-    t6, e6 = act_windows[6]
-
-    # Split Act 3 (3 hubs) into 3 crisp sub-beats!
-    h_dur = (e3 - t3) / 3.0
-    h0_s = round(t3, 2)
-    h1_s = round(t3 + h_dur, 2)
-    h2_s = round(t3 + h_dur * 2.0, 2)
-
-    orig = ep["origin"]
-    dest = ep["dest"]
-    a2 = ep["act2"]
-    a3 = ep["act3"]
-    a4 = ep["act4"]
-    a5 = ep["act5"]
-    a6 = ep["act6"]
-    a7 = ep["act7"]
-    hubs = a4["hubs"]
-
-    # Smart zoom clamping so Esri HD tiles & flags fill 100% of 1080x1920 with ZERO black bars!
-    z_orig = clamp_zoom(orig["zoom"], 2.2, 6.2)
-    z_orig_tight = clamp_zoom(z_orig * 1.28, 2.8, 7.2)
-    z_a3 = clamp_zoom(a3["cam"]["zoom"], 1.95, 3.8)
-    z_h0 = clamp_zoom(hubs[0]["zoom"], 3.2, 6.8)
-    z_h1 = clamp_zoom(hubs[1]["zoom"], 3.2, 6.8)
-    z_h2 = clamp_zoom(hubs[2]["zoom"], 3.2, 6.8)
-    z_a6 = clamp_zoom(a6["cam"]["zoom"], 1.95, 3.6)
-
-    # Hidden preloaded flag & Esri tile <img> tags so HyperFrames waits for 100% decode before frame 0!
-    flag_imgs_html = "\n".join(
-        f'      <img id="flag-{idx}" data-country="{esc(cn)}" src="{esc(path)}" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" />'
-        for idx, (cn, path) in enumerate(sorted(flag_paths.items()))
-    )
-    tile_imgs_html = "\n".join(
-        f'      <img id="tile-{esc(key)}" data-tile-key="{esc(key)}" src="{esc(info["src"])}" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" />'
-        for key, info in sorted(tile_info.items())
+def assemble_master_audio(act_mp3s: list, act_starts: list, bed_mp3: Path, sfx_wav: Path, out_mp3: Path, total_dur: float):
+    """Build loud (-14 LUFS) crystal-clear studio voiceover + real ElevenLabs SFX + thriller cello score."""
+    inputs = []
+    delays = []
+    labels = []
+    for i, (mp3, st) in enumerate(zip(act_mp3s, act_starts)):
+        inputs += ["-i", str(mp3)]
+        ms = int(round(st * 1000))
+        delays.append(f"[{i}:a]adelay={ms}|{ms},apad=whole_dur={total_dur:.2f}[v{i}]")
+        labels.append(f"[v{i}]")
+    voice_mix_wav = out_mp3.parent / "_voice_master.wav"
+    fc_v = ";".join(delays) + f";{''.join(labels)}amix=inputs={len(act_mp3s)}:duration=first:normalize=0,highpass=f=75,loudnorm=I=-14:TP=-1.5:LRA=8[vo]"
+    subprocess.run(
+        ["ffmpeg", "-y", *inputs, "-filter_complex", fc_v, "-map", "[vo]", "-ar", str(SR), "-ac", "2", str(voice_mix_wav)],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
 
-    payload_js = json.dumps({
-        "dur": round(total_dur, 2),
-        "origin": {"name": orig["name"], "label": orig["label"], "lon": orig["lon"], "lat": orig["lat"]},
-        "dest": {"name": dest["name"], "label": dest["label"], "lon": dest["lon"], "lat": dest["lat"]},
-        "a3_a": a3["country_a"],
-        "a3_b": a3["country_b"],
-        "hubs": [{"name": h["name"], "label": h["label"].upper(), "lon": h["lon"], "lat": h["lat"]} for h in hubs],
-        "a6_countries": a6["countries"],
-        "tiles": tile_info,
-        "lines": karaoke_lines,
-        "t": {
-            "t0": round(t0, 2), "e0": round(e0, 2),
-            "t1": round(t1, 2), "e1": round(e1, 2),
-            "t2": round(t2, 2), "e2": round(e2, 2),
-            "h0": h0_s, "h1": h1_s, "h2": h2_s, "e3": round(e3, 2),
-            "t4": round(t4, 2), "e4": round(e4, 2),
-            "t5": round(t5, 2), "e5": round(e5, 2),
-            "t6": round(t6, 2), "e6": round(e6, 2),
-        },
+    # Loop seamless thriller score with vocal-clarity EQ carve so music feels rich and punchy without masking narrator!
+    fc_final = (
+        f"[0:a]volume=1.06[v];"
+        f"[1:a]aloop=loop=-1:size=48000*24,atrim=0:{total_dur:.2f},equalizer=f=2400:t=q:w=1.4:g=-4,volume=0.38,afade=t=in:st=0:d=0.9,afade=t=out:st={total_dur-1.8:.2f}:d=1.8[b];"
+        f"[2:a]volume=1.05[s];"
+        f"[v][b][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[out]"
+    )
+    subprocess.run([
+        "ffmpeg", "-y", "-i", str(voice_mix_wav), "-i", str(bed_mp3), "-i", str(sfx_wav),
+        "-filter_complex", fc_final, "-map", "[out]",
+        "-ar", str(SR), "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)
+    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    voice_mix_wav.unlink(missing_ok=True)
+
+
+def esc(s: str) -> str:
+    return html_lib.escape(str(s))
+
+
+def generate_html(ep: dict, total_dur: float, act_times: list, captions: list) -> str:
+    # Exact measured act start/end times synchronized to the spoken narration!
+    # act_times = [(s0, e0), (s1, e1), ..., (s6, e6)]
+    o, d = ep["origin"], ep["dest"]
+    a2, a3, a4, a5, a6, a7 = ep["act2"], ep["act3"], ep["act4"], ep["act5"], ep["act6"], ep["act7"]
+
+    s1, e1 = act_times[0]
+    s2, e2 = act_times[1]
+    s3, e3 = act_times[2]
+    s4, e4 = act_times[3]
+    s5, e5 = act_times[4]
+    s6, e6 = act_times[5]
+    s7, e7 = act_times[6]
+
+    d1 = e1 - s1
+    d3 = e3 - s3
+    d4 = e4 - s4
+    d6 = e6 - s6
+    d7 = total_dur - s7
+
+    ep_js = json.dumps({
+        "origin": o, "dest": d, "act3": a3, "act4": a4, "act6": a6,
+        "captions": captions, "dur": round(total_dur, 2),
     }, ensure_ascii=False)
 
-    # Helper to format short crisp photo URLs
-    p1 = photo_srcs[0] if len(photo_srcs) > 0 else "assets/photos/shot_1.jpg"
-    p2 = photo_srcs[1] if len(photo_srcs) > 1 else p1
-    p3 = photo_srcs[2] if len(photo_srcs) > 2 else p1
-    p4 = photo_srcs[3] if len(photo_srcs) > 3 else p1
-    p5 = photo_srcs[4] if len(photo_srcs) > 4 else p1
-    p6 = photo_srcs[5] if len(photo_srcs) > 5 else p1
-
-    row0_l = esc(a3["rows"][0]["left"]) if len(a3.get("rows", [])) > 0 else ""
-    row0_r = esc(a3["rows"][0]["right"]) if len(a3.get("rows", [])) > 0 else ""
-    row1_l = esc(a3["rows"][1]["left"]) if len(a3.get("rows", [])) > 1 else ""
-    row1_r = esc(a3["rows"][1]["right"]) if len(a3.get("rows", [])) > 1 else ""
-
-    return f"""<!DOCTYPE html>
+    return f"""<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>{esc(ep["title"])}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-  <script src="assets/map/world_countries.js"></script>
-  <style>
-    * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-    html, body {{
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #0d2a48;
-      font-family: 'Montserrat', sans-serif;
-      color: #ffffff;
-    }}
-    #stage {{
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      overflow: hidden;
-      background: #0d2a48;
-    }}
-    #map-canvas {{
-      position: absolute;
-      left: -140px;
-      top: -160px;
-      width: 1360px;
-      height: 2240px;
-      display: block;
-    }}
-    #vignette {{
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(6,16,30,0.48) 0%, rgba(6,16,30,0.04) 22%, rgba(6,16,30,0.02) 66%, rgba(6,16,30,0.62) 100%);
-    }}
-    #dark-wash {{
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(7,16,30,0.46) 0%, rgba(4,10,20,0.74) 100%);
-      opacity: 0;
-    }}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{esc(ep['title'])} — Map Documentary</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="assets/map/world_countries.js"></script>
+    <style>
+      @font-face {{
+        font-family: "DocMont";
+        src: url("assets/fonts/Montserrat-ExtraBold.ttf") format("truetype");
+        font-weight: 800; font-style: normal; font-display: block;
+      }}
+      @font-face {{
+        font-family: "DocBarlow";
+        src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+        font-weight: 700; font-style: normal; font-display: block;
+      }}
+      * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+      html, body {{
+        width: 1080px; height: 1920px; overflow: hidden; background: #06090a;
+        font-family: "DocMont", sans-serif; color: #f8fafc; -webkit-font-smoothing: antialiased;
+      }}
+      #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
+      .solid-bg {{ position: absolute; inset: 0; background: #06090a; z-index: 0; }}
+      #stage {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; perspective: 1200px; z-index: 1; }}
+      #map-tilt-wrap {{
+        position: absolute; left: -170px; top: -200px; width: 1420px; height: 2320px;
+        transform-style: preserve-3d; transform-origin: 50% 50%; z-index: 2;
+      }}
+      #map-canvas {{ width: 1420px; height: 2320px; display: block; }}
+      #vignette {{
+        position: absolute; inset: 0; pointer-events: none; z-index: 8;
+        background:
+          radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 36%, rgba(2,6,8,0.88) 100%),
+          linear-gradient(180deg, rgba(2,6,8,0.74) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 75%, rgba(2,6,8,0.88) 100%);
+      }}
+      #film-grain {{
+        position: absolute; inset: 0; pointer-events: none; opacity: 0.06; z-index: 9;
+        background-image:
+          repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.14) 0 1px, transparent 1px 4px),
+          repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px);
+      }}
+      .chapter-hdr {{ position: absolute; top: 175px; left: 48px; right: 90px; z-index: 48; opacity: 0; pointer-events: none; }}
+      .ch-title-wrap {{ display: inline-block; overflow: hidden; white-space: nowrap; }}
+      .ch-title {{
+        font-family: "DocMont", sans-serif; font-size: 36px; font-weight: 800;
+        letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff;
+        text-shadow: 0 0 22px rgba(255,255,255,0.35), 0 3px 14px rgba(0,0,0,0.95); line-height: 1.1;
+      }}
+      .ch-sub {{
+        margin-top: 7px; font-family: "DocBarlow", sans-serif; font-size: 19px;
+        letter-spacing: 0.12em; text-transform: uppercase; color: rgba(226,232,240,0.86);
+        text-shadow: 0 2px 10px rgba(0,0,0,0.95); line-height: 1.2;
+      }}
+      .hud-card {{
+        position: absolute; background: rgba(10,12,16,0.92); border: 2px solid rgba(255,255,255,0.56);
+        border-radius: 14px; box-shadow: 0 26px 65px rgba(0,0,0,0.9), 0 0 26px rgba(255,40,55,0.28);
+        overflow: hidden; z-index: 25; opacity: 0;
+      }}
+      .hud-card img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+      .hud-card-cap {{
+        position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 16px 12px;
+        background: linear-gradient(180deg, rgba(6,8,11,0) 0%, rgba(6,8,11,0.95) 55%);
+        border-bottom: 3px solid #ff2436;
+      }}
+      .hud-cap-title {{ font-family: "DocMont", sans-serif; font-size: 24px; font-weight: 800; letter-spacing: 0.04em; color: #ffffff; text-transform: uppercase; }}
+      .hud-cap-sub {{ margin-top: 3px; font-family: "DocBarlow", sans-serif; font-size: 17px; letter-spacing: 0.09em; color: #e2e8f0; text-transform: uppercase; }}
 
-    /* TOP HOOK / CHAPTER HEADER (CLEAN, BOLD, ZERO CLUTTER — TIKTOK SAFE ZONE) */
-    .top-header {{
-      position: absolute;
-      top: 120px;
-      left: 56px;
-      right: 56px;
-      text-align: center;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 20;
-    }}
-    .top-kicker {{
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(235, 32, 46, 0.96);
-      color: #ffffff;
-      font-family: 'Oswald', sans-serif;
-      font-size: 25px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      padding: 7px 22px;
-      border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-      margin-bottom: 14px;
-    }}
-    .live-dot {{
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #ffe033;
-      box-shadow: 0 0 10px #ffe033;
-    }}
-    .top-title {{
-      font-family: 'Anton', sans-serif;
-      font-size: 80px;
-      line-height: 1.02;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #ffffff;
-      -webkit-text-stroke: 2.5px #000000;
-      paint-order: stroke fill;
-      text-shadow: 0 6px 0 #000000, 0 14px 32px rgba(0,0,0,0.65);
-    }}
-    .top-sub {{
-      margin-top: 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 27px;
-      font-weight: 800;
-      color: #ffe033;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      text-shadow: 0 3px 0 #000000, 0 6px 18px rgba(0,0,0,0.85);
-    }}
+      #act2-layer {{ position: absolute; inset: 0; z-index: 28; opacity: 0; pointer-events: none; background: #04070a; overflow: hidden; }}
+      #act2-bg {{ position: absolute; inset: -40px; width: 1160px; height: 2000px; object-fit: cover; filter: brightness(0.55) contrast(1.18) saturate(0.75); }}
+      #act2-red-wash {{ position: absolute; inset: 0; background: radial-gradient(circle at 50% 54%, rgba(220,14,30,0.38) 0%, rgba(120,4,16,0.22) 48%, rgba(4,6,10,0.78) 100%); }}
+      #alert-hud {{
+        position: absolute; top: 770px; left: 50%; transform: translateX(-50%);
+        padding: 26px 46px; background: rgba(16,6,10,0.86); border: 3px solid #ff2436; border-radius: 14px;
+        box-shadow: 0 0 60px rgba(255,36,54,0.6), inset 0 0 28px rgba(255,36,54,0.22), 0 26px 65px rgba(0,0,0,0.92);
+        display: flex; align-items: center; gap: 20px; opacity: 0; z-index: 34; white-space: nowrap;
+      }}
+      .cf-main {{ font-family: "DocBarlow", sans-serif; font-size: 62px; font-weight: 700; letter-spacing: 0.08em; color: #ffffff; line-height: 0.94; text-shadow: 0 0 20px rgba(255,42,60,0.75); }}
+      .cf-sub {{ font-family: "DocBarlow", sans-serif; font-size: 26px; letter-spacing: 0.22em; color: #ff4252; margin-top: 4px; }}
 
-    /* FLOATING ROUNDED EVIDENCE PHOTO CARDS (FRESH PER EPISODE!) */
-    .photo-pop {{
-      position: absolute;
-      top: 390px;
-      right: 54px;
-      width: 440px;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 4px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
-      background: #0d1726;
-      opacity: 0;
-      transform-origin: center center;
-      z-index: 25;
-      pointer-events: none;
-    }}
-    .photo-pop.left {{
-      right: auto;
-      left: 54px;
-    }}
-    .photo-pop img {{
-      width: 100%;
-      height: 248px;
-      object-fit: cover;
-      display: block;
-    }}
-    .photo-cap {{
-      padding: 12px 18px;
-      background: rgba(9, 17, 30, 0.92);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }}
-    .photo-cap-title {{
-      font-family: 'Oswald', sans-serif;
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #ffe033;
-      text-transform: uppercase;
-    }}
-    .photo-cap-sub {{
-      font-size: 18px;
-      font-weight: 700;
-      color: #e2e8f0;
-      letter-spacing: 0.6px;
-    }}
+      .archival-clip {{ position: absolute; background: #eceae4; padding: 8px 8px 16px 8px; box-shadow: 0 24px 55px rgba(0,0,0,0.88); z-index: 25; opacity: 0; }}
+      .archival-clip img {{ width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.32) brightness(0.95); display: block; }}
+      #customs-3d-wrap {{ position: absolute; top: 855px; left: 50%; width: 660px; margin-left: -330px; perspective: 1100px; z-index: 30; opacity: 0; }}
+      #customs-paper {{
+        width: 100%; background: linear-gradient(155deg, #f8f7f3 0%, #eae8e1 55%, #f4f2ec 100%);
+        color: #14161c; padding: 24px 26px 26px; border-radius: 12px; border: 2px solid #d7d4cb;
+        box-shadow: 0 38px 90px rgba(0,0,0,0.92), 0 0 28px rgba(255,255,255,0.14);
+        display: flex; flex-direction: column; gap: 14px; transform-style: preserve-3d;
+      }}
+      .cd-header {{ background: #d91c24; color: #ffffff; padding: 10px 18px; border-radius: 5px; font-family: "DocBarlow", sans-serif; font-size: 42px; font-weight: 700; letter-spacing: 0.08em; text-align: center; }}
+      .cd-meta {{ text-align: center; font-family: "DocBarlow", sans-serif; font-size: 16px; letter-spacing: 0.22em; color: #52525b; margin-top: -8px; }}
+      .cd-photo-box {{ position: relative; width: 100%; height: 175px; border: 1.5px solid #27272a; overflow: hidden; }}
+      .cd-photo-box img {{ width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.28); }}
+      .cd-photo-tag {{ position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.94); color: #18181b; padding: 4px 12px; font-family: "DocBarlow", sans-serif; font-size: 18px; letter-spacing: 0.16em; border: 1px solid #18181b; }}
+      .cd-sec-label {{ font-family: "DocBarlow", sans-serif; font-size: 17px; letter-spacing: 0.2em; color: #71717a; border-bottom: 1.5px solid #d4d4d8; padding-bottom: 4px; }}
+      .cd-row {{ display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #e4e2db; border-left: 6px solid #d91c24; border-radius: 4px; }}
+      .cd-country {{ font-family: "DocMont", sans-serif; font-size: 26px; font-weight: 800; color: #111827; }}
+      .cd-pill {{ padding: 6px 14px; background: #d91c24; color: #ffffff; border-radius: 4px; font-family: "DocBarlow", sans-serif; font-size: 21px; letter-spacing: 0.1em; }}
 
-    /* FLOATING ALERT / HUB / DATA PILLS */
-    .info-pill {{
-      position: absolute;
-      top: 335px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(9, 17, 30, 0.88);
-      border: 3px solid #ffe033;
-      border-radius: 20px;
-      padding: 16px 32px;
-      text-align: center;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.62);
-      opacity: 0;
-      z-index: 26;
-      pointer-events: none;
-      max-width: 920px;
-    }}
-    .info-pill-kicker {{
-      font-family: 'Oswald', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      color: #ffe033;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-    }}
-    .info-pill-main {{
-      font-family: 'Anton', sans-serif;
-      font-size: 46px;
-      letter-spacing: 1.5px;
-      color: #ffffff;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }}
+      #crate-stage {{
+        position: absolute; top: 670px; left: 50%; width: 920px; height: 520px; margin-left: -460px;
+        border-radius: 18px; border: 3px solid rgba(255,255,255,0.72);
+        box-shadow: 0 38px 95px rgba(0,0,0,0.92), 0 0 42px rgba(255,255,255,0.18);
+        overflow: hidden; z-index: 30; opacity: 0; background: #140f0c;
+      }}
+      .crate-slide {{ position: absolute; inset: 0; opacity: 0; }}
+      .crate-slide img {{ width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72) contrast(1.15); }}
+      .crate-label-box {{
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-3deg);
+        padding: 18px 34px; background: rgba(248,246,240,0.94); border: 4px solid #dc2626;
+        border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.88); text-align: center; min-width: 540px;
+      }}
+      .crate-label-txt {{ font-family: "DocBarlow", sans-serif; font-size: 44px; font-weight: 700; letter-spacing: 0.08em; color: #b91c1c; }}
+      #crate-red-flash {{ position: absolute; inset: 0; background: rgba(235,16,36,0.52); mix-blend-mode: hard-light; opacity: 0; z-index: 5; }}
 
-    /* ACT 3 COMPARISON CHIP */
-    #chain-chip {{
-      position: absolute;
-      top: 390px;
-      left: 50px;
-      width: 470px;
-      background: rgba(9, 18, 32, 0.88);
-      border: 3px solid rgba(255, 255, 255, 0.88);
-      border-radius: 22px;
-      padding: 18px 22px;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.62);
-      opacity: 0;
-      z-index: 26;
-      pointer-events: none;
-    }}
-    .chain-head {{
-      font-family: 'Oswald', sans-serif;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: #ffe033;
-      text-transform: uppercase;
-      border-bottom: 2px solid rgba(255,255,255,0.2);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }}
-    .chain-row {{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 0;
-      font-size: 22px;
-      font-weight: 800;
-    }}
-    .chain-l {{ color: #ffffff; }}
-    .chain-r {{
-      color: #0b1220;
-      background: #ffe033;
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-family: 'Oswald', sans-serif;
-      letter-spacing: 1px;
-    }}
+      #trade-ticker-wrap {{ position: absolute; top: 190px; left: 48px; right: 48px; z-index: 38; opacity: 0; overflow: hidden; }}
+      #trade-ticker {{ display: flex; flex-direction: column; background: rgba(10,12,16,0.9); border: 2px solid rgba(255,255,255,0.55); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.86); overflow: hidden; }}
+      .tt-red {{ background: linear-gradient(90deg, #b91c1c, #ef233c); padding: 9px 22px; font-family: "DocBarlow", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.14em; color: #ffffff; text-align: center; }}
+      .tt-main {{ padding: 12px 20px; font-family: "DocBarlow", sans-serif; font-size: 42px; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; text-align: center; line-height: 1.05; }}
+      .stamp-badge {{
+        position: absolute; top: 28%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg);
+        padding: 6px 20px; border: 4px solid #ef233c; border-radius: 5px; background: rgba(255,255,255,0.92);
+        color: #dc2626; font-family: "DocMont", sans-serif; font-size: 30px; font-weight: 800; letter-spacing: 0.08em;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.7); z-index: 4;
+      }}
+      #billion44-box {{
+        position: absolute; top: 370px; left: 54px; right: 54px; height: 575px; border-radius: 18px;
+        background: #0d0507; border: 3px solid #ff2436;
+        box-shadow: 0 0 85px rgba(255,36,54,0.48), inset 0 0 70px rgba(255,20,36,0.25), 0 32px 95px rgba(0,0,0,0.94);
+        overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 32; opacity: 0;
+      }}
+      #b44-bg-img {{ position: absolute; inset: -20px; width: 1020px; height: 630px; object-fit: cover; filter: blur(4px) brightness(0.36) contrast(1.25) saturate(0.35); opacity: 0.85; }}
+      #b44-red-tint {{ position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, rgba(220,14,30,0.34) 0%, rgba(40,4,8,0.74) 75%), linear-gradient(180deg, rgba(255,36,54,0.26) 0%, transparent 25%, transparent 78%, rgba(255,36,54,0.3) 100%); }}
+      #b44-sheen {{ position: absolute; top: -100px; left: -340px; width: 260px; height: 860px; background: linear-gradient(90deg, transparent, rgba(255,90,105,0.34), transparent); transform: rotate(18deg); pointer-events: none; }}
+      .b44-content {{ position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 30px; }}
+      .b44-kicker {{ font-family: "DocBarlow", sans-serif; font-size: 28px; letter-spacing: 0.16em; color: #f8fafc; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }}
+      .b44-num {{ font-family: "DocBarlow", sans-serif; font-size: 235px; font-weight: 700; line-height: 0.84; margin-top: 10px; color: #ff1e30; text-shadow: 0 0 42px rgba(255,30,48,0.92), 0 0 96px rgba(255,20,38,0.55), 0 8px 26px rgba(0,0,0,0.9); }}
+      .b44-unit {{ font-family: "DocBarlow", sans-serif; font-size: 118px; font-weight: 700; letter-spacing: 0.06em; line-height: 0.88; color: #ff2a3c; text-shadow: 0 0 34px rgba(255,30,48,0.82), 0 6px 20px rgba(0,0,0,0.9); }}
+      .b44-divider-row {{ margin-top: 22px; display: flex; align-items: center; gap: 14px; font-family: "DocBarlow", sans-serif; font-size: 26px; letter-spacing: 0.12em; color: #f1f5f9; }}
+      .b44-line {{ width: 48px; height: 2px; background: rgba(255,255,255,0.55); }}
+      .b44-year {{ margin-top: 12px; padding: 6px 32px; background: #dc2626; border-radius: 5px; font-family: "DocBarlow", sans-serif; font-size: 29px; letter-spacing: 0.16em; color: #ffffff; box-shadow: 0 0 24px rgba(220,38,38,0.7); }}
 
-    /* ACT 5 MEGA STAT SLAM */
-    #mega-stat {{
-      position: absolute;
-      top: 290px;
-      left: 54px;
-      right: 54px;
-      text-align: center;
-      opacity: 0;
-      z-index: 28;
-      pointer-events: none;
-    }}
-    .mega-pill {{
-      display: inline-block;
-      background: #ef1d2b;
-      color: #ffffff;
-      font-family: 'Oswald', sans-serif;
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      padding: 8px 26px;
-      border-radius: 999px;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.55);
-      margin-bottom: 12px;
-    }}
-    .mega-num-row {{
-      display: flex;
-      justify-content: center;
-      align-items: baseline;
-      gap: 18px;
-    }}
-    .mega-num {{
-      font-family: 'Anton', sans-serif;
-      font-size: 168px;
-      line-height: 0.95;
-      color: #ffe033;
-      -webkit-text-stroke: 4px #000000;
-      paint-order: stroke fill;
-      text-shadow: 0 10px 0 #000000, 0 22px 42px rgba(0,0,0,0.75);
-    }}
-    .mega-unit {{
-      font-family: 'Anton', sans-serif;
-      font-size: 86px;
-      color: #ffffff;
-      -webkit-text-stroke: 3px #000000;
-      paint-order: stroke fill;
-      text-shadow: 0 8px 0 #000000;
-    }}
-    .mega-div {{
-      margin-top: 12px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 32px;
-      font-weight: 900;
-      color: #ffffff;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      text-shadow: 0 4px 0 #000000, 0 10px 24px rgba(0,0,0,0.85);
-    }}
-    .mega-cards {{
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }}
-    .mega-mini {{
-      background: rgba(10, 18, 34, 0.88);
-      border: 3px solid rgba(255,255,255,0.86);
-      border-radius: 20px;
-      padding: 18px 20px;
-      text-align: left;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.58);
-    }}
-    .mega-mini-t {{
-      font-family: 'Oswald', sans-serif;
-      font-size: 28px;
-      color: #ffe033;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }}
-    .mega-mini-s {{
-      margin-top: 4px;
-      font-size: 20px;
-      font-weight: 700;
-      color: #f1f5f9;
-      line-height: 1.25;
-    }}
+      #who-hud-clip {{ position: absolute; top: 185px; left: 48px; width: 984px; z-index: 38; opacity: 0; overflow: hidden; }}
+      #who-hud {{ width: 984px; display: flex; flex-direction: column; background: linear-gradient(180deg, rgba(16,20,26,0.95) 0%, rgba(8,10,14,0.97) 100%); border: 2px solid rgba(255,255,255,0.55); border-radius: 16px; box-shadow: 0 26px 70px rgba(0,0,0,0.92), 0 0 32px rgba(255,36,54,0.25); overflow: hidden; }}
+      .who-top-row {{ display: flex; align-items: center; justify-content: space-between; padding: 14px 26px; }}
+      .who-brand {{ display: flex; align-items: center; gap: 14px; }}
+      .who-text-col {{ display: flex; flex-direction: column; line-height: 0.95; }}
+      .who-word {{ font-family: "DocMont", sans-serif; font-size: 36px; font-weight: 800; color: #ffffff; }}
+      .who-est {{ font-family: "DocBarlow", sans-serif; font-size: 22px; letter-spacing: 0.16em; color: #cbd5e1; }}
+      .who-stat-box {{ display: flex; align-items: baseline; gap: 14px; padding: 6px 30px; background: rgba(255,24,40,0.14); border-left: 3.5px solid #ff2436; border-right: 3.5px solid #ff2436; border-radius: 8px; }}
+      .who-one, .who-ten {{ font-family: "DocBarlow", sans-serif; font-size: 84px; font-weight: 700; line-height: 0.88; color: #ff2436; text-shadow: 0 0 28px rgba(255,36,54,0.88); }}
+      .who-in {{ font-family: "DocBarlow", sans-serif; font-size: 52px; font-weight: 700; color: #ffffff; }}
+      .who-bot-row {{ display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 26px; background: rgba(220,38,38,0.22); border-top: 1.5px solid rgba(255,255,255,0.18); }}
+      .who-desc-main {{ font-family: "DocBarlow", sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; }}
+      .who-hazard {{ flex-shrink: 0; width: 145px; height: 22px; background: repeating-linear-gradient(-55deg, rgba(255,255,255,0.88) 0 8px, transparent 8px 17px); opacity: 0.9; border-radius: 2px; }}
 
-    /* ACT 6 GLOBAL RATIO CALLOUT */
-    #ratio-card {{
-      position: absolute;
-      top: 165px;
-      left: 54px;
-      right: 54px;
-      text-align: center;
-      opacity: 0;
-      z-index: 28;
-      pointer-events: none;
-    }}
-    .ratio-nums {{
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      background: rgba(9, 17, 30, 0.86);
-      border: 3px solid #ffe033;
-      border-radius: 24px;
-      padding: 12px 36px;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.65);
-    }}
-    .r-big {{
-      font-family: 'Anton', sans-serif;
-      font-size: 108px;
-      line-height: 1;
-      color: #ffe033;
-      -webkit-text-stroke: 2.5px #000000;
-      paint-order: stroke fill;
-    }}
-    .r-mid {{
-      font-family: 'Oswald', sans-serif;
-      font-size: 44px;
-      font-weight: 700;
-      color: #ffffff;
-    }}
-    .ratio-desc {{
-      margin-top: 14px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 30px;
-      font-weight: 900;
-      color: #ffffff;
-      text-transform: uppercase;
-      text-shadow: 0 4px 0 #000000, 0 10px 24px rgba(0,0,0,0.9);
-    }}
+      #promise-frame {{
+        position: absolute; top: 610px; left: 70px; width: 940px; height: 575px;
+        border-radius: 18px; border: 3px solid rgba(235,240,244,0.74);
+        box-shadow: 0 40px 105px rgba(0,0,0,0.95), 0 0 40px rgba(255,255,255,0.15), inset 0 0 38px rgba(0,0,0,0.85);
+        overflow: hidden; z-index: 32; opacity: 0; background: #06080b;
+      }}
+      .pf-slide {{ position: absolute; inset: -16px; width: 972px; height: 607px; object-fit: cover; opacity: 0; filter: contrast(1.12) saturate(0.8) brightness(0.92); }}
+      #promise-vignette {{ position: absolute; inset: 0; pointer-events: none; z-index: 5; box-shadow: inset 0 0 58px rgba(0,0,0,0.8); border: 4px dashed rgba(255,255,255,0.18); border-radius: 15px; }}
 
-    /* ACT 7 OUTRO CLIMAX */
-    #outro-card {{
-      position: absolute;
-      top: 430px;
-      left: 64px;
-      right: 64px;
-      text-align: center;
-      opacity: 0;
-      z-index: 28;
-      pointer-events: none;
-    }}
-    .outro-title {{
-      font-family: 'Anton', sans-serif;
-      font-size: 98px;
-      line-height: 1.02;
-      letter-spacing: 2px;
-      color: #ffe033;
-      -webkit-text-stroke: 3.5px #000000;
-      paint-order: stroke fill;
-      text-shadow: 0 8px 0 #000000, 0 20px 44px rgba(0,0,0,0.8);
-    }}
-    .outro-sub {{
-      margin-top: 18px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: #ffffff;
-      text-shadow: 0 4px 0 #000000, 0 10px 26px rgba(0,0,0,0.92);
-    }}
+      #caption-bar {{ position: absolute; bottom: 325px; left: 56px; right: 115px; z-index: 55; display: flex; justify-content: center; pointer-events: none; }}
+      #caption-pill {{
+        padding: 12px 26px; border-radius: 10px; background: rgba(6,9,12,0.84);
+        border: 1.5px solid rgba(255,255,255,0.24); box-shadow: 0 12px 32px rgba(0,0,0,0.88);
+        font-family: "DocMont", sans-serif; font-size: 34px; font-weight: 800;
+        color: #ffffff; text-align: center; line-height: 1.22; letter-spacing: 0.02em;
+        text-shadow: 0 3px 12px rgba(0,0,0,0.95); opacity: 0;
+      }}
+      #fade-end {{ position: absolute; inset: 0; background: #000000; z-index: 60; opacity: 0; pointer-events: none; }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="{esc(ep['slug'])}" data-start="0" data-duration="{total_dur:.2f}" data-width="1080" data-height="1920">
+      <div class="solid-bg"></div>
+      <audio id="bg-audio" src="assets/audio/audio.mp3" data-start="0" data-duration="{total_dur:.2f}" data-track-index="10"></audio>
+      <img id="sat-map-img" src="assets/map/world_sat_doc.jpg" alt="" style="position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none" />
 
-    /* REFERENCE-GRADE YELLOW-HIGHLIGHTED KARAOKE CAPTIONS (ZERO BLACK BOX!) */
-    #karaoke-box {{
-      position: absolute;
-      left: 52px;
-      right: 52px;
-      bottom: 340px;
-      min-height: 175px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      gap: 16px 26px;
-      text-align: center;
-      pointer-events: none;
-      z-index: 40;
-    }}
-    .kw {{
-      display: inline-block;
-      padding: 0 7px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 48px;
-      font-weight: 900;
-      line-height: 1.18;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      -webkit-text-stroke: 3px #000000;
-      paint-order: stroke fill;
-      text-shadow:
-        -3px -3px 0 #000, 3px -3px 0 #000,
-        -3px  3px 0 #000, 3px  3px 0 #000,
-         0px  6px 0 #000, 0px 12px 24px rgba(0,0,0,0.85);
-      transform-origin: center center;
-    }}
-    .kw.active {{
-      color: #ffe033;
-      transform: scale(1.09);
-    }}
-    .kw.past {{
-      color: #f8fafc;
-    }}
+      <div id="stage">
+        <div id="map-tilt-wrap"><canvas id="map-canvas" width="1420" height="2320"></canvas></div>
+        <div id="vignette"></div>
+        <div id="film-grain"></div>
 
-    #esri-credit {{
-      position: absolute;
-      right: 22px;
-      bottom: 18px;
-      font-size: 16px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.72);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.85);
-      pointer-events: none;
-      z-index: 35;
-    }}
-  </style>
-</head>
-<body>
-  <div id="stage" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="{total_dur:.2f}">
-    <img id="sat-base" src="assets/map/world_sat_vivid.jpg" alt="" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" />
-{flag_imgs_html}
-{tile_imgs_html}
-    <canvas id="map-canvas" width="1360" height="2240"></canvas>
-    <div id="vignette"></div>
-    <div id="dark-wash"></div>
+        <div class="chapter-hdr" id="h-1"><div class="ch-title-wrap" id="h-1-w"><div class="ch-title">{esc(ep['title'])}</div></div><div class="ch-sub">{esc(ep['subtitle'])}</div></div>
+        <div class="chapter-hdr" id="h-2"><div class="ch-title-wrap" id="h-2-w"><div class="ch-title">{esc(a2['title'])}</div></div><div class="ch-sub">{esc(a2['sub'])}</div></div>
+        <div class="chapter-hdr" id="h-3"><div class="ch-title-wrap" id="h-3-w"><div class="ch-title">{esc(a3['title'])}</div></div><div class="ch-sub">{esc(a3['sub'])}</div></div>
+        <div class="chapter-hdr" id="h-4"><div class="ch-title-wrap" id="h-4-w"><div class="ch-title">{esc(a4['title'])}</div></div><div class="ch-sub">{esc(a4['sub'])}</div></div>
+        <div class="chapter-hdr" id="h-5"><div class="ch-title-wrap" id="h-5-w"><div class="ch-title">{esc(a7['title'])}</div></div><div class="ch-sub">{esc(a7['sub'])}</div></div>
 
-    <!-- ACT 0: HOOK HEADER + ORIGIN PHOTO -->
-    <div id="hdr-0" class="top-header">
-      <div class="top-kicker"><span class="live-dot"></span>{esc(orig["label"])} · LIVE SATELLITE</div>
-      <div class="top-title">{esc(ep["title"])}</div>
-      <div class="top-sub">{esc(ep["subtitle"])}</div>
-    </div>
-    <div id="photo-1" class="photo-pop">
-      <img src="{esc(p1)}" alt="" />
-      <div class="photo-cap">
-        <div class="photo-cap-title">{esc(orig["card_title"])}</div>
-        <div class="photo-cap-sub">{esc(orig["card_sub"])}</div>
-      </div>
-    </div>
-
-    <!-- ACT 1: CHOKEPOINT HEADER + ALERT PILL + PHOTO 2 -->
-    <div id="hdr-1" class="top-header">
-      <div class="top-kicker"><span class="live-dot"></span>{esc(a2["badge_top"])} · {esc(a2["badge_sub"])}</div>
-      <div class="top-title">{esc(a2["title"])}</div>
-      <div class="top-sub">{esc(a2["sub"])}</div>
-    </div>
-    <div id="photo-2" class="photo-pop left">
-      <img src="{esc(p2)}" alt="" />
-      <div class="photo-cap">
-        <div class="photo-cap-title">{esc(a2["badge_top"])}</div>
-        <div class="photo-cap-sub">{esc(a2["badge_sub"])}</div>
-      </div>
-    </div>
-
-    <!-- ACT 2: GLOBAL CHAIN HEADER + COMPARISON CHIP + PHOTO 3 -->
-    <div id="hdr-2" class="top-header">
-      <div class="top-kicker"><span class="live-dot"></span>{esc(a3["doc_title"])}</div>
-      <div class="top-title">{esc(a3["title"])}</div>
-      <div class="top-sub">{esc(a3["sub"])}</div>
-    </div>
-    <div id="chain-chip">
-      <div class="chain-head">{esc(a3["doc_sec"])}</div>
-      <div class="chain-row"><span class="chain-l">{row0_l}</span><span class="chain-r">{row0_r}</span></div>
-      <div class="chain-row"><span class="chain-l">{row1_l}</span><span class="chain-r">{row1_r}</span></div>
-    </div>
-    <div id="photo-3" class="photo-pop">
-      <img src="{esc(p3)}" alt="" />
-      <div class="photo-cap">
-        <div class="photo-cap-title">{esc(dest["card_title"])}</div>
-        <div class="photo-cap-sub">{esc(dest["card_sub"])}</div>
-      </div>
-    </div>
-
-    <!-- ACT 3: 3-HUB RAPID HOP PILLS + PHOTO 4 -->
-    <div id="hub-pill-0" class="info-pill">
-      <div class="info-pill-kicker">STEP 1 · {esc(hubs[0]["label"])}</div>
-      <div class="info-pill-main">{esc(a4["stamp1"])}</div>
-    </div>
-    <div id="hub-pill-1" class="info-pill">
-      <div class="info-pill-kicker">STEP 2 · {esc(hubs[1]["label"])}</div>
-      <div class="info-pill-main">{esc(a4["stamp2"])}</div>
-    </div>
-    <div id="hub-pill-2" class="info-pill">
-      <div class="info-pill-kicker">STEP 3 · {esc(hubs[2]["label"])}</div>
-      <div class="info-pill-main">{esc(a4["stamp3"])}</div>
-    </div>
-    <div id="photo-4" class="photo-pop">
-      <img src="{esc(p4)}" alt="" />
-      <div class="photo-cap">
-        <div class="photo-cap-title">{esc(a4["title"])}</div>
-        <div class="photo-cap-sub">{esc(hubs[1]["label"])} → {esc(hubs[2]["label"])}</div>
-      </div>
-    </div>
-
-    <!-- ACT 4: MEGA STAT SLAM + PHOTO 5 -->
-    <div id="mega-stat">
-      <div class="mega-pill">{esc(a5["pill"])}</div>
-      <div class="mega-num-row">
-        <span class="mega-num">{esc(a5["big_num"])}</span>
-        <span class="mega-unit">{esc(a5["big_unit"])}</span>
-      </div>
-      <div class="mega-div">{esc(a5["divider"])}</div>
-      <div class="mega-cards">
-        <div class="mega-mini">
-          <div class="mega-mini-t">{esc(a5["left_title"])}</div>
-          <div class="mega-mini-s">{esc(a5["left_sub"])}</div>
+        <!-- ACT 1: Topic-matched Real Photography! -->
+        <div class="hud-card" id="cn-pop-1" style="top: 1090px; left: 75px; width: 430px; height: 270px; border-color: rgba(255,65,78,0.82)">
+          <img src="assets/cards/shot_1.jpg" alt="" />
+          <div class="hud-card-cap"><div class="hud-cap-title">{esc(o['card_title'])}</div><div class="hud-cap-sub">{esc(o['card_sub'])}</div></div>
         </div>
-        <div class="mega-mini">
-          <div class="mega-mini-t">{esc(a5["right_title"])}</div>
-          <div class="mega-mini-s">{esc(a5["right_sub"])}</div>
+        <div class="hud-card" id="dest-card" style="top: 400px; left: 50%; margin-left: -275px; width: 550px; height: 315px; border-color: rgba(255,255,255,0.76)">
+          <img src="assets/cards/shot_2.jpg" alt="" />
+          <div class="hud-card-cap" style="border-bottom-color: #60a5fa"><div class="hud-cap-title" style="font-size: 28px">{esc(d['card_title'])}</div><div class="hud-cap-sub" style="font-size: 19px; color: #93c5fd">{esc(d['card_sub'])}</div></div>
         </div>
+
+        <!-- ACT 2 -->
+        <div id="act2-layer">
+          <img id="act2-bg" src="assets/cards/shot_3.jpg" alt="" />
+          <div id="act2-red-wash"></div>
+          <div id="alert-hud">
+            <svg width="58" height="52" viewBox="0 0 46 42" fill="none">
+              <path d="M23 3L43 39H3L23 3Z" fill="rgba(255,36,54,0.22)" stroke="#ff2436" stroke-width="3.2" stroke-linejoin="round" />
+              <rect x="21" y="15" width="4" height="12" rx="1" fill="#ffffff" />
+              <circle cx="23" cy="33" r="2.4" fill="#ffffff" />
+            </svg>
+            <div><div class="cf-main">{esc(a2['badge_top'])}</div><div class="cf-sub">{esc(a2['badge_sub'])}</div></div>
+          </div>
+        </div>
+
+        <!-- ACT 3 -->
+        <div class="archival-clip" id="pol-1" style="top: 345px; right: 70px; width: 270px; height: 185px; transform: rotate(7deg)"><img src="assets/cards/shot_4.jpg" alt="" /></div>
+        <div class="archival-clip" id="pol-2" style="top: 405px; left: 55px; width: 265px; height: 182px; transform: rotate(-7deg)"><img src="assets/cards/shot_5.jpg" alt="" /></div>
+        <div id="customs-3d-wrap">
+          <div id="customs-paper">
+            <div class="cd-header">{esc(a3['doc_title'])}</div>
+            <div class="cd-meta">{esc(a3['doc_meta'])}</div>
+            <div class="cd-photo-box"><img src="assets/cards/shot_6.jpg" alt="" /><div class="cd-photo-tag">VERIFIED</div></div>
+            <div class="cd-sec-label">{esc(a3['doc_sec'])}</div>
+            <div class="cd-row"><span class="cd-country">{esc(a3['rows'][0]['left'])}</span><span class="cd-pill">{esc(a3['rows'][0]['right'])}</span></div>
+            <div class="cd-row"><span class="cd-country">{esc(a3['rows'][1]['left'])}</span><span class="cd-pill">{esc(a3['rows'][1]['right'])}</span></div>
+          </div>
+        </div>
+
+        <!-- ACT 4 -->
+        <div id="crate-stage">
+          <div class="crate-slide" id="crate-1"><img src="assets/cards/shot_1.jpg" alt="" /><div class="crate-label-box"><div class="crate-label-txt">{esc(a4['stamp1'])}</div></div></div>
+          <div class="crate-slide" id="crate-2"><img src="assets/cards/shot_3.jpg" alt="" /><div class="crate-label-box"><div class="crate-label-txt">{esc(a4['stamp2'])}</div></div></div>
+          <div class="crate-slide" id="crate-3"><img src="assets/cards/shot_4.jpg" alt="" /><div class="crate-label-box"><div class="crate-label-txt">{esc(a4['stamp3'])}</div></div></div>
+          <div id="crate-red-flash"></div>
+        </div>
+
+        <!-- ACT 5 -->
+        <div id="trade-ticker-wrap"><div id="trade-ticker"><div class="tt-red">{esc(a5['ticker_red'])}</div><div class="tt-main">{esc(a5['ticker_main'])}</div></div></div>
+        <div id="billion44-box">
+          <img id="b44-bg-img" src="assets/cards/shot_2.jpg" alt="" />
+          <div id="b44-red-tint"></div>
+          <div id="b44-sheen"></div>
+          <div class="b44-content">
+            <div class="b44-kicker">{esc(a5['kicker'])}</div>
+            <div class="b44-num">{esc(a5['big_num'])}</div>
+            <div class="b44-unit">{esc(a5['big_unit'])}</div>
+            <div class="b44-divider-row"><span class="b44-line"></span><span>{esc(a5['divider'])}</span><span class="b44-line"></span></div>
+            <div class="b44-year">{esc(a5['pill'])}</div>
+          </div>
+        </div>
+        <div class="hud-card" id="ev-tr-1" style="top: 990px; left: 54px; width: 468px; height: 295px; border-color: rgba(255,255,255,0.6)">
+          <img src="assets/cards/shot_5.jpg" alt="" />
+          <div class="stamp-badge">{esc(a5['left_stamp'])}</div>
+          <div class="hud-card-cap"><div class="hud-cap-title" style="font-size: 22px">{esc(a5['left_title'])}</div><div class="hud-cap-sub" style="font-size: 15px">{esc(a5['left_sub'])}</div></div>
+        </div>
+        <div class="hud-card" id="ev-tr-2" style="top: 990px; right: 54px; width: 468px; height: 295px; border-color: rgba(255,255,255,0.6)">
+          <img src="assets/cards/shot_6.jpg" alt="" />
+          <div class="hud-card-cap"><div class="hud-cap-title" style="font-size: 22px">{esc(a5['right_title'])}</div><div class="hud-cap-sub" style="font-size: 15px">{esc(a5['right_sub'])}</div></div>
+        </div>
+
+        <!-- ACT 6 -->
+        <div id="who-hud-clip">
+          <div id="who-hud">
+            <div class="who-top-row">
+              <div class="who-brand">
+                <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="22" stroke="#ffffff" stroke-width="1.8" opacity="0.9" />
+                  <ellipse cx="32" cy="32" rx="11" ry="22" stroke="#ffffff" stroke-width="1.3" opacity="0.7" />
+                  <line x1="10" y1="32" x2="54" y2="32" stroke="#ffffff" stroke-width="1.3" opacity="0.7" />
+                  <line x1="14" y1="21" x2="50" y2="21" stroke="#ffffff" stroke-width="1.2" opacity="0.6" />
+                  <line x1="14" y1="43" x2="50" y2="43" stroke="#ffffff" stroke-width="1.2" opacity="0.6" />
+                </svg>
+                <div class="who-text-col"><span class="who-word">{esc(a6['org'])}</span><span class="who-est">{esc(a6['org_sub'])}</span></div>
+              </div>
+              <div class="who-stat-box"><span class="who-one">{esc(a6['stat_a'])}</span><span class="who-in">{esc(a6['stat_mid'])}</span><span class="who-ten">{esc(a6['stat_b'])}</span></div>
+            </div>
+            <div class="who-bot-row"><span class="who-desc-main">{esc(a6['desc'])}</span><div class="who-hazard"></div></div>
+          </div>
+        </div>
+        <div class="hud-card" id="ev-who-1" style="top: 465px; left: 48px; width: 474px; height: 270px; border-color: rgba(255,255,255,0.68)">
+          <img src="assets/cards/shot_1.jpg" alt="" />
+          <div class="hud-card-cap"><div class="hud-cap-title" style="font-size: 21px">{esc(a6['cards'][0]['title'])}</div><div class="hud-cap-sub" style="font-size: 15px">{esc(a6['cards'][0]['sub'])}</div></div>
+        </div>
+        <div class="hud-card" id="ev-who-2" style="top: 465px; right: 48px; width: 474px; height: 270px; border-color: rgba(255,255,255,0.68)">
+          <img src="assets/cards/shot_2.jpg" alt="" />
+          <div class="hud-card-cap"><div class="hud-cap-title" style="font-size: 21px">{esc(a6['cards'][1]['title'])}</div><div class="hud-cap-sub" style="font-size: 15px">{esc(a6['cards'][1]['sub'])}</div></div>
+        </div>
+        <div class="hud-card" id="ev-who-3" style="top: 1030px; left: 50%; width: 560px; height: 300px; margin-left: -280px; border-color: rgba(255,255,255,0.68)">
+          <img src="assets/cards/shot_4.jpg" alt="" />
+          <div class="stamp-badge" style="font-size: 26px; top: 32%">{esc(a6['cards'][2].get('stamp', 'EXPOSED'))}</div>
+          <div class="hud-card-cap"><div class="hud-cap-title" style="font-size: 22px">{esc(a6['cards'][2]['title'])}</div><div class="hud-cap-sub" style="font-size: 16px">{esc(a6['cards'][2]['sub'])}</div></div>
+        </div>
+
+        <!-- ACT 7 -->
+        <div id="promise-frame">
+          <img class="pf-slide" id="pf-1" src="assets/cards/shot_3.jpg" alt="" />
+          <img class="pf-slide" id="pf-2" src="assets/cards/shot_5.jpg" alt="" />
+          <img class="pf-slide" id="pf-3" src="assets/cards/shot_6.jpg" alt="" />
+          <div id="promise-vignette"></div>
+        </div>
+
+        <div id="caption-bar"><div id="caption-pill"></div></div>
+        <div id="fade-end"></div>
       </div>
     </div>
 
-    <!-- ACT 5: GLOBAL IMPACT WEB + RATIO CALLOUT + PHOTO 6 -->
-    <div id="ratio-card">
-      <div class="ratio-nums">
-        <span class="r-big">{esc(a6["stat_a"])}</span>
-        <span class="r-mid">{esc(a6["stat_mid"])}</span>
-        <span class="r-big">{esc(a6["stat_b"])}</span>
-      </div>
-      <div class="ratio-desc">{esc(a6["desc"])}</div>
-    </div>
-    <div id="photo-6" class="photo-pop left" style="top: 410px; width: 390px;">
-      <img src="{esc(p6)}" alt="" style="height: 220px;" />
-      <div class="photo-cap">
-        <div class="photo-cap-title">{esc(a6["org"])} · {esc(a6["org_sub"])}</div>
-        <div class="photo-cap-sub">{esc(a6["cards"][0]["title"])}</div>
-      </div>
-    </div>
+    <script>
+      const EP = {ep_js};
+      const mapCanvas = document.getElementById("map-canvas");
+      const ctx = mapCanvas.getContext("2d");
+      const satImg = document.getElementById("sat-map-img");
+      const capPill = document.getElementById("caption-pill");
+      const COUNTRIES = window.__COUNTRIES || {{}};
 
-    <!-- ACT 6: CLOSING CLIMAX -->
-    <div id="outro-card">
-      <div class="outro-title">{esc(a7["title"])}</div>
-      <div class="outro-sub">{esc(a7["sub"])}</div>
-    </div>
-
-    <!-- WORD-BY-WORD YELLOW KARAOKE CAPTIONS -->
-    <div id="karaoke-box"></div>
-    <div id="esri-credit">Tiles © Esri, Earthstar Geographics</div>
-
-    <div class="track" data-track-id="audio-track">
-      <audio id="main-audio" class="clip" data-start="0" data-duration="{total_dur:.2f}" src="assets/audio/final_mix.wav"></audio>
-    </div>
-  </div>
-
-  <script>
-    const D = {payload_js};
-    const COUNTRIES = window.__COUNTRIES || {{}};
-    const canvas = document.getElementById("map-canvas");
-    const ctx = canvas.getContext("2d");
-    const satBase = document.getElementById("sat-base");
-    const karaokeBox = document.getElementById("karaoke-box");
-
-    const flagMap = {{}};
-    document.querySelectorAll("img[data-country]").forEach((el) => {{
-      flagMap[el.getAttribute("data-country")] = el;
-    }});
-    const tileMap = {{}};
-    document.querySelectorAll("img[data-tile-key]").forEach((el) => {{
-      tileMap[el.getAttribute("data-tile-key")] = el;
-    }});
-
-    // Animated deterministic state driven purely by paused GSAP master timeline!
-    const cam = {{
-      lon: {orig["lon"]},
-      lat: {orig["lat"]},
-      zoom: {max(1.4, z_orig * 0.72):.2f},
-      mode: 0,       // 0=origin, 1=orig_tight, 2=a3_chain, 3=hub0, 4=hub1, 5=hub2, 6=mega, 7=a6_web, 8=outro
-      flagAlpha: 0,
-      routeProg: 0,
-      pulse: 0,
-      tileKey: "origin",
-      curTime: 0,
-    }};
-
-    function project(lon, lat) {{
-      const z = Math.max(1.92, cam.zoom);
-      const scaleX = (2400 * z) / 360;
-      const scaleY = (1200 * z) / 180;
-      // Clamp effective camera latitude so satellite Earth fills 100% of vertical frame (ZERO black pole gaps!)
-      const maxLat = Math.max(0, 90 - (1120 / scaleY));
-      const effLat = Math.max(-maxLat, Math.min(maxLat, cam.lat));
-      return {{
-        x: 680 + (lon - cam.lon) * scaleX,
-        y: 1120 - (lat - effLat) * scaleY,
+      const cam = {{
+        lon: EP.origin.lon, lat: EP.origin.lat, zoom: EP.origin.zoom,
+        tiltX: 14, rotZ: 0, hlOrigin: 1, hlDest: 0, hlA3Fire: 0, hlA3Pair: 0,
+        hlHub0: 0, hlHub1: 0, hlHub2: 0, hlGroup: 0, beamMain: 0,
+        pinOrigin: 0, pinDest: 0, pinA3: 0, pinHubs: 0, pinGroup: 0, radarPulse: 0,
       }};
-    }}
 
-    function tracePolygons(polys) {{
-      ctx.beginPath();
-      let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
-      for (const poly of polys) {{
-        for (const ring of poly) {{
-          for (let i = 0; i < ring.length; i++) {{
-            const pt = project(ring[i][0], ring[i][1]);
-            if (pt.x < minX) minX = pt.x;
-            if (pt.x > maxX) maxX = pt.x;
-            if (pt.y < minY) minY = pt.y;
-            if (pt.y > maxY) maxY = pt.y;
-            if (i === 0) ctx.moveTo(pt.x, pt.y);
-            else ctx.lineTo(pt.x, pt.y);
-          }}
-          ctx.closePath();
-        }}
-      }}
-      return {{ minX, minY, maxX, maxY, w: maxX - minX, h: maxY - minY }};
-    }}
+      const CW = 1420, CH = 2320, WORLD_BASE_W = 2400;
 
-    function drawFlagCountry(name, label, alpha, borderColor) {{
-      if (alpha <= 0.01) return;
-      const polys = COUNTRIES[name];
-      if (!polys || !polys.length) return;
-      const img = flagMap[name];
-
-      ctx.save();
-      ctx.globalAlpha = Math.min(1, alpha);
-
-      // Soft 3D lift shadow behind country silhouette
-      ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
-      ctx.shadowBlur = 26;
-      ctx.shadowOffsetY = 10;
-      const b = tracePolygons(polys);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
-      ctx.fill();
-      ctx.restore();
-
-      // Clip real HD national flag cleanly inside exact borders!
-      ctx.save();
-      tracePolygons(polys);
-      ctx.clip();
-      if (img && img.complete && img.naturalWidth > 0 && b.w > 2 && b.h > 2) {{
-        const imgAspect = img.naturalWidth / img.naturalHeight;
-        const boxAspect = b.w / b.h;
-        let dw = b.w, dh = b.h, dx = b.minX, dy = b.minY;
-        if (boxAspect > imgAspect) {{
-          dh = b.w / imgAspect;
-          dy = b.minY - (dh - b.h) * 0.5;
-        }} else {{
-          dw = b.h * imgAspect;
-          dx = b.minX - (dw - b.w) * 0.5;
-        }}
-        ctx.drawImage(img, dx, dy, dw, dh);
-      }} else {{
-        ctx.fillStyle = "#ffe033";
-        ctx.fill();
-      }}
-      ctx.restore();
-
-      // Crisp bright glowing border
-      tracePolygons(polys);
-      ctx.strokeStyle = borderColor || "#ffffff";
-      ctx.lineWidth = 4.2;
-      ctx.lineJoin = "round";
-      ctx.shadowColor = borderColor === "#ffe033" ? "rgba(255,224,51,0.85)" : "rgba(255,255,255,0.75)";
-      ctx.shadowBlur = 14;
-      ctx.stroke();
-      ctx.restore();
-
-      // Clean bold country label (clamped strictly inside safe zone ABOVE karaoke captions!)
-      if (label && b.w > 1 && b.h > 1) {{
-        const cx = Math.max(250, Math.min(1110, (b.minX + b.maxX) * 0.5));
-        const rawY = b.h > 360 ? (b.minY + b.maxY) * 0.5 : (b.maxY + 34);
-        const cy = Math.max(540, Math.min(1410, rawY));
-        ctx.save();
-        ctx.globalAlpha = Math.min(1, alpha);
-        ctx.font = "900 30px 'Montserrat', sans-serif";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.lineWidth = 8;
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#000000";
-        ctx.strokeText(label.toUpperCase(), cx, cy);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(label.toUpperCase(), cx, cy);
-        ctx.restore();
-      }}
-    }}
-
-    function drawPulsingBeacon(lon, lat, color) {{
-      const p = project(lon, lat);
-      const r1 = 14 + (cam.pulse % 1) * 58;
-      const a1 = Math.max(0, 1 - (cam.pulse % 1));
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r1, 0, Math.PI * 2);
-      ctx.strokeStyle = color || "#ffe033";
-      ctx.globalAlpha = a1 * 0.85;
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 10, 0, Math.PI * 2);
-      ctx.fillStyle = color || "#ef1d2b";
-      ctx.fill();
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = "#ffffff";
-      ctx.stroke();
-      ctx.restore();
-    }}
-
-    function drawAnimatedArc(lon1, lat1, lon2, lat2, prog, color) {{
-      if (prog <= 0.01) return;
-      const p1 = project(lon1, lat1);
-      const p2 = project(lon2, lat2);
-      const mx = (p1.x + p2.x) * 0.5;
-      const my = (p1.y + p2.y) * 0.5;
-      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-      const cy = my - Math.min(260, dist * 0.28);
-
-      const steps = 64;
-      const maxStep = Math.max(1, Math.floor(steps * Math.min(1, prog)));
-      ctx.save();
-      ctx.beginPath();
-      for (let i = 0; i <= maxStep; i++) {{
-        const t = i / steps;
-        const it = 1 - t;
-        const x = it * it * p1.x + 2 * it * t * mx + t * t * p2.x;
-        const y = it * it * p1.y + 2 * it * t * cy + t * t * p2.y;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }}
-      // Glowing halo
-      ctx.strokeStyle = color === "#ef1d2b" ? "rgba(239,29,43,0.42)" : "rgba(255,224,51,0.42)";
-      ctx.lineWidth = 14;
-      ctx.lineCap = "round";
-      ctx.stroke();
-
-      // Crisp animated dashed core
-      ctx.setLineDash([18, 12]);
-      ctx.lineDashOffset = -cam.curTime * 48;
-      ctx.strokeStyle = color || "#ffe033";
-      ctx.lineWidth = 5.5;
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Moving glowing head orb
-      const ht = maxStep / steps;
-      const iht = 1 - ht;
-      const hx = iht * iht * p1.x + 2 * iht * ht * mx + ht * ht * p2.x;
-      const hy = iht * iht * p1.y + 2 * iht * ht * cy + ht * ht * p2.y;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 11, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.shadowColor = color || "#ffe033";
-      ctx.shadowBlur = 18;
-      ctx.fill();
-      ctx.restore();
-    }}
-
-    function drawEsriTile(key) {{
-      const info = D.tiles[key];
-      const img = tileMap[key];
-      if (!info || !img || !img.complete || !img.naturalWidth) return;
-      const tl = project(info.minLon, info.maxLat);
-      const br = project(info.maxLon, info.minLat);
-      const w = br.x - tl.x;
-      const h = br.y - tl.y;
-      if (w > 20 && h > 20) {{
-        ctx.drawImage(img, tl.x, tl.y, w, h);
-      }}
-    }}
-
-    function drawMap() {{
-      ctx.fillStyle = "#0e3054";
-      ctx.fillRect(0, 0, 1360, 2240);
-
-      // 1. Vivid global base satellite (wrapped horizontally so no seams near dateline)
-      const tl = project(-180, 90);
-      const br = project(180, -90);
-      const mw = br.x - tl.x;
-      const mh = br.y - tl.y;
-      if (satBase && satBase.complete && satBase.naturalWidth > 0) {{
-        for (const shift of [-mw, 0, mw]) {{
-          ctx.drawImage(satBase, tl.x + shift, tl.y, mw, mh);
-        }}
+      function project(lon, lat) {{
+        const baseW = WORLD_BASE_W * cam.zoom, baseH = baseW * 0.5;
+        const cx = ((cam.lon + 180) / 360) * baseW, cy = ((90 - cam.lat) / 180) * baseH;
+        return [((lon + 180) / 360) * baseW - cx + CW * 0.5, ((90 - lat) / 180) * baseH - cy + CH * 0.5];
       }}
 
-      // 2. Razor-sharp pixel-exact Esri World Imagery HD tile for current region!
-      if (cam.tileKey && D.tiles[cam.tileKey]) {{
-        drawEsriTile(cam.tileKey);
-      }}
-
-      // 3. Subtle crisp white international border lines on background countries
-      ctx.save();
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
-      ctx.lineWidth = 1.1;
-      for (const name of Object.keys(COUNTRIES)) {{
-        const polys = COUNTRIES[name];
-        if (!polys) continue;
+      function traceCountry(name) {{
+        const geom = COUNTRIES[name];
+        if (!geom) return false;
         ctx.beginPath();
-        for (const poly of polys) {{
-          for (const ring of poly) {{
-            for (let i = 0; i < ring.length; i++) {{
-              const pt = project(ring[i][0], ring[i][1]);
-              if (i === 0) ctx.moveTo(pt.x, pt.y);
-              else ctx.lineTo(pt.x, pt.y);
+        function walk(node) {{
+          if (!Array.isArray(node) || node.length === 0) return;
+          if (typeof node[0][0] === "number") {{
+            for (let i = 0; i < node.length; i++) {{
+              const [x, y] = project(node[i][0], node[i][1]);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }}
             ctx.closePath();
+          }} else {{ for (const child of node) walk(child); }}
+        }}
+        walk(geom);
+        return true;
+      }}
+
+      function drawExtruded(name, opts) {{
+        const alpha = opts.alpha ?? 1;
+        if (alpha <= 0.01 || !COUNTRIES[name]) return;
+        ctx.save(); ctx.globalAlpha = alpha;
+        if (opts.extrude) {{
+          ctx.save(); ctx.translate(0, 12); traceCountry(name);
+          ctx.fillStyle = "rgba(0,0,0,0.72)"; ctx.shadowColor = opts.shadowColor || "rgba(0,0,0,0.9)"; ctx.shadowBlur = 28; ctx.fill(); ctx.restore();
+        }}
+        traceCountry(name);
+        if (opts.gradCenter) {{
+          const [gx, gy] = project(opts.gradCenter[0], opts.gradCenter[1]);
+          const rad = (opts.gradRadius || 260) * Math.min(3.2, Math.max(0.65, cam.zoom * 0.45));
+          const g = ctx.createRadialGradient(gx, gy, rad * 0.08, gx, gy, rad);
+          g.addColorStop(0, opts.c0); g.addColorStop(0.55, opts.c1); g.addColorStop(1, opts.c2);
+          ctx.fillStyle = g;
+        }} else {{ ctx.fillStyle = opts.fill || "rgba(185,16,28,0.48)"; }}
+        if (opts.shadowColor) {{ ctx.shadowColor = opts.shadowColor; ctx.shadowBlur = opts.shadowBlur || 36; }}
+        ctx.fill();
+        if (opts.stroke) {{
+          traceCountry(name); ctx.strokeStyle = opts.stroke; ctx.lineWidth = opts.lineWidth || 2.8;
+          ctx.shadowColor = opts.strokeGlow || opts.stroke; ctx.shadowBlur = 12;
+          if (opts.dash) ctx.setLineDash(opts.dash); ctx.stroke(); ctx.setLineDash([]);
+        }}
+        ctx.restore();
+      }}
+
+      function drawPill(lon, lat, text, alpha, dx = 0, dy = 0, fontSize = 21) {{
+        if (alpha <= 0.02) return;
+        const [bx, by] = project(lon, lat); const x = bx + dx, y = by + dy;
+        ctx.save(); ctx.globalAlpha = alpha; ctx.font = `800 ${{fontSize}}px DocMont, sans-serif`;
+        const tw = ctx.measureText(text).width, pw = tw + 24, ph = fontSize + 15;
+        ctx.fillStyle = "rgba(8,11,15,0.94)"; ctx.strokeStyle = "rgba(255,255,255,0.42)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(x - pw / 2, y - ph / 2, pw, ph, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y + 1);
+        ctx.restore();
+      }}
+
+      function drawLeader(lon, lat, label, alpha, ox, oy) {{
+        if (alpha <= 0.02) return;
+        const [x1, y1] = project(lon, lat); const x2 = x1 + ox, y2 = y1 + oy;
+        ctx.save(); ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x1, y1, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.78)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.font = "700 25px DocBarlow, sans-serif"; ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "rgba(0,0,0,0.95)"; ctx.shadowBlur = 12;
+        ctx.textAlign = ox >= 0 ? "left" : "right"; ctx.textBaseline = "middle";
+        ctx.fillText(label, x2 + (ox >= 0 ? 8 : -8), y2);
+        ctx.restore();
+      }}
+
+      function drawComet(lon1, lat1, lon2, lat2, prog) {{
+        if (prog <= 0.005) return;
+        const [x1, y1] = project(lon1, lat1); const [x2, y2] = project(lon2, lat2);
+        const mx = (x1 + x2) * 0.5, my = (y1 + y2) * 0.5 - Math.hypot(x2 - x1, y2 - y1) * 0.16;
+        const steps = 64, maxI = Math.floor(steps * Math.min(1, prog));
+        if (maxI < 1) return;
+        ctx.save(); ctx.beginPath();
+        for (let i = 0; i <= maxI; i++) {{
+          const t = i / steps;
+          const x = (1 - t) * (1 - t) * x1 + 2 * (1 - t) * t * mx + t * t * x2;
+          const y = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * my + t * t * y2;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }}
+        ctx.strokeStyle = "#ff5424"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.shadowColor = "#ff5424"; ctx.shadowBlur = 24; ctx.stroke();
+        const tt = Math.min(1, prog);
+        const hx = (1 - tt) * (1 - tt) * x1 + 2 * (1 - tt) * tt * mx + tt * tt * x2;
+        const hy = (1 - tt) * (1 - tt) * y1 + 2 * (1 - tt) * tt * my + tt * tt * y2;
+        const g = ctx.createRadialGradient(hx, hy, 1, hx, hy, 24);
+        g.addColorStop(0, "#ffffff"); g.addColorStop(0.35, "#ff7b29"); g.addColorStop(1, "rgba(255,36,54,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 24, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }}
+
+      function updateCaption(t) {{
+        const caps = EP.captions || [];
+        let active = null;
+        for (let i = 0; i < caps.length; i++) {{
+          if (t >= caps[i].start && t <= caps[i].end) {{ active = caps[i].text; break; }}
+        }}
+        if (active) {{ capPill.textContent = active; capPill.style.opacity = "1"; }}
+        else {{ capPill.style.opacity = "0"; }}
+      }}
+
+      const HUB_PALETTES = {{
+        mint: ["rgba(145,255,208,0.98)", "rgba(62,235,160,0.95)", "rgba(26,175,118,0.92)", "rgba(74,255,180,0.95)", "#ecfdf5"],
+        blue: ["rgba(56,152,255,0.92)", "rgba(22,88,198,0.92)", "rgba(10,36,96,0.92)", "rgba(56,189,248,0.9)", "#93c5fd"],
+        gold: ["rgba(248,205,98,0.94)", "rgba(186,134,42,0.92)", "rgba(102,68,20,0.94)", "rgba(250,204,21,0.78)", "#fef08a"],
+      }};
+
+      function renderMapAt(timeSec) {{
+        updateCaption(timeSec);
+        ctx.clearRect(0, 0, CW, CH);
+        ctx.fillStyle = "#060b0d"; ctx.fillRect(0, 0, CW, CH);
+        const baseW = WORLD_BASE_W * cam.zoom, baseH = baseW * 0.5;
+        const cx = ((cam.lon + 180) / 360) * baseW, cy = ((90 - cam.lat) / 180) * baseH;
+        const ox = CW * 0.5 - cx, oy = CH * 0.5 - cy;
+        if (satImg.complete && satImg.naturalWidth > 0) {{
+          ctx.save();
+          if (cam.zoom > 14) ctx.globalAlpha = Math.max(0.28, 1 - (cam.zoom - 14) / 70);
+          ctx.drawImage(satImg, ox - baseW, oy, baseW, baseH);
+          ctx.drawImage(satImg, ox, oy, baseW, baseH);
+          ctx.drawImage(satImg, ox + baseW, oy, baseW, baseH);
+          ctx.restore();
+        }}
+        const drift = (timeSec * 18) % CW;
+        for (const [fx, fy, rad, op] of [[0.2,0.24,380,0.09],[0.75,0.36,440,0.11],[0.35,0.68,420,0.09]]) {{
+          const x = ((fx * CW + drift) % (CW + rad * 2)) - rad, y = fy * CH;
+          const g = ctx.createRadialGradient(x, y, 20, x, y, rad);
+          g.addColorStop(0, `rgba(215,228,232,${{op}})`); g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+        }}
+        drawExtruded(EP.origin.name, {{ alpha: cam.hlOrigin, extrude: true, gradCenter: [EP.origin.lon, EP.origin.lat], c0: "rgba(255,38,42,0.94)", c1: "rgba(196,6,18,0.92)", c2: "rgba(95,2,10,0.92)", shadowColor: "rgba(255,20,34,0.72)", shadowBlur: 44, stroke: "rgba(255,255,255,0.92)", dash: [4,7] }});
+        if (cam.radarPulse > 0.02) {{
+          const [rx, ry] = project(EP.origin.lon, EP.origin.lat);
+          ctx.save(); ctx.globalAlpha = cam.radarPulse; ctx.strokeStyle = "rgba(255,255,255,0.78)"; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(rx, ry, 22 + ((timeSec * 45) % 44), 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(rx, ry, 11, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }}
+        drawExtruded(EP.dest.name, {{ alpha: cam.hlDest, extrude: true, gradCenter: [EP.dest.lon, EP.dest.lat], c0: "rgba(56,152,255,0.48)", c1: "rgba(22,88,178,0.38)", c2: "rgba(10,44,96,0.30)", shadowColor: "rgba(56,178,255,0.7)", shadowBlur: 34, stroke: "rgba(220,240,255,0.94)", dash: [5,7] }});
+        drawExtruded(EP.act3.country_a.name, {{ alpha: cam.hlA3Fire, extrude: true, gradCenter: [EP.act3.country_a.lon, EP.act3.country_a.lat], c0: "rgba(255,138,76,0.96)", c1: "rgba(235,36,36,0.92)", c2: "rgba(155,8,14,0.9)", shadowColor: "rgba(255,42,32,0.9)", shadowBlur: 55, stroke: "rgba(255,210,180,0.9)" }});
+        drawExtruded(EP.act3.country_a.name, {{ alpha: cam.hlA3Pair, extrude: true, gradCenter: [EP.act3.country_a.lon, EP.act3.country_a.lat], c0: "rgba(250,238,214,0.95)", c1: "rgba(232,210,172,0.93)", c2: "rgba(196,166,126,0.92)", shadowColor: "rgba(255,238,200,0.55)", shadowBlur: 30, stroke: "rgba(255,255,255,0.95)", dash: [4,6] }});
+        drawExtruded(EP.act3.country_b.name, {{ alpha: cam.hlA3Pair, extrude: true, gradCenter: [EP.act3.country_b.lon, EP.act3.country_b.lat], c0: "rgba(255,38,42,0.94)", c1: "rgba(196,6,18,0.92)", c2: "rgba(95,2,10,0.92)", shadowColor: "rgba(255,20,34,0.72)", shadowBlur: 44, stroke: "rgba(255,255,255,0.92)", dash: [4,7] }});
+        const hAlphas = [cam.hlHub0, cam.hlHub1, cam.hlHub2];
+        EP.act4.hubs.forEach((h, idx) => {{
+          const pal = HUB_PALETTES[h.color] || HUB_PALETTES.mint;
+          drawExtruded(h.name, {{ alpha: hAlphas[idx], extrude: true, gradCenter: [h.lon, h.lat], c0: pal[0], c1: pal[1], c2: pal[2], shadowColor: pal[3], shadowBlur: 46, stroke: pal[4] }});
+          if (hAlphas[idx] > 0.3) drawPill(h.lon, h.lat, h.label, hAlphas[idx], 0, 0, 22);
+        }});
+        if (cam.hlGroup > 0.01) {{
+          for (const c of EP.act6.countries) {{
+            drawExtruded(c.name, {{ alpha: cam.hlGroup, extrude: false, fill: "rgba(175,14,24,0.45)", shadowColor: "rgba(255,36,52,0.88)", shadowBlur: 24, stroke: "#ff2e3f", lineWidth: 2.8 }});
           }}
         }}
-        ctx.stroke();
-      }}
-      ctx.restore();
-
-      // 4. Mode-specific Flag-Filled Countries + Animated Trade Routes!
-      const m = Math.round(cam.mode);
-      if (m === 0 || m === 1) {{
-        drawFlagCountry(D.origin.name, D.origin.label, cam.flagAlpha, "#ffe033");
-        drawPulsingBeacon(D.origin.lon, D.origin.lat, "#ef1d2b");
-      }} else if (m === 2) {{
-        drawFlagCountry(D.a3_a.name, D.a3_a.label, cam.flagAlpha, "#ffffff");
-        drawFlagCountry(D.a3_b.name, D.a3_b.label, cam.flagAlpha, "#ffe033");
-        drawAnimatedArc(D.a3_a.lon, D.a3_a.lat, D.a3_b.lon, D.a3_b.lat, cam.routeProg, "#ffe033");
-        drawPulsingBeacon(D.a3_a.lon, D.a3_a.lat, "#ffe033");
-        drawPulsingBeacon(D.a3_b.lon, D.a3_b.lat, "#ef1d2b");
-      }} else if (m === 3) {{
-        drawFlagCountry(D.hubs[0].name, D.hubs[0].label, cam.flagAlpha, "#ffe033");
-        drawPulsingBeacon(D.hubs[0].lon, D.hubs[0].lat, "#ffe033");
-      }} else if (m === 4) {{
-        drawFlagCountry(D.hubs[0].name, "", 0.85, "#ffffff");
-        drawFlagCountry(D.hubs[1].name, D.hubs[1].label, cam.flagAlpha, "#ffe033");
-        drawAnimatedArc(D.hubs[0].lon, D.hubs[0].lat, D.hubs[1].lon, D.hubs[1].lat, cam.routeProg, "#ffe033");
-        drawPulsingBeacon(D.hubs[1].lon, D.hubs[1].lat, "#ffe033");
-      }} else if (m === 5) {{
-        drawFlagCountry(D.hubs[1].name, "", 0.85, "#ffffff");
-        drawFlagCountry(D.hubs[2].name, D.hubs[2].label, cam.flagAlpha, "#ffe033");
-        drawAnimatedArc(D.hubs[1].lon, D.hubs[1].lat, D.hubs[2].lon, D.hubs[2].lat, cam.routeProg, "#ef1d2b");
-        drawPulsingBeacon(D.hubs[2].lon, D.hubs[2].lat, "#ef1d2b");
-      }} else if (m === 6) {{
-        drawFlagCountry(D.origin.name, D.origin.label, 0.95, "#ffe033");
-        drawFlagCountry(D.dest.name, D.dest.label, 0.95, "#ffffff");
-        drawAnimatedArc(D.origin.lon, D.origin.lat, D.dest.lon, D.dest.lat, 1.0, "#ffe033");
-      }} else if (m === 7 || m === 8) {{
-        for (const c of D.a6_countries) {{
-          drawFlagCountry(c.name, c.label, cam.flagAlpha, c.name === D.origin.name ? "#ffe033" : "#ffffff");
+        drawComet(EP.origin.lon, EP.origin.lat, EP.dest.lon, EP.dest.lat, cam.beamMain);
+        drawPill(EP.origin.lon, EP.origin.lat, EP.origin.label, cam.pinOrigin, 0, -14, 22);
+        drawPill(EP.dest.lon, EP.dest.lat, EP.dest.label, cam.pinDest, 0, 0, 22);
+        drawPill(EP.act3.country_a.lon, EP.act3.country_a.lat, EP.act3.country_a.label, cam.pinA3, 0, 0, 20);
+        drawPill(EP.act3.country_b.lon, EP.act3.country_b.lat, EP.act3.country_b.label, cam.pinA3, 0, 0, 20);
+        if (cam.pinHubs > 0.02) {{
+          drawPill(EP.act4.hubs[0].lon, EP.act4.hubs[0].lat, EP.act4.hubs[0].label, cam.pinHubs, -50, -255, 20);
+          drawPill(EP.act4.hubs[1].lon, EP.act4.hubs[1].lat, EP.act4.hubs[1].label, cam.pinHubs, 60, -255, 20);
+          drawPill(EP.act4.hubs[2].lon, EP.act4.hubs[2].lat, EP.act4.hubs[2].label, cam.pinHubs, 0, 255, 20);
         }}
-        for (const c of D.a6_countries) {{
-          if (c.name !== D.origin.name) {{
-            drawAnimatedArc(D.origin.lon, D.origin.lat, c.lon, c.lat, cam.routeProg, "#ffe033");
-          }}
+        if (cam.pinGroup > 0.02) {{
+          for (const c of EP.act6.countries) drawLeader(c.lon, c.lat, c.label, cam.pinGroup, c.ox, c.oy);
         }}
-        drawPulsingBeacon(D.origin.lon, D.origin.lat, "#ef1d2b");
+        document.getElementById("map-tilt-wrap").style.transform =
+          `rotateX(${{cam.tiltX.toFixed(2)}}deg) rotateZ(${{cam.rotZ.toFixed(2)}}deg)`;
       }}
-    }}
 
-    let lastLineIdx = -2;
-    let lastActiveWord = -2;
-    function renderKaraoke(t) {{
-      let lineIdx = -1;
-      for (let i = 0; i < D.lines.length; i++) {{
-        if (t >= D.lines[i].start - 0.03 && t <= D.lines[i].end + 0.05) {{
-          lineIdx = i;
-          break;
-        }}
+      window.__timelines = window.__timelines || {{}};
+      const tl = gsap.timeline({{ paused: true, onUpdate: () => renderMapAt(tl.time()) }});
+
+      function typeHeader(id, start, end) {{
+        tl.set(id, {{ opacity: 1 }}, start);
+        tl.fromTo(id + "-w", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 0.72, ease: "steps(22)" }}, start);
+        tl.fromTo(id + " .ch-sub", {{ opacity: 0, x: -10 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }}, start + 0.55);
+        if (end !== null) tl.to(id, {{ opacity: 0, duration: 0.28, ease: "power2.in" }}, end);
       }}
-      if (lineIdx === -1) {{
-        if (lastLineIdx !== -1) {{
-          karaokeBox.innerHTML = "";
-          lastLineIdx = -1;
-          lastActiveWord = -2;
-        }}
-        return;
+
+      // ACT 1 ({s1:.2f} -> {e1:.2f}s): Origin -> Swoop -> Destination
+      typeHeader("#h-1", {s1:.2f}, {e1 - 0.35:.2f});
+      tl.to(cam, {{ zoom: EP.origin.zoom * 1.15, tiltX: 18, rotZ: -2, pinOrigin: 1, radarPulse: 1, duration: 1.4, ease: "power2.inOut" }}, {s1 + 0.15:.2f});
+      tl.fromTo("#cn-pop-1", {{ y: 45, scale: 0.8, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.38, ease: "expo.out" }}, {s1 + 1.0:.2f});
+      tl.to("#cn-pop-1", {{ opacity: 0, duration: 0.28 }}, {s1 + d1 * 0.48:.2f});
+      tl.to(cam, {{ lon: (EP.origin.lon + EP.dest.lon) * 0.5, lat: (EP.origin.lat + EP.dest.lat) * 0.5, zoom: 1.55, tiltX: 30, rotZ: -8, pinOrigin: 0, radarPulse: 0, beamMain: 0.6, duration: 1.0, ease: "power2.in" }}, {s1 + d1 * 0.50:.2f});
+      tl.to(cam, {{ lon: EP.dest.lon, lat: EP.dest.lat, zoom: EP.dest.zoom, tiltX: 16, rotZ: 2, hlOrigin: 0, hlDest: 1, pinDest: 1, beamMain: 1, duration: 1.1, ease: "power2.out" }}, {s1 + d1 * 0.50 + 1.05:.2f});
+      tl.fromTo("#dest-card", {{ scale: 0.76, y: 35, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s1 + d1 * 0.50 + 1.6:.2f});
+      tl.to("#dest-card", {{ opacity: 0, duration: 0.3 }}, {e1 - 0.35:.2f});
+
+      // ACT 2 ({s2:.2f} -> {e2:.2f}s): Alert Beat
+      typeHeader("#h-2", {s2:.2f}, {e2 - 0.35:.2f});
+      tl.fromTo("#act2-layer", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.35 }}, {s2:.2f});
+      tl.fromTo("#act2-bg", {{ scale: 1.0 }}, {{ scale: 1.08, duration: {e2 - s2:.2f}, ease: "sine.inOut" }}, {s2:.2f});
+      tl.fromTo("#alert-hud", {{ scale: 0.78, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.4)" }}, {s2 + 0.55:.2f});
+      tl.to("#act2-layer", {{ opacity: 0, duration: 0.35 }}, {e2 - 0.35:.2f});
+      tl.to(cam, {{ hlDest: 0, pinDest: 0, beamMain: 0, duration: 0.3 }}, {e2 - 0.4:.2f});
+
+      // ACT 3 ({s3:.2f} -> {e3:.2f}s): Fire Flash -> Pair + 3D Intelligence Sheet
+      typeHeader("#h-3", {s3:.2f}, {e3 - 0.35:.2f});
+      tl.to(cam, {{ lon: EP.act3.country_a.lon, lat: EP.act3.country_a.lat, zoom: 2.8, tiltX: 18, rotZ: -2, hlA3Fire: 1, duration: 0.7, ease: "power2.out" }}, {s3:.2f});
+      tl.to(cam, {{ lon: EP.act3.cam.lon, lat: EP.act3.cam.lat, zoom: EP.act3.cam.zoom, tiltX: 12, rotZ: -1, hlA3Fire: 0, hlA3Pair: 1, pinA3: 1, duration: 0.9, ease: "power2.inOut" }}, {s3 + 1.4:.2f});
+      tl.fromTo("#pol-1", {{ scale: 0.72, y: -35, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s3 + 1.8:.2f});
+      tl.fromTo("#pol-2", {{ scale: 0.72, y: -35, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s3 + 2.1:.2f});
+      tl.fromTo("#customs-3d-wrap", {{ y: 120, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.55, ease: "expo.out" }}, {s3 + 2.4:.2f});
+      tl.fromTo("#customs-paper", {{ rotateX: 18, rotateZ: -5 }}, {{ rotateX: 2, rotateZ: 0, duration: 2.4, ease: "power2.out" }}, {s3 + 2.4:.2f});
+      tl.to("#customs-3d-wrap, #pol-1, #pol-2", {{ opacity: 0, duration: 0.35 }}, {e3 - 0.35:.2f});
+
+      // ACT 4 ({s4:.2f} -> {e4:.2f}s): 3 Hub Zooms + Evidence Swap
+      tl.to(cam, {{ lon: EP.act4.hubs[0].lon, lat: EP.act4.hubs[0].lat, zoom: EP.act4.hubs[0].zoom, tiltX: 14, rotZ: -2, hlA3Pair: 0, pinA3: 0, hlHub0: 1, duration: 0.55, ease: "power3.out" }}, {s4:.2f});
+      tl.to(cam, {{ lon: EP.act4.hubs[1].lon, lat: EP.act4.hubs[1].lat, zoom: EP.act4.hubs[1].zoom, tiltX: 16, rotZ: 2, hlHub0: 0, hlHub1: 1, duration: 0.55, ease: "power3.out" }}, {s4 + d4 * 0.16:.2f});
+      tl.to(cam, {{ lon: EP.act4.hubs[2].lon, lat: EP.act4.hubs[2].lat, zoom: EP.act4.hubs[2].zoom, tiltX: 18, rotZ: -3, hlHub1: 0, hlHub2: 1, duration: 0.55, ease: "power3.out" }}, {s4 + d4 * 0.32:.2f});
+      typeHeader("#h-4", {s4 + d4 * 0.45:.2f}, {e4 - 0.35:.2f});
+      tl.to(cam, {{ lon: EP.act4.cam.lon, lat: EP.act4.cam.lat, zoom: EP.act4.cam.zoom, tiltX: 10, rotZ: 0, hlHub2: 0, pinHubs: 1, duration: 0.8, ease: "power2.inOut" }}, {s4 + d4 * 0.45:.2f});
+      tl.fromTo("#crate-stage", {{ scale: 0.78, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s4 + d4 * 0.48:.2f});
+      tl.fromTo("#crate-1", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {s4 + d4 * 0.48:.2f});
+      tl.to("#crate-1", {{ opacity: 0, duration: 0.25 }}, {s4 + d4 * 0.66:.2f});
+      tl.fromTo("#crate-2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {s4 + d4 * 0.67:.2f});
+      tl.to("#crate-2", {{ opacity: 0, duration: 0.25 }}, {s4 + d4 * 0.82:.2f});
+      tl.fromTo("#crate-3", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {s4 + d4 * 0.83:.2f});
+      tl.to("#crate-red-flash", {{ opacity: 1, duration: 0.35 }}, {e4 - 0.75:.2f});
+      tl.to("#crate-stage", {{ opacity: 0, duration: 0.35 }}, {e4 - 0.35:.2f});
+
+      // ACT 5 ({s5:.2f} -> {e5:.2f}s): Hero Stat Panel
+      tl.to(cam, {{ lon: 25.0, lat: 20.0, zoom: 1.85, tiltX: 6, rotZ: 0, pinHubs: 0, duration: 0.85 }}, {s5:.2f});
+      tl.set("#trade-ticker-wrap", {{ opacity: 1 }}, {s5 + 0.1:.2f});
+      tl.fromTo("#trade-ticker", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 1.2, ease: "power2.out" }}, {s5 + 0.1:.2f});
+      tl.fromTo("#billion44-box", {{ scale: 0.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.48, ease: "back.out(1.3)" }}, {s5 + 0.6:.2f});
+      tl.fromTo("#b44-sheen", {{ x: 0 }}, {{ x: 1450, duration: 1.8, ease: "power1.inOut" }}, {s5 + 1.4:.2f});
+      tl.fromTo("#ev-tr-1", {{ y: 55, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s5 + 1.4:.2f});
+      tl.fromTo("#ev-tr-2", {{ y: 55, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s5 + 2.0:.2f});
+      tl.to("#trade-ticker-wrap, #ev-tr-1, #ev-tr-2, #billion44-box", {{ opacity: 0, duration: 0.35 }}, {e5 - 0.35:.2f});
+
+      // ACT 6 ({s6:.2f} -> {e6:.2f}s): Warning HUD + 6 Countries + 3 Evidence Cards
+      tl.to(cam, {{ lon: EP.act6.cam.lon, lat: EP.act6.cam.lat, zoom: EP.act6.cam.zoom, tiltX: 10, rotZ: -1, duration: 0.9 }}, {s6:.2f});
+      tl.set("#who-hud-clip", {{ opacity: 1 }}, {s6 + 0.1:.2f});
+      tl.fromTo("#who-hud", {{ clipPath: "inset(0 82% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 1.6, ease: "power2.out" }}, {s6 + 0.1:.2f});
+      tl.to(cam, {{ hlGroup: 1, pinGroup: 1, duration: 0.85 }}, {s6 + 1.2:.2f});
+      tl.fromTo("#ev-who-1", {{ scale: 0.78, y: 30, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s6 + d6 * 0.36:.2f});
+      tl.fromTo("#ev-who-2", {{ scale: 0.78, y: 30, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s6 + d6 * 0.54:.2f});
+      tl.fromTo("#ev-who-3", {{ scale: 0.78, y: 40, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "expo.out" }}, {s6 + d6 * 0.72:.2f});
+      tl.to("#who-hud-clip, #ev-who-1, #ev-who-2, #ev-who-3", {{ opacity: 0, duration: 0.38 }}, {e6 - 0.38:.2f});
+
+      // ACT 7 ({s7:.2f} -> {total_dur:.2f}s): Closing Film Frame + Fade
+      tl.to(cam, {{ lon: 45.0, lat: 24.0, zoom: 1.9, tiltX: 7, rotZ: 0, hlGroup: 0, pinGroup: 0, duration: 0.9 }}, {s7:.2f});
+      typeHeader("#h-5", {s7 + 0.1:.2f}, {total_dur - 1.8:.2f});
+      tl.fromTo("#promise-frame", {{ scale: 0.86, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.55, ease: "expo.out" }}, {s7 + 0.4:.2f});
+      const pSlides = [
+        ["#pf-1", {s7 + 0.45:.2f}, {s7 + d7 * 0.34:.2f}, 1.0, 1.07],
+        ["#pf-2", {s7 + d7 * 0.35:.2f}, {s7 + d7 * 0.66:.2f}, 1.06, 1.0],
+        ["#pf-3", {s7 + d7 * 0.67:.2f}, {total_dur - 0.2:.2f}, 1.0, 1.08],
+      ];
+      for (const [sel, s, e, sc0, sc1] of pSlides) {{
+        tl.fromTo(sel, {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, s);
+        tl.fromTo(sel, {{ scale: sc0 }}, {{ scale: sc1, duration: e - s + 0.25, ease: "sine.inOut" }}, s);
+        if (sel !== "#pf-3") tl.to(sel, {{ opacity: 0, duration: 0.3 }}, e - 0.15);
       }}
-      const line = D.lines[lineIdx];
-      let activeIdx = 0;
-      for (let j = 0; j < line.words.length; j++) {{
-        if (t >= line.words[j].s - 0.02) activeIdx = j;
-      }}
-      if (lineIdx !== lastLineIdx || activeIdx !== lastActiveWord) {{
-        let htmlStr = "";
-        for (let j = 0; j < line.words.length; j++) {{
-          const cls = j === activeIdx ? "kw active" : (j < activeIdx ? "kw past" : "kw");
-          htmlStr += `<span class="${{cls}}">${{line.words[j].t}}</span>`;
-        }}
-        karaokeBox.innerHTML = htmlStr;
-        lastLineIdx = lineIdx;
-        lastActiveWord = activeIdx;
-      }}
-    }}
+      tl.to("#promise-frame", {{ scale: 0.94, duration: 2.0, ease: "power1.inOut" }}, {total_dur - 3.2:.2f});
+      tl.to("#fade-end", {{ opacity: 1, duration: 1.5, ease: "power2.inOut" }}, {total_dur - 1.65:.2f});
 
-    // Build single paused deterministic GSAP master timeline (ZERO overlapping tweens!)
-    const tl = gsap.timeline({{
-      paused: true,
-      onUpdate: () => {{
-        drawMap();
-        renderKaraoke(tl.time());
-      }},
-    }});
-    tl.to(cam, {{ pulse: D.dur * 0.72, curTime: D.dur, duration: D.dur, ease: "none" }}, 0);
-
-    // ACT 0: HOOK FLY-IN ON ORIGIN
-    tl.set(cam, {{ mode: 0, tileKey: "origin", lon: {orig["lon"]}, lat: {orig["lat"]}, zoom: {max(1.4, z_orig * 0.74):.2f}, flagAlpha: 0, routeProg: 0 }}, 0);
-    tl.to(cam, {{ zoom: {z_orig:.2f}, flagAlpha: 1, duration: 0.9, ease: "power2.out" }}, 0.12);
-    tl.fromTo("#hdr-0", {{ y: -42, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, 0.15);
-    tl.fromTo("#photo-1", {{ scale: 0.72, y: 40, opacity: 0, rotation: 3 }}, {{ scale: 1, y: 0, opacity: 1, rotation: 1.2, duration: 0.48, ease: "back.out(1.6)" }}, {round(t0 + 1.15, 2)});
-    tl.to("#hdr-0", {{ y: -30, opacity: 0, duration: 0.32, ease: "power2.in" }}, {round(e0 - 0.35, 2)});
-    tl.to("#photo-1", {{ scale: 0.85, opacity: 0, duration: 0.30, ease: "power2.in" }}, {round(e0 - 0.35, 2)});
-
-    // ACT 1: CHOKEPOINT CLOSE-UP ON ORIGIN
-    tl.set(cam, {{ mode: 1, tileKey: "origin" }}, {round(t1, 2)});
-    tl.to(cam, {{ zoom: {z_orig_tight:.2f}, duration: 0.85, ease: "power2.inOut" }}, {round(t1 + 0.02, 2)});
-    tl.fromTo("#hdr-1", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }}, {round(t1 + 0.15, 2)});
-    tl.fromTo("#photo-2", {{ scale: 0.72, y: 40, opacity: 0, rotation: -3 }}, {{ scale: 1, y: 0, opacity: 1, rotation: -1.4, duration: 0.48, ease: "back.out(1.6)" }}, {round(t1 + 0.95, 2)});
-    tl.to("#hdr-1", {{ y: -30, opacity: 0, duration: 0.30, ease: "power2.in" }}, {round(e1 - 0.34, 2)});
-    tl.to("#photo-2", {{ scale: 0.85, opacity: 0, duration: 0.30, ease: "power2.in" }}, {round(e1 - 0.34, 2)});
-
-    // ACT 2: GLOBAL CORRIDOR (COUNTRY A -> COUNTRY B + FLAG FILL + ANIMATED ROUTE)
-    tl.set(cam, {{ mode: 2, tileKey: "act3", flagAlpha: 0, routeProg: 0 }}, {round(t2, 2)});
-    tl.to(cam, {{ lon: {a3["cam"]["lon"]}, lat: {a3["cam"]["lat"]}, zoom: {z_a3:.2f}, flagAlpha: 1, duration: 0.80, ease: "power2.inOut" }}, {round(t2 + 0.02, 2)});
-    tl.to(cam, {{ routeProg: 1, duration: 1.5, ease: "power2.out" }}, {round(t2 + 0.85, 2)});
-    tl.fromTo("#hdr-2", {{ y: -40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "power3.out" }}, {round(t2 + 0.18, 2)});
-    tl.fromTo("#chain-chip", {{ x: -60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, {round(t2 + 0.75, 2)});
-    tl.fromTo("#photo-3", {{ scale: 0.74, opacity: 0, rotation: 3 }}, {{ scale: 1, opacity: 1, rotation: 1.2, duration: 0.46, ease: "back.out(1.5)" }}, {round(t2 + 1.45, 2)});
-    tl.to("#hdr-2", {{ opacity: 0, duration: 0.30 }}, {round(e2 - 0.34, 2)});
-    tl.to("#chain-chip", {{ opacity: 0, duration: 0.30 }}, {round(e2 - 0.34, 2)});
-    tl.to("#photo-3", {{ opacity: 0, duration: 0.30 }}, {round(e2 - 0.34, 2)});
-
-    // ACT 3: 3-HUB RAPID HOP (HUB 0 -> HUB 1 -> HUB 2 ON HD ESRI TILES!)
-    tl.set(cam, {{ mode: 3, tileKey: "hub0", flagAlpha: 0, routeProg: 0 }}, {h0_s});
-    tl.to(cam, {{ lon: {hubs[0]["lon"]}, lat: {hubs[0]["lat"]}, zoom: {z_h0:.2f}, flagAlpha: 1, duration: 0.58, ease: "power2.inOut" }}, {round(h0_s + 0.02, 2)});
-    tl.fromTo("#hub-pill-0", {{ scale: 0.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.8)" }}, {round(h0_s + 0.35, 2)});
-    tl.to("#hub-pill-0", {{ scale: 0.85, opacity: 0, duration: 0.25 }}, {round(h1_s - 0.28, 2)});
-
-    tl.set(cam, {{ mode: 4, tileKey: "hub1", flagAlpha: 0, routeProg: 0 }}, {h1_s});
-    tl.to(cam, {{ lon: {hubs[1]["lon"]}, lat: {hubs[1]["lat"]}, zoom: {z_h1:.2f}, flagAlpha: 1, routeProg: 1, duration: 0.62, ease: "power2.inOut" }}, {round(h1_s + 0.02, 2)});
-    tl.fromTo("#hub-pill-1", {{ scale: 0.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.8)" }}, {round(h1_s + 0.35, 2)});
-    tl.fromTo("#photo-4", {{ scale: 0.72, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.5)" }}, {round(h1_s + 0.65, 2)});
-    tl.to("#hub-pill-1", {{ scale: 0.85, opacity: 0, duration: 0.25 }}, {round(h2_s - 0.28, 2)});
-    tl.to("#photo-4", {{ opacity: 0, duration: 0.25 }}, {round(h2_s - 0.28, 2)});
-
-    tl.set(cam, {{ mode: 5, tileKey: "hub2", flagAlpha: 0, routeProg: 0 }}, {h2_s});
-    tl.to(cam, {{ lon: {hubs[2]["lon"]}, lat: {hubs[2]["lat"]}, zoom: {z_h2:.2f}, flagAlpha: 1, routeProg: 1, duration: 0.62, ease: "power2.inOut" }}, {round(h2_s + 0.02, 2)});
-    tl.fromTo("#hub-pill-2", {{ scale: 0.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.8)" }}, {round(h2_s + 0.35, 2)});
-    tl.to("#hub-pill-2", {{ scale: 0.85, opacity: 0, duration: 0.25 }}, {round(e3 - 0.28, 2)});
-
-    // ACT 4: MEGA STAT SLAM
-    tl.set(cam, {{ mode: 6, tileKey: "act3" }}, {round(t4, 2)});
-    tl.to(cam, {{ lon: {(orig["lon"] + dest["lon"]) * 0.5 if abs(orig["lon"] - dest["lon"]) < 140 else orig["lon"]:.2f}, lat: {max(-28, min(42, (orig["lat"] + dest["lat"]) * 0.5)):.2f}, zoom: 2.05, duration: 0.85, ease: "power2.inOut" }}, {round(t4 + 0.02, 2)});
-    tl.to("#dark-wash", {{ opacity: 0.85, duration: 0.45 }}, {round(t4 + 0.05, 2)});
-    tl.fromTo("#mega-stat", {{ scale: 0.55, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.48, ease: "back.out(1.7)" }}, {round(t4 + 0.22, 2)});
-    tl.to("#mega-stat", {{ scale: 0.9, opacity: 0, duration: 0.30 }}, {round(e4 - 0.34, 2)});
-    tl.to("#dark-wash", {{ opacity: 0, duration: 0.35 }}, {round(e4 - 0.38, 2)});
-
-    // ACT 5: GLOBAL IMPACT WEB (ALL 6 COUNTRIES LIGHT UP WITH REAL HD FLAGS!)
-    tl.set(cam, {{ mode: 7, tileKey: "act6", flagAlpha: 0, routeProg: 0 }}, {round(t5, 2)});
-    tl.to(cam, {{ lon: {a6["cam"]["lon"]}, lat: {a6["cam"]["lat"]}, zoom: {z_a6:.2f}, flagAlpha: 1, duration: 0.78, ease: "power2.inOut" }}, {round(t5 + 0.02, 2)});
-    tl.to(cam, {{ routeProg: 1, duration: 1.6, ease: "power2.out" }}, {round(t5 + 0.82, 2)});
-    tl.fromTo("#ratio-card", {{ y: -45, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, {round(t5 + 0.25, 2)});
-    tl.fromTo("#photo-6", {{ scale: 0.72, opacity: 0, rotation: -3 }}, {{ scale: 1, opacity: 1, rotation: -1.5, duration: 0.45, ease: "back.out(1.5)" }}, {round(t5 + 1.15, 2)});
-    tl.to("#ratio-card", {{ opacity: 0, duration: 0.30 }}, {round(e5 - 0.34, 2)});
-    tl.to("#photo-6", {{ opacity: 0, duration: 0.30 }}, {round(e5 - 0.34, 2)});
-
-    // ACT 6: CLOSING CLIMAX
-    tl.set(cam, {{ mode: 8, tileKey: "act6" }}, {round(t6, 2)});
-    tl.to(cam, {{ zoom: {max(1.94, z_a6 * 0.92):.2f}, duration: {max(1.0, round(e6 - t6 - 0.2, 2))}, ease: "power1.out" }}, {round(t6 + 0.05, 2)});
-    tl.to("#dark-wash", {{ opacity: 0.65, duration: 0.55 }}, {round(t6 + 0.05, 2)});
-    tl.fromTo("#outro-card", {{ scale: 0.78, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }}, {round(t6 + 0.25, 2)});
-
-    tl.set({{}}, {{}}, D.dur);
-    window.__timelines = window.__timelines || {{}};
-    window.__timelines["main"] = tl;
-    window.addEventListener("hf-seek", (e) => {{
-      const t = (e.detail && typeof e.detail.time === "number") ? e.detail.time : tl.time();
-      tl.time(t);
-      drawMap();
-      renderKaraoke(t);
-    }});
-    drawMap();
-    renderKaraoke(0);
-  </script>
-</body>
+      tl.set({{}}, {{}}, {total_dur:.2f});
+      window.__timelines["{esc(ep['slug'])}"] = tl;
+      window.addEventListener("hf-seek", (e) => renderMapAt(e.detail.time));
+      renderMapAt(0);
+    </script>
+  </body>
 </html>
 """
 
 
-async def build_episode(slug_filter=None):
+def main():
     queue = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
-    ep = None
-    if slug_filter:
-        for item in queue:
-            if item["slug"] == slug_filter:
-                ep = item
-                break
-    else:
-        for item in queue:
-            if item.get("status") == "pending":
-                ep = item
-                break
-        if ep is None and queue:
-            for item in queue:
-                item["status"] = "pending"
-            QUEUE_PATH.write_text(json.dumps(queue, indent=2, ensure_ascii=False), encoding="utf-8")
-            ep = queue[0]
+    target_slug = sys.argv[sys.argv.index("--slug") + 1] if "--slug" in sys.argv else None
 
-    if ep is None:
-        raise RuntimeError("No topics found in topics_queue.json")
+    ep = None
+    for item in queue:
+        if target_slug:
+            if item["slug"] == target_slug:
+                ep = item; break
+        elif item.get("status") == "pending":
+            ep = item; break
+
+    if not ep:
+        print(json.dumps({"error": "NO_PENDING_TOPICS"}))
+        sys.exit(1)
 
     slug = ep["slug"]
     ep_dir = FACTORY_DIR / "episodes" / slug
-    assets_dir = ep_dir / "assets"
-    audio_dir = assets_dir / "audio"
-    map_dir = assets_dir / "map"
-    flags_dir = assets_dir / "flags"
-    tiles_dir = assets_dir / "tiles"
-    photos_dir = assets_dir / "photos"
-    out_dir = ep_dir / "out"
-    for d in (audio_dir, map_dir, flags_dir, tiles_dir, photos_dir, out_dir):
-        d.mkdir(parents=True, exist_ok=True)
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    (ep_dir / "out").mkdir(exist_ok=True)
 
-    # Copy base satellite texture + GeoJSON
-    shutil.copyfile(FACTORY_DIR / "assets" / "map" / "world_sat_vivid.jpg", map_dir / "world_sat_vivid.jpg")
-    shutil.copyfile(FACTORY_DIR / "assets" / "map" / "world_countries.js", map_dir / "world_countries.js")
+    # Copy map, fonts, sfx ONLY — NEVER reuse old unrelated cards!
+    ep_assets = ep_dir / "assets"
+    if ep_assets.exists():
+        shutil.rmtree(ep_assets)
+    for sub in ("map", "fonts", "sfx"):
+        shutil.copytree(FACTORY_DIR / "assets" / sub, ep_assets / sub)
+    (ep_assets / "audio").mkdir(exist_ok=True)
+    (ep_assets / "cards").mkdir(exist_ok=True)
+    shutil.copyfile(FACTORY_DIR / "package.json", ep_dir / "package.json")
+    shutil.copyfile(FACTORY_DIR / "hyperframes.json", ep_dir / "hyperframes.json")
 
-    # 1. Fetch 6 fresh topic-specific documentary photos
-    photo_records = fetch_topic_photos(ep.get("photo_queries", [ep["title"]]), photos_dir, count=6)
-    photo_srcs = [r["src"] for r in photo_records]
+    # 1. Fetch 6 REAL topic-specific high-res photographs via Openverse!
+    queries = ep.get("photo_queries") or [ep["title"], ep["origin"]["name"], ep["dest"]["name"]]
+    fetched_photos = fetch_topic_photos(queries, ep_assets / "cards", count=6)
 
-    # 2. Fetch real HD national flags for ALL featured countries in this documentary
-    featured_countries = [
-        ep["origin"]["name"],
-        ep["dest"]["name"],
-        ep["act3"]["country_a"]["name"],
-        ep["act3"]["country_b"]["name"],
-    ] + [h["name"] for h in ep["act4"]["hubs"]] + [c["name"] for c in ep["act6"]["countries"]]
-    flag_paths = fetch_country_flags(featured_countries, flags_dir)
-
-    # 3. Fetch pixel-exact Esri World Imagery HD satellite tiles for EVERY zoom region!
-    orig = ep["origin"]
-    a3_cam = ep["act3"]["cam"]
-    hubs = ep["act4"]["hubs"]
-    a6_cam = ep["act6"]["cam"]
-    tile_stops = [
-        ("origin", orig["lon"], orig["lat"], clamp_zoom(orig["zoom"], 2.2, 6.2)),
-        ("act3", a3_cam["lon"], a3_cam["lat"], clamp_zoom(a3_cam["zoom"], 1.4, 3.8)),
-        ("hub0", hubs[0]["lon"], hubs[0]["lat"], clamp_zoom(hubs[0]["zoom"], 3.2, 6.8)),
-        ("hub1", hubs[1]["lon"], hubs[1]["lat"], clamp_zoom(hubs[1]["zoom"], 3.2, 6.8)),
-        ("hub2", hubs[2]["lon"], hubs[2]["lat"], clamp_zoom(hubs[2]["zoom"], 3.2, 6.8)),
-        ("act6", a6_cam["lon"], a6_cam["lat"], clamp_zoom(a6_cam["zoom"], 1.45, 3.6)),
-    ]
-    tile_info = fetch_esri_tiles_doc(tile_stops, tiles_dir)
-
-    # 4. Synthesize 7 acts of crisp English voiceover with exact WordBoundary timestamps
+    # 2. Synthesize 7 act-aligned studio English voiceover segments with exact word timestamps!
     acts_text = split_into_7_acts(ep)
-    cursor = 0.25
-    act_windows = []
-    karaoke_lines = []
-    seg_wavs = []
-    pause_gap = 0.26
-
+    act_mp3s = []
+    act_times = []
+    all_words = []
+    cursor = 0.35
     for idx, txt in enumerate(acts_text):
-        mp3_p = audio_dir / f"act_{idx}.mp3"
-        wav_p = audio_dir / f"act_{idx}.wav"
-        words = await synth_segment(txt, mp3_p)
-        dur = probe_duration(mp3_p)
+        seg_mp3 = ep_assets / "audio" / f"_act_{idx+1}.mp3"
+        words = asyncio.run(synth_segment(txt, seg_mp3))
+        dur = probe_duration(seg_mp3)
         if not words:
             words = fallback_words(txt, dur)
-        subprocess.run([
-            "ffmpeg", "-y", "-v", "error", "-i", str(mp3_p),
-            "-ar", str(SR), "-ac", "2", str(wav_p)
-        ], check=True)
-        seg_wavs.append((cursor, wav_p, dur))
-        shifted = [{"text": w["text"], "start": cursor + w["start"], "end": cursor + w["end"]} for w in words]
-        karaoke_lines.extend(build_karaoke_lines(shifted, max_words=4))
-        act_start = cursor
-        act_end = cursor + dur + pause_gap
-        act_windows.append((round(act_start, 2), round(act_end, 2)))
-        cursor = act_end
+        for w in words:
+            all_words.append({"text": w["text"], "start": cursor + w["start"], "end": cursor + w["end"]})
+        act_mp3s.append(seg_mp3)
+        act_times.append((round(cursor, 2), round(cursor + dur + 0.30, 2)))
+        cursor += dur + 0.35
 
-    total_dur = round(cursor + 0.85, 2)
+    total_dur = max(62.0, round(cursor + 1.9, 2))
+    captions = build_caption_chunks(all_words, max_words=4)
 
-    # Assemble clean full voice track at exact offsets
-    voice_raw = audio_dir / "voice_raw.wav"
-    n_tot = int((total_dur + 1.0) * SR)
-    vbuf = np.zeros((n_tot, 2), dtype=np.float32)
-    for st, wav_p, _ in seg_wavs:
-        pcm = load_sfx_pcm(wav_p)
-        si = int(st * SR)
-        ei = min(n_tot, si + len(pcm))
-        if ei > si:
-            vbuf[si:ei] += pcm[:ei - si]
-    vpcm16 = (np.clip(vbuf, -0.98, 0.98) * 32767.0).astype(np.int16)
-    with wave.open(str(voice_raw), "wb") as wf:
-        wf.setnchannels(2)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(vpcm16.tobytes())
-
-    # 5. Studio ElevenLabs Animation SFX synced to EVERY camera flight, photo pop, hub jump & mega-stat!
-    t0, e0 = act_windows[0]
-    t1, e1 = act_windows[1]
-    t2, e2 = act_windows[2]
-    t3, e3 = act_windows[3]
-    t4, e4 = act_windows[4]
-    t5, e5 = act_windows[5]
-    t6, e6 = act_windows[6]
-    h_dur = (e3 - t3) / 3.0
-    h0_s, h1_s, h2_s = t3, t3 + h_dur, t3 + h_dur * 2.0
-
+    # 3. Synthesize exact beat-synced documentary SFX (whooshes, radar pings, typewriter, paper flick, bass booms!)
+    s1, e1 = act_times[0]
+    s2, e2 = act_times[1]
+    s3, e3 = act_times[2]
+    s4, e4 = act_times[3]
+    s5, e5 = act_times[4]
+    s6, e6 = act_times[5]
+    s7, e7 = act_times[6]
+    d1, d4, d6 = e1 - s1, e4 - s4, e6 - s6
     sfx_cues = [
-        (0.08, "sfx_swoosh_fast.mp3", 0.45),
-        (t0 + 1.15, "sfx_shutter.mp3", 0.36),
-        (t1, "sfx_swoosh_fast.mp3", 0.42),
-        (t1 + 0.95, "sfx_shutter.mp3", 0.36),
-        (t2, "sfx_whoosh.mp3", 0.42),
-        (t2 + 0.75, "sfx_pop.mp3", 0.40),
-        (t2 + 1.45, "sfx_shutter.mp3", 0.35),
-        (h0_s, "sfx_swoosh_fast.mp3", 0.45),
-        (h0_s + 0.35, "sfx_pop.mp3", 0.42),
-        (h1_s, "sfx_swoosh_fast.mp3", 0.45),
-        (h1_s + 0.35, "sfx_pop.mp3", 0.42),
-        (h1_s + 0.65, "sfx_shutter.mp3", 0.34),
-        (h2_s, "sfx_swoosh_fast.mp3", 0.45),
-        (h2_s + 0.35, "sfx_pop.mp3", 0.42),
-        (t4 + 0.18, "sfx_boom.mp3", 0.58),
-        (t5, "sfx_whoosh.mp3", 0.42),
-        (t5 + 0.25, "sfx_radar.mp3", 0.36),
-        (t5 + 1.15, "sfx_shutter.mp3", 0.34),
-        (t6 + 0.10, "sfx_whoosh.mp3", 0.38),
+        ("type", s1), ("ping", s1 + 0.35), ("shutter", s1 + 1.0),
+        ("whoosh", s1 + d1 * 0.48), ("ping", s1 + d1 * 0.50 + 1.05), ("shutter", s1 + d1 * 0.50 + 1.6),
+        ("riser", max(0.0, s2 - 1.5)), ("whoosh", s2), ("type", s2), ("boom", s2 + 0.55), ("glitch", s2 + 0.6),
+        ("type", s3), ("ping", s3 + 0.15), ("whoosh", s3 + 1.35),
+        ("shutter", s3 + 1.8), ("shutter", s3 + 2.1), ("paper", s3 + 2.35),
+        ("whoosh", s4), ("ping", s4 + 0.1), ("ping", s4 + d4 * 0.16), ("ping", s4 + d4 * 0.32),
+        ("whoosh", s4 + d4 * 0.44), ("type", s4 + d4 * 0.45),
+        ("shutter", s4 + d4 * 0.48), ("glitch", s4 + d4 * 0.67), ("shutter", s4 + d4 * 0.83), ("glitch", e4 - 0.75),
+        ("riser", max(0.0, s5 - 1.4)), ("whoosh", s5), ("boom", s5 + 0.55), ("glitch", s5 + 0.6), ("shutter", s5 + 1.4), ("shutter", s5 + 2.0),
+        ("riser", max(0.0, s6 - 1.4)), ("whoosh", s6), ("boom", s6 + 0.15), ("ping", s6 + 1.2),
+        ("shutter", s6 + d6 * 0.36), ("shutter", s6 + d6 * 0.54), ("glitch", s6 + d6 * 0.72),
+        ("whoosh", s7), ("type", s7 + 0.1), ("shutter", s7 + 0.45),
     ]
-    sfx_wav = audio_dir / "sfx.wav"
-    render_sfx_track(total_dur, sfx_cues, FACTORY_DIR / "assets" / "sfx", sfx_wav)
+    sfx_wav = ep_assets / "audio" / "_sfx.wav"
+    render_sfx_track(total_dur, sfx_cues, ep_assets / "sfx", sfx_wav)
 
-    # 6. Mix Voice (loudnorm -14 LUFS) + Modern Studio Beat (bg_doc_pulse.mp3) + ElevenLabs SFX (normalize=0!)
-    bgm_src = FACTORY_DIR / "assets" / "sfx" / "bg_doc_pulse.mp3"
-    if not bgm_src.exists():
-        bgm_src = FACTORY_DIR / "assets" / "sfx" / "bg_facts_beat.mp3"
-    final_mix = audio_dir / "final_mix.wav"
-    fade_out_s = max(0.5, total_dur - 1.6)
-    filter_complex = (
-        f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=8,volume=1.0[v];"
-        f"[1:a]aloop=loop=-1:size=2000000,atrim=0:{total_dur:.2f},highpass=f=45,lowpass=f=11500,"
-        f"volume=0.22,afade=t=in:st=0:d=0.6,afade=t=out:st={fade_out_s:.2f}:d=1.5[m];"
-        f"[2:a]atrim=0:{total_dur:.2f},volume=0.85[s];"
-        f"[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95[out]"
-    )
-    subprocess.run([
-        "ffmpeg", "-y", "-v", "error",
-        "-i", str(voice_raw),
-        "-i", str(bgm_src),
-        "-i", str(sfx_wav),
-        "-filter_complex", filter_complex,
-        "-map", "[out]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le",
-        str(final_mix),
-    ], check=True)
+    # 4. Assemble loud (-14 LUFS) broadcast master audio with ElevenLabs thriller score + real SFX!
+    final_audio = ep_assets / "audio" / "audio.mp3"
+    bg_score = ep_assets / "sfx" / "bg_score_loop.mp3"
+    if not bg_score.exists():
+        bg_score = ep_assets / "sfx" / "ambient_bed.mp3"
+    assemble_master_audio(act_mp3s, [t[0] for t in act_times], bg_score, sfx_wav, final_audio, total_dur)
+    for m in act_mp3s:
+        m.unlink(missing_ok=True)
+    sfx_wav.unlink(missing_ok=True)
 
-    # 7. Write HyperFrames HTML + project manifest
-    html_out = generate_doc_v35_html(ep, total_dur, act_windows, flag_paths, tile_info, photo_srcs, karaoke_lines)
-    (ep_dir / "index.html").write_text(html_out, encoding="utf-8")
+    # 5. Write exact act-synced 9:16 composition HTML
+    (ep_dir / "index.html").write_text(generate_html(ep, total_dur, act_times, captions), encoding="utf-8")
 
-    hf_json = {
-        "name": slug,
-        "entry": "index.html",
-        "width": 1080,
-        "height": 1920,
-        "fps": 30,
-        "duration": total_dur,
-    }
-    (ep_dir / "hyperframes.json").write_text(json.dumps(hf_json, indent=2), encoding="utf-8")
-
-    # Save ready-to-post metadata
+    # 6. Write post metadata & ready-to-post caption file
+    date_tag = datetime.now().strftime("%Y-%m-%d_%H%M")
     ready_dir = FACTORY_DIR / "ready-to-post"
-    ready_dir.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now().strftime("%Y-%m-%d_%H%M")
-    ready_mp4 = ready_dir / f"{ts}_{slug}.mp4"
-    ready_cap = ready_dir / f"{ts}_{slug}_caption.txt"
-    ready_cap.write_text(
-        f"{ep['tiktok_title']}\n\n{ep['tiktok_caption']}\n",
-        encoding="utf-8",
-    )
-
-    info = {
+    ready_dir.mkdir(exist_ok=True)
+    meta = {
         "slug": slug,
         "episode_dir": str(ep_dir),
-        "output_mp4": str(out_dir / f"{slug}_tiktok.mp4"),
-        "ready_mp4": str(ready_mp4),
-        "ready_caption": str(ready_cap),
+        "output_mp4": str(ep_dir / "out" / f"{slug}_tiktok.mp4"),
+        "ready_mp4": str(ready_dir / f"{date_tag}_{slug}.mp4"),
+        "ready_caption": str(ready_dir / f"{date_tag}_{slug}_caption.txt"),
+        "duration": total_dur,
+        "act_times": act_times,
+        "photos_fetched": fetched_photos,
         "tiktok_title": ep["tiktok_title"],
         "tiktok_caption": ep["tiktok_caption"],
         "voice": VOICE,
-        "duration": total_dur,
-        "flags_count": len(flag_paths),
-        "esri_hd_tiles": len(tile_info),
-        "photos_count": len(photo_srcs),
-        "caption_lines": len(karaoke_lines),
+        "caption_count": len(captions),
     }
-    (ep_dir / "post_meta.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
-    (ep_dir / "episode_meta.json").write_text(json.dumps(info, indent=2), encoding="utf-8")
-    print(json.dumps(info, indent=2))
+    (ep_dir / "post_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    Path(meta["ready_caption"]).write_text(
+        f"TITLE:\n{ep['tiktok_title']}\n\nCAPTION & HASHTAGS:\n{ep['tiktok_caption']}\n",
+        encoding="utf-8",
+    )
+
+    ep["status"] = "built"
+    ep["last_built_at"] = datetime.now().isoformat(timespec="seconds")
+    QUEUE_PATH.write_text(json.dumps(queue, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(meta, indent=2))
 
 
 if __name__ == "__main__":
-    slug_arg = None
-    if "--slug" in sys.argv:
-        i = sys.argv.index("--slug")
-        if i + 1 < len(sys.argv):
-            slug_arg = sys.argv[i + 1]
-    asyncio.run(build_episode(slug_arg))
+    main()
