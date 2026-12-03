@@ -1,11 +1,8 @@
 name: Daily TikTok Map Documentary (24/7 Cloud)
 
 on:
-  schedule:
-    # Off-peak minute (:47 avoids GitHub :00 top-of-hour queue delays!)
-    # Starts 3:47 AM PKT (22:47 UTC), 11:47 AM PKT (06:47 UTC), 8:47 PM PKT (15:47 UTC)
-    # -> finishes render + Zapier RSS publish right around 4:00 AM, 12:00 PM & 9:00 PM PKT
-    - cron: "47 22,6,15 * * *"
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       slug:
@@ -15,9 +12,11 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   produce-and-publish:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Auto Publish')
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -72,3 +71,12 @@ jobs:
           git add feed.xml feed_items.json topics_queue.json
           git diff --staged --quiet || git commit -m "Publish episode: ${{ steps.build.outputs.slug }}"
           git push
+
+      - name: Close Zapier trigger issue if opened by schedule
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -X PATCH -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}" \
+            -d '{"state":"closed"}' > /dev/null
