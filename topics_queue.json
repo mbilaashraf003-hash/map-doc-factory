@@ -991,7 +991,7 @@
   },
   {
     "slug": "undersea-internet-cables",
-    "status": "pending",
+    "status": "posted",
     "title": "THE UNDERSEA SPINE",
     "subtitle": "99% OF THE GLOBAL INTERNET TRAVELS THROUGH CABLES NO THICKER THAN A GARDEN HOSE.",
     "tiktok_title": "The Underwater Cables That Could Shut Down the Entire Internet",
@@ -1196,7 +1196,9 @@
       "server room network cables",
       "deep ocean dark water",
       "telecommunications satellite dish"
-    ]
+    ],
+    "posted_at": "2026-12-03T15:54:09+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-03/ae0ec166-6b6c-4c12-9b47-9bf588f06b41/undersea-internet-cables_tiktok.mp4"
   },
   {
     "slug": "cobalt-congo-batteries",
