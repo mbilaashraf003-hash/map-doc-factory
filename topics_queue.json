@@ -179,7 +179,7 @@
   },
   {
     "slug": "born-in-norway",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Norway",
     "region_label": "Nordics",
     "lon": 9.5,
@@ -350,7 +350,9 @@
           "Norway"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-04T15:55:08+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-04/edd178a1-5254-4c0f-92b7-1e15303b880d/born-in-norway_tiktok.mp4"
   },
   {
     "slug": "born-in-japan",
