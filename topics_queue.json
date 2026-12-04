@@ -1,7 +1,7 @@
 [
   {
     "slug": "born-in-iceland",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Iceland",
     "region_label": "Atlantic",
     "lon": -19.0,
@@ -173,7 +173,9 @@
           "Iceland"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-04T06:50:23+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-04/ea8541ef-9fea-417f-8ffa-24e5f16ceb19/born-in-iceland_tiktok.mp4"
   },
   {
     "slug": "born-in-norway",
