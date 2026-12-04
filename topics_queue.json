@@ -356,7 +356,7 @@
   },
   {
     "slug": "born-in-japan",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Japan",
     "region_label": "East Asia",
     "lon": 138.0,
@@ -514,7 +514,9 @@
           "Japan"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-04T22:50:29+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-04/cba897d0-793e-4e5e-8e09-c071e876462e/born-in-japan_tiktok.mp4"
   },
   {
     "slug": "born-in-switzerland",
