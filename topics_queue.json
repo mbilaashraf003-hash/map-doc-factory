@@ -856,7 +856,7 @@
   },
   {
     "slug": "born-in-monaco",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Monaco",
     "region_label": "Europe",
     "lon": 7.42,
@@ -1026,7 +1026,9 @@
           "Monaco"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-05T22:52:19+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-05/113021ee-3719-4b32-8090-8fd6b342ff79/born-in-monaco_tiktok.mp4"
   },
   {
     "slug": "born-in-finland",
