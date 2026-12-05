@@ -520,7 +520,7 @@
   },
   {
     "slug": "born-in-switzerland",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Switzerland",
     "region_label": "Alps",
     "lon": 8.2,
@@ -679,7 +679,9 @@
           "Switzerland"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-05T06:50:42+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-05/3c54deca-4f08-4fc0-a527-4c5974f8c5d2/born-in-switzerland_tiktok.mp4"
   },
   {
     "slug": "born-in-singapore",
