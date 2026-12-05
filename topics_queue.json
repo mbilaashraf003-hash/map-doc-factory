@@ -685,7 +685,7 @@
   },
   {
     "slug": "born-in-singapore",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Singapore",
     "region_label": "Southeast Asia",
     "lon": 103.82,
@@ -850,7 +850,9 @@
           "Singapore"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-05T15:51:22+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-05/28d88da1-26fb-41b3-8437-fe6320b77a29/born-in-singapore_tiktok.mp4"
   },
   {
     "slug": "born-in-monaco",
