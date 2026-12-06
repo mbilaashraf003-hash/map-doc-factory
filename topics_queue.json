@@ -1191,7 +1191,7 @@
   },
   {
     "slug": "born-in-bhutan",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Bhutan",
     "region_label": "Himalayas",
     "lon": 90.4,
@@ -1358,7 +1358,9 @@
           "Bhutan"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-06T15:57:12+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-06/261b4278-cdfe-4bf2-a567-d6d106c21861/born-in-bhutan_tiktok.mp4"
   },
   {
     "slug": "born-in-netherlands",
