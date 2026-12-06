@@ -1032,7 +1032,7 @@
   },
   {
     "slug": "born-in-finland",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Finland",
     "region_label": "Nordics",
     "lon": 25.7,
@@ -1185,7 +1185,9 @@
           "Finland"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-06T06:51:22+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-06/eb52af66-be68-4742-a136-f70fc6e87a23/born-in-finland_tiktok.mp4"
   },
   {
     "slug": "born-in-bhutan",
