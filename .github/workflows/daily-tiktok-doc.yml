@@ -18,7 +18,7 @@ jobs:
   produce-and-publish:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, 'Auto Publish')
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
 
     steps:
       - name: Checkout factory repo
@@ -51,11 +51,11 @@ jobs:
           cat build_out.json
           python -c "import json; d=json.load(open('build_out.json')); print('slug=' + d['slug']); print('ep_dir=' + d['episode_dir']); print('mp4=' + d['output_mp4'])" >> "$GITHUB_OUTPUT"
 
-      - name: Render 1080x1920 30fps TikTok MP4 with HyperFrames
+      - name: Render 1080x1920 60fps High-Bitrate TikTok MP4 with HyperFrames
         run: |
           cd "${{ steps.build.outputs.ep_dir }}"
           npx --yes hyperframes lint
-          npx --yes hyperframes render --fps 30 --quality high --output "${{ steps.build.outputs.mp4 }}"
+          npx --yes hyperframes render --fps 60 --quality high --crf 16 --output "${{ steps.build.outputs.mp4 }}"
           ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "${{ steps.build.outputs.mp4 }}"
 
       - name: Upload MP4 to verified temp host and update RSS feed for Zapier -> Buffer TikTok

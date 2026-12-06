@@ -1,7 +1,6 @@
 import asyncio
 import html as html_lib
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -18,12 +17,20 @@ QUEUE_PATH = FACTORY_DIR / "topics_queue.json"
 VOICE = "en-US-AndrewMultilingualNeural"
 SR = 48000
 
+GLOBE_KEY_ALIASES = {
+    "United States": "United States of America",
+    "USA": "United States of America",
+    "UAE": "United Arab Emirates",
+    "UK": "United Kingdom",
+}
 
-def esc(s: str) -> str:
-    return html_lib.escape(str(s), quote=True)
+ROULETTE_NAMES = [
+    "JAPAN", "BRAZIL", "INDIA", "NORWAY", "EGYPT", "GERMANY",
+    "MEXICO", "QATAR", "KENYA", "CANADA", "ITALY", "AUSTRALIA",
+    "THAILAND", "SWEDEN", "CHILE", "FRANCE", "MOROCCO", "PERU",
+]
 
-
-# Crisp inline vector icons for road signs, badges, and receipts (100% OS-independent, zero missing emojis on Linux!)
+# Crisp inline vector icons (100% OS-independent, zero emoji font issues on Linux!)
 VECTOR_ICONS = {
     "mosquito": (
         '<ellipse cx="225" cy="215" rx="68" ry="26" transform="rotate(-22 225 215)" fill="#e2e8f0" stroke="#16181c" stroke-width="6"/>'
@@ -60,10 +67,164 @@ VECTOR_ICONS = {
         '<path d="M235 190 L365 190 L380 355 L220 355 Z" fill="#93c5fd" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>'
         '<path d="M250 190 C250 145 275 145 275 190 M325 190 C325 145 350 145 350 190" fill="none" stroke="#16181c" stroke-width="8"/>'
     ),
+    "money": (
+        '<rect x="168" y="190" width="264" height="140" rx="16" fill="#2a9d8f" stroke="#16181c" stroke-width="8"/>'
+        '<rect x="190" y="210" width="220" height="100" rx="8" fill="#34d399" stroke="#16181c" stroke-width="5"/>'
+        '<circle cx="300" cy="260" r="34" fill="#f7c948" stroke="#16181c" stroke-width="6"/>'
+        '<text x="300" y="274" text-anchor="middle" font-size="40" font-weight="900" fill="#16181c">$</text>'
+    ),
+    "clock": (
+        '<circle cx="300" cy="260" r="108" fill="#f4efe6" stroke="#16181c" stroke-width="9"/>'
+        '<circle cx="300" cy="260" r="86" fill="#fff" stroke="#16181c" stroke-width="5"/>'
+        '<line x1="300" y1="260" x2="300" y2="195" stroke="#16181c" stroke-width="9" stroke-linecap="round"/>'
+        '<line x1="300" y1="260" x2="352" y2="282" stroke="#e63946" stroke-width="8" stroke-linecap="round"/>'
+        '<circle cx="300" cy="260" r="10" fill="#16181c"/>'
+    ),
+    "passport": (
+        '<rect x="215" y="150" width="170" height="220" rx="16" fill="#1d4ed8" stroke="#16181c" stroke-width="8"/>'
+        '<circle cx="300" cy="245" r="42" fill="none" stroke="#f7c948" stroke-width="6"/>'
+        '<ellipse cx="300" cy="245" rx="20" ry="42" fill="none" stroke="#f7c948" stroke-width="5"/>'
+        '<line x1="258" y1="245" x2="342" y2="245" stroke="#f7c948" stroke-width="5"/>'
+        '<rect x="245" y="315" width="110" height="18" rx="6" fill="#f7c948"/>'
+    ),
+    "book": (
+        '<path d="M175 185 Q240 165 300 190 Q360 165 425 185 L425 340 Q360 320 300 345 Q240 320 175 340 Z" fill="#f4efe6" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>'
+        '<line x1="300" y1="190" x2="300" y2="345" stroke="#16181c" stroke-width="7"/>'
+        '<line x1="205" y1="225" x2="270" y2="225" stroke="#3a5a99" stroke-width="6" stroke-linecap="round"/>'
+        '<line x1="205" y1="255" x2="270" y2="255" stroke="#3a5a99" stroke-width="6" stroke-linecap="round"/>'
+        '<line x1="330" y1="225" x2="395" y2="225" stroke="#e63946" stroke-width="6" stroke-linecap="round"/>'
+    ),
+    "coffee": (
+        '<rect x="215" y="215" width="150" height="130" rx="18" fill="#f4efe6" stroke="#16181c" stroke-width="8"/>'
+        '<path d="M365 240 C405 240 405 308 365 308" fill="none" stroke="#16181c" stroke-width="9" stroke-linecap="round"/>'
+        '<path d="M252 170 Q268 145 255 125 M295 170 Q312 145 298 125 M338 170 Q355 145 342 125" fill="none" stroke="#f7c948" stroke-width="7" stroke-linecap="round"/>'
+    ),
+    "train": (
+        '<rect x="200" y="160" width="200" height="175" rx="34" fill="#e2e8f0" stroke="#16181c" stroke-width="8"/>'
+        '<rect x="225" y="190" width="150" height="65" rx="14" fill="#38bdf8" stroke="#16181c" stroke-width="6"/>'
+        '<circle cx="242" cy="296" r="14" fill="#f7c948" stroke="#16181c" stroke-width="5"/>'
+        '<circle cx="358" cy="296" r="14" fill="#f7c948" stroke="#16181c" stroke-width="5"/>'
+        '<line x1="210" y1="365" x2="390" y2="365" stroke="#16181c" stroke-width="9" stroke-linecap="round"/>'
+    ),
+    "crown": (
+        '<path d="M180 320 L165 190 L245 245 L300 165 L355 245 L435 190 L420 320 Z" fill="#f7c948" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>'
+        '<circle cx="165" cy="180" r="14" fill="#e63946" stroke="#16181c" stroke-width="5"/>'
+        '<circle cx="300" cy="155" r="16" fill="#38bdf8" stroke="#16181c" stroke-width="5"/>'
+        '<circle cx="435" cy="180" r="14" fill="#e63946" stroke="#16181c" stroke-width="5"/>'
+    ),
+    "food": (
+        '<circle cx="300" cy="265" r="105" fill="#f4efe6" stroke="#16181c" stroke-width="8"/>'
+        '<circle cx="300" cy="265" r="76" fill="#fde68a" stroke="#16181c" stroke-width="5"/>'
+        '<circle cx="280" cy="255" r="20" fill="#e63946" stroke="#16181c" stroke-width="4"/>'
+        '<circle cx="322" cy="280" r="18" fill="#2a9d8f" stroke="#16181c" stroke-width="4"/>'
+    ),
+    "sun": (
+        '<circle cx="300" cy="260" r="78" fill="#f7c948" stroke="#16181c" stroke-width="8"/>'
+        '<g stroke="#f7c948" stroke-width="12" stroke-linecap="round">'
+        '<line x1="300" y1="138" x2="300" y2="162"/><line x1="300" y1="358" x2="300" y2="382"/>'
+        '<line x1="178" y1="260" x2="202" y2="260"/><line x1="398" y1="260" x2="422" y2="260"/>'
+        '<line x1="214" y1="174" x2="232" y2="192"/><line x1="368" y1="328" x2="386" y2="346"/>'
+        '<line x1="386" y1="174" x2="368" y2="192"/><line x1="232" y1="328" x2="214" y2="346"/>'
+        '</g>'
+    ),
+    "cricket": (
+        '<rect x="276" y="135" width="48" height="190" rx="14" transform="rotate(-24 300 230)" fill="#f7c948" stroke="#16181c" stroke-width="8"/>'
+        '<rect x="288" y="295" width="24" height="72" rx="8" transform="rotate(-24 300 230)" fill="#5c4033" stroke="#16181c" stroke-width="6"/>'
+        '<circle cx="378" cy="215" r="38" fill="#e63946" stroke="#16181c" stroke-width="7"/>'
+        '<path d="M354 196 Q378 215 398 236" fill="none" stroke="#f4efe6" stroke-width="4" stroke-dasharray="5,5"/>'
+    ),
+}
+
+MINI_BADGES = {
+    "moon": '<svg viewBox="0 0 120 120" width="110" height="110"><path d="M72 20 A40 40 0 1 0 100 76 A32 32 0 1 1 72 20 Z" fill="#f7c948" stroke="#16181c" stroke-width="5"/></svg>',
+    "sun": '<svg viewBox="0 0 120 120" width="115" height="115"><circle cx="60" cy="60" r="32" fill="#f7c948" stroke="#16181c" stroke-width="5"/><g stroke="#f7c948" stroke-width="6" stroke-linecap="round"><line x1="60" y1="10" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="110"/><line x1="10" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="110" y2="60"/></g></svg>',
+    "money": '<svg viewBox="0 0 120 120" width="110" height="110"><rect x="14" y="30" width="92" height="60" rx="10" fill="#2a9d8f" stroke="#16181c" stroke-width="5"/><circle cx="60" cy="60" r="18" fill="#f7c948" stroke="#16181c" stroke-width="4"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="900" fill="#16181c">$</text></svg>',
+    "warning": '<svg viewBox="0 0 120 120" width="110" height="110"><polygon points="60,14 108,98 12,98" fill="#f7c948" stroke="#16181c" stroke-width="6" stroke-linejoin="round"/><text x="60" y="84" text-anchor="middle" font-size="44" font-weight="900" fill="#16181c">!</text></svg>',
+    "trophy": '<svg viewBox="0 0 120 120" width="110" height="110"><path d="M35 24 L85 24 L80 62 Q60 80 40 62 Z" fill="#f7c948" stroke="#16181c" stroke-width="5"/><rect x="52" y="72" width="16" height="18" fill="#f7c948" stroke="#16181c" stroke-width="4"/><rect x="38" y="90" width="44" height="12" rx="4" fill="#f7c948" stroke="#16181c" stroke-width="5"/></svg>',
 }
 
 
+def esc(s: str) -> str:
+    return html_lib.escape(str(s), quote=True)
+
+
+def infer_split_icon(label: str, default: str) -> str:
+    low = label.lower()
+    if any(k in low for k in ("night", "dark", "winter", "cold", "freeze", "snow", "polar")):
+        return "moon"
+    if any(k in low for k in ("summer", "heat", "chilli", "sun", "45°", "desert", "hot", "warm")):
+        return "sun"
+    if any(k in low for k in ("$", "tax", "cost", "rich", "salary", "pay", "free", "bill", "wage")):
+        return "money"
+    if any(k in low for k in ("rank", "best", "#1", "top", "fast", "win", "safe", "paradise", "culture")):
+        return "trophy"
+    if any(k in low for k in ("ban", "warn", "fine", "wild", "risk", "storm", "hard", "flood", "monsoon", "chaos", "traffic")):
+        return "warning"
+    return default
+
+
+def infer_mood(sc: dict) -> str:
+    txt = (sc.get("header", "") + " " + sc.get("big_num", "") + " " + sc.get("text", "")).lower()
+    if sc.get("snow") or any(k in txt for k in ("snow", "cold", "minus", "freeze", "winter", "dark", "-40", "-5")):
+        return "cold"
+    if any(k in txt for k in ("$", "million", "rich", "billion", "salary", "tax", "free", "0$", "$0")):
+        return "rich"
+    if any(k in txt for k in ("ban", "shock", "crazy", "never", "100%", "fine", "zero", "0", "impossible", "wait")):
+        return "shocked"
+    return "happy"
+
+
+def infer_life_stage(age_str: str) -> int:
+    if not age_str:
+        return 0
+    m = re.search(r"(\d+)", age_str)
+    if not m:
+        return 1
+    age = int(m.group(1))
+    if age <= 2:
+        return 0
+    if age <= 11:
+        return 1
+    if age <= 17:
+        return 2
+    return 3
+
+
+def render_life_bar(age_str: str) -> str:
+    if not age_str:
+        return ""
+    stage = infer_life_stage(age_str)
+    labels = ["BABY", "KID", "TEEN", "ADULT"]
+    pills = []
+    for i, lbl in enumerate(labels):
+        active = i == stage
+        done = i < stage
+        bg = "#f7c948" if active else ("#2a9d8f" if done else "rgba(244,239,230,0.65)")
+        fg = "#16181c" if (active or not done) else "#ffffff"
+        pills.append(
+            f'<div style="background:{bg};color:{fg};border:4px solid #16181c;border-radius:999px;'
+            f'padding:4px 16px;font-size:20px;font-weight:800;">{lbl}</div>'
+        )
+    return (
+        '<div style="position:absolute;top:92px;left:0;right:0;display:flex;justify-content:center;gap:12px;z-index:36;">'
+        + "".join(pills)
+        + "</div>"
+    )
+
+
+def render_clouds_svg(is_night: bool = False) -> str:
+    col = "rgba(255,255,255,0.16)" if is_night else "rgba(244,239,230,0.46)"
+    return (
+        f'<g opacity="0.9">'
+        f'<g fill="{col}">'
+        f'<ellipse cx="190" cy="430" rx="115" ry="42"/><circle cx="150" cy="405" r="46"/><circle cx="220" cy="400" r="52"/>'
+        f'<ellipse cx="870" cy="520" rx="125" ry="44"/><circle cx="825" cy="495" r="48"/><circle cx="905" cy="492" r="54"/>'
+        f'</g></g>'
+    )
+
+
 def render_scene_backdrop(biome: str) -> str:
+    clouds = render_clouds_svg()
     if biome == "forest":
         trees = "".join(
             f'<g transform="translate({x}, 980)">'
@@ -73,10 +234,11 @@ def render_scene_backdrop(biome: str) -> str:
             f'</g>'
             for x in (-30, 180, 390, 610, 820)
         )
-        return f'<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">{trees}</svg>'
+        return f'<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">{clouds}{trees}</svg>'
     if biome == "alps":
         return (
             '<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">'
+            f'{clouds}'
             '<polygon points="-40,1220 260,720 560,1220" fill="#64748b" stroke="#16181c" stroke-width="7"/>'
             '<polygon points="162,884 260,720 358,884 310,910 260,880 210,910" fill="#f4efe6" stroke="#16181c" stroke-width="6"/>'
             '<polygon points="420,1220 770,660 1120,1220" fill="#475569" stroke="#16181c" stroke-width="7"/>'
@@ -86,39 +248,70 @@ def render_scene_backdrop(biome: str) -> str:
     if biome == "city":
         blds = "".join(
             f'<rect x="{x}" y="{y}" width="{w}" height="{1180-y}" fill="{col}" stroke="#16181c" stroke-width="6"/>'
+            f'<rect x="{x+24}" y="{y+36}" width="32" height="36" rx="4" fill="#f7c948" stroke="#16181c" stroke-width="3"/>'
+            f'<rect x="{x+w-56}" y="{y+36}" width="32" height="36" rx="4" fill="#f7c948" stroke="#16181c" stroke-width="3"/>'
             for x, y, w, col in [
                 (20, 820, 170, "#475569"), (210, 720, 190, "#64748b"),
                 (430, 640, 210, "#334155"), (670, 760, 180, "#475569"), (870, 690, 190, "#64748b"),
             ]
         )
-        return f'<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">{blds}</svg>'
-    # Default scenic green rolling hills + palms/coast
+        return f'<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">{clouds}{blds}</svg>'
+    if biome == "desert":
+        return (
+            '<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">'
+            f'{clouds}'
+            '<circle cx="880" cy="430" r="68" fill="#f7c948" stroke="#16181c" stroke-width="7"/>'
+            '<path d="M-40 1240 Q280 960 620 1200 T1140 1120 L1140 1920 L-40 1920 Z" fill="#e9c46a" stroke="#16181c" stroke-width="7"/>'
+            '<path d="M220 1280 Q620 1020 1140 1280 L1140 1920 L-40 1920 Z" fill="#d9a441" stroke="#16181c" stroke-width="7"/>'
+            '</svg>'
+        )
     return (
         '<svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">'
+        f'{clouds}'
         '<ellipse cx="280" cy="1220" rx="460" ry="180" fill="#3a6b4c" stroke="#16181c" stroke-width="6"/>'
         '<ellipse cx="830" cy="1240" rx="440" ry="190" fill="#477838" stroke="#16181c" stroke-width="6"/>'
         '</svg>'
     )
 
 
-def render_character_svg(ch: dict, x: int = 380, y: int = 1100, w: int = 320, h: int = 380, elem_id: str = "t-char") -> str:
+def render_character_svg(ch: dict, x: int = 380, y: int = 1100, w: int = 320, h: int = 380, elem_id: str = "t-char", mood: str = "happy") -> str:
     shirt = esc(ch.get("shirt", "#f4c430"))
     hair = esc(ch.get("hair", "#3a5a99"))
     skin = esc(ch.get("skin", "#fde2c8"))
-    return f"""<div id="{esc(elem_id)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;">
+    if mood == "shocked":
+        eyes = '<circle cx="110" cy="96" r="10" fill="#fff" stroke="#16181c" stroke-width="4"/><circle cx="110" cy="96" r="4" fill="#16181c"/><circle cx="150" cy="96" r="10" fill="#fff" stroke="#16181c" stroke-width="4"/><circle cx="150" cy="96" r="4" fill="#16181c"/>'
+        mouth = '<ellipse cx="130" cy="125" rx="11" ry="13" fill="#e63946" stroke="#16181c" stroke-width="5"/>'
+        prop = '<path d="M188 62 Q198 80 188 86 Q178 80 188 62 Z" fill="#38bdf8" stroke="#16181c" stroke-width="3.5"/>'
+    elif mood == "rich":
+        eyes = '<rect x="92" y="88" width="32" height="20" rx="5" fill="#16181c"/><rect x="136" y="88" width="32" height="20" rx="5" fill="#16181c"/><line x1="124" y1="96" x2="136" y2="96" stroke="#16181c" stroke-width="5"/>'
+        mouth = '<path d="M114 118 Q130 135 146 118" fill="none" stroke="#16181c" stroke-width="5.5" stroke-linecap="round"/>'
+        prop = '<polygon points="205,70 212,86 228,88 216,100 218,116 205,108 192,116 194,100 182,88 198,86" fill="#f7c948" stroke="#16181c" stroke-width="3.5"/>'
+    elif mood == "cold":
+        eyes = '<circle cx="110" cy="100" r="5.5" fill="#16181c"/><circle cx="150" cy="100" r="5.5" fill="#16181c"/>'
+        mouth = '<path d="M114 122 Q122 117 130 122 Q138 127 146 122" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>'
+        prop = '<rect x="82" y="138" width="96" height="26" rx="12" fill="#e63946" stroke="#16181c" stroke-width="6"/><rect x="140" y="156" width="24" height="58" rx="8" fill="#e63946" stroke="#16181c" stroke-width="5"/>'
+    else:
+        eyes = '<circle cx="110" cy="100" r="5.5" fill="#16181c"/><circle cx="150" cy="100" r="5.5" fill="#16181c"/>'
+        mouth = '<path d="M116 118 Q130 132 144 118" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>'
+        prop = ""
+
+    return f"""<div id="{esc(elem_id)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;z-index:24;">
       <svg viewBox="0 0 260 320" width="{w}" height="{h}">
-        <path d="M70 300 L95 145 L165 145 L190 300 Z" fill="{shirt}" stroke="#16181c" stroke-width="7" stroke-linejoin="round"/>
-        <circle cx="130" cy="95" r="56" fill="{skin}" stroke="#16181c" stroke-width="7"/>
-        <path d="M72 86 C75 40 185 40 188 86 L194 94 L66 94 Z" fill="{hair}" stroke="#16181c" stroke-width="6"/>
-        <circle cx="110" cy="100" r="5.5" fill="#16181c"/><circle cx="150" cy="100" r="5.5" fill="#16181c"/>
-        <ellipse cx="95" cy="112" rx="9" ry="5" fill="#f4978e"/><ellipse cx="165" cy="112" rx="9" ry="5" fill="#f4978e"/>
-        <path d="M118 118 Q130 129 142 118" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>
+        <g id="{esc(elem_id)}-bob">
+          <path d="M70 300 L95 145 L165 145 L190 300 Z" fill="{shirt}" stroke="#16181c" stroke-width="7" stroke-linejoin="round"/>
+          <circle cx="130" cy="95" r="56" fill="{skin}" stroke="#16181c" stroke-width="7"/>
+          <path d="M72 86 C75 40 185 40 188 86 L194 94 L66 94 Z" fill="{hair}" stroke="#16181c" stroke-width="6"/>
+          {eyes}
+          <ellipse cx="95" cy="112" rx="9" ry="5" fill="#f4978e"/><ellipse cx="165" cy="112" rx="9" ry="5" fill="#f4978e"/>
+          {mouth}
+          {prop}
+        </g>
       </svg>
     </div>"""
 
 
 def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
-    """Build crisp 2D flat-cartoon HTML + GSAP animation lines for any of the 12 templates."""
+    """Build crisp 2D flat-cartoon HTML + GSAP animation lines for any scene template."""
     kind = sc["kind"]
     st, en = sc["start"], sc["end"]
     dur = en - st
@@ -127,6 +320,9 @@ def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
     skin = esc(ch.get("skin", "#fde2c8"))
     hair = esc(ch.get("hair", "#d97742"))
     shirt = esc(ch.get("shirt", "#f7c948"))
+    age_str = sc.get("age", "")
+    life_bar = render_life_bar(age_str)
+    age_html = f'<div class="age-stamp">{esc(age_str)}</div>' if age_str else ""
 
     anim = [f'    tl.set("#{sid}", {{ opacity: 1 }}, {0 if idx == 0 else round(st, 2)});']
     if not sc.get("is_last"):
@@ -134,16 +330,16 @@ def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
 
     stars_svg = "".join(
         f'<circle cx="{(k * 137) % 1080}" cy="{(k * 223) % 1350}" r="{2 + (k % 3)}" fill="#fff" opacity="{0.25 + (k % 5) * 0.12:.2f}"/>'
-        for k in range(40)
+        for k in range(44)
     )
 
     if kind == "globe":
         dom = f"""    <div id="{sid}" class="scene" style="background: radial-gradient(circle at 50% 54%, #1e3b63 0%, #142a48 100%);">
       <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">{stars_svg}</svg>
-      <div id="{sid}-title" style="position:absolute;top:330px;left:50px;right:50px;text-align:center;font-size:74px;font-weight:700;line-height:1.10;-webkit-text-stroke:5px #16181c;paint-order:stroke fill;text-shadow:0 6px 0 #16181c;">
+      <div id="{sid}-title" style="position:absolute;top:295px;left:50px;right:50px;text-align:center;font-size:76px;font-weight:700;line-height:1.08;-webkit-text-stroke:5px #16181c;paint-order:stroke fill;text-shadow:0 7px 0 #16181c;">
         <span style="color:#f4efe6;">Where will you be born</span><br/><span style="color:#f7c948;">this time?</span>
       </div>
-      <div id="globe-wrap" style="position:absolute;left:130px;top:565px;width:820px;height:820px;">
+      <div id="globe-wrap" style="position:absolute;left:130px;top:540px;width:820px;height:820px;">
         <canvas id="globe-canvas" width="820" height="820"></canvas>
         <div id="g-pin" style="position:absolute;left:368px;top:0px;width:84px;height:290px;">
           <svg viewBox="0 0 84 290" width="84" height="290">
@@ -153,115 +349,149 @@ def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
           </svg>
         </div>
       </div>
+      <div id="roulette-wrap" style="position:absolute;top:1405px;left:0;right:0;display:flex;justify-content:center;z-index:30;">
+        <div id="roulette-pill" style="background:#f4efe6;color:#16181c;border:6px solid #16181c;border-radius:20px;padding:12px 38px;font-size:44px;font-weight:800;letter-spacing:2px;box-shadow:0 8px 0 #16181c;">SPINNING...</div>
+      </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-title", {{ y: -18, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }}, 0.05);')
-        anim.append(f'    tl.fromTo("#globe-wrap", {{ scale: 0.92, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.40, ease: "power2.out" }}, 0.02);')
-        anim.append(f'    tl.fromTo("#g-pin", {{ y: -22 }}, {{ y: 0, duration: 0.35, ease: "bounce.out" }}, {round(st + 2.02, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-title", {{ y: -8, opacity: 1 }}, {{ y: 0, opacity: 1, duration: 0.30, ease: "power2.out" }}, 0.02);')
+        anim.append(f'    tl.fromTo("#globe-wrap", {{ scale: 0.94, opacity: 1 }}, {{ scale: 1.04, opacity: 1, duration: {round(max(1.8, dur - 0.15), 2)}, ease: "power2.out" }}, 0.02);')
+        anim.append(f'    tl.fromTo("#g-pin", {{ y: -26 }}, {{ y: 0, duration: 0.34, ease: "bounce.out" }}, {round(st + 2.02, 2)});')
+        anim.append(f'    tl.fromTo("#roulette-wrap", {{ scale: 0.92, opacity: 1 }}, {{ scale: 1, opacity: 1, duration: 0.25, ease: "back.out(1.6)" }}, 0.04);')
         return dom, anim
 
     if kind == "ticket":
         bd = render_scene_backdrop(ep.get("biome", "forest"))
-        char_svg = render_character_svg(ch, 380, 1100, 320, 380, f"{sid}-char")
+        char_svg = render_character_svg(ch, 380, 1105, 320, 380, f"{sid}-char", mood="happy")
         dom = f"""    <div id="{sid}" class="scene meadow-bg">
       {bd}{char_svg}
       <div id="{sid}-card" class="ticket-card">
-        <div class="tk-kicker">TICKET TO LIFE</div>
+        <div class="tk-kicker">BIRTH LOTTERY RESULT</div>
         <div class="tk-place">{esc(ep["country_label"])} · {esc(ep["region_label"])}</div>
-        <div class="tk-gender">{esc(ep.get("gender", "girl"))}</div>
+        <div class="tk-gender">Born a {esc(ep.get("gender", "girl"))}</div>
         <div class="tk-odds">{esc(ep["odds"])}</div>
-        <div class="tk-desc">chance of being born in {esc(ep["country_label"])}</div>
-        <div class="tk-est">est. ~{esc(ep["annual_births"])} of 132M births</div>
+        <div class="tk-desc">chance of landing in {esc(ep["country_label"])}</div>
+        <div class="tk-est">~{esc(ep["annual_births"])} of 132M global births/yr</div>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-char", {{ y: 80, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "back.out(1.5)" }}, {round(st + 0.06, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.68, y: 46, rotation: -3, opacity: 0 }}, {{ scale: 1, y: 0, rotation: 0, opacity: 1, duration: 0.46, ease: "back.out(1.7)" }}, {round(st + 0.30, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char", {{ y: 80, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.5)" }}, {round(st + 0.05, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char-bob", {{ y: 0 }}, {{ y: -7, duration: 0.85, repeat: -1, yoyo: true, ease: "sine.inOut" }}, {round(st + 0.45, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.70, y: 44, rotation: -3, opacity: 0 }}, {{ scale: 1, y: 0, rotation: 0, opacity: 1, duration: 0.44, ease: "back.out(1.7)" }}, {round(st + 0.22, 2)});')
         return dom, anim
 
     if kind == "parents":
+        warm_climate = ep.get("biome") in ("desert", "coastal", "city") or ep.get("climate") == "warm" or abs(float(ep.get("lat", 50))) < 38
+        dad_hat = "" if warm_climate else '<path d="M568 230 C570 140 750 140 752 230 Z" fill="#2c3e50" stroke="#16181c" stroke-width="7"/><rect x="562" y="218" width="196" height="32" rx="14" fill="#f4efe6" stroke="#16181c" stroke-width="7"/><circle cx="660" cy="140" r="22" fill="#f4efe6" stroke="#16181c" stroke-width="7"/>'
+        dad_hair = '<path d="M568 228 C572 145 748 145 752 228 C735 198 585 198 568 228 Z" fill="#2c3e50" stroke="#16181c" stroke-width="7"/>' if warm_climate else dad_hat
         dom = f"""    <div id="{sid}" class="scene wall-bg">
+      {render_life_bar("age 0")}
       <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
         <rect x="370" y="210" width="340" height="260" rx="8" fill="#8ea3b8" stroke="#16181c" stroke-width="8"/>
         <line x1="540" y1="210" x2="540" y2="470" stroke="#16181c" stroke-width="6"/>
         <line x1="370" y1="340" x2="710" y2="340" stroke="#16181c" stroke-width="6"/>
       </svg>
-      <div id="{sid}-badge" class="sub-pill-tag" style="top:540px;font-size:52px;padding:10px 42px;">{esc(ep["baby_name"])}</div>
+      <div id="{sid}-badge" class="pill-row" style="top:540px;">
+        <div class="sub-pill-tag" style="font-size:52px;padding:10px 42px;">{esc(ep["baby_name"])}</div>
+      </div>
       <div id="{sid}-fam" style="position:absolute;left:90px;top:670px;width:900px;height:760px;">
         <svg viewBox="0 0 900 760" width="900" height="760">
-          <path d="M110 720 L165 360 L335 360 L390 720 Z" fill="#4f7cac" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M165 385 L85 260 L125 235 L205 365 Z" fill="#4f7cac" stroke="#16181c" stroke-width="8"/>
-          <circle cx="250" cy="275" r="88" fill="{skin}" stroke="#16181c" stroke-width="8"/>
-          <path d="M160 270 C162 170 338 170 340 270 C340 310 315 245 250 245 C185 245 160 310 160 270 Z" fill="{hair}" stroke="#16181c" stroke-width="7"/>
-          <circle cx="222" cy="276" r="7" fill="#16181c"/><circle cx="278" cy="276" r="7" fill="#16181c"/>
-          <ellipse cx="204" cy="296" rx="13" ry="7" fill="#f4978e"/><ellipse cx="296" cy="296" rx="13" ry="7" fill="#f4978e"/>
-          <path d="M234 306 Q250 322 266 306" fill="none" stroke="#16181c" stroke-width="6" stroke-linecap="round"/>
-          <ellipse cx="345" cy="465" rx="76" ry="52" transform="rotate(-12 345 465)" fill="{shirt}" stroke="#16181c" stroke-width="7"/>
-          <circle cx="315" cy="445" r="34" fill="{skin}" stroke="#16181c" stroke-width="6"/>
-          <circle cx="305" cy="444" r="4" fill="#16181c"/><circle cx="325" cy="444" r="4" fill="#16181c"/>
-          <path d="M510 720 L565 340 L755 340 L810 720 Z" fill="#3a6b4c" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M755 375 L845 220 L805 198 L720 350 Z" fill="#3a6b4c" stroke="#16181c" stroke-width="8"/>
-          <circle cx="660" cy="245" r="90" fill="{skin}" stroke="#16181c" stroke-width="8"/>
-          <path d="M568 230 C570 140 750 140 752 230 Z" fill="#2c3e50" stroke="#16181c" stroke-width="7"/>
-          <rect x="562" y="218" width="196" height="32" rx="14" fill="#f4efe6" stroke="#16181c" stroke-width="7"/>
-          <circle cx="660" cy="140" r="22" fill="#f4efe6" stroke="#16181c" stroke-width="7"/>
-          <circle cx="630" cy="260" r="7" fill="#16181c"/><circle cx="690" cy="260" r="7" fill="#16181c"/>
-          <path d="M645 288 Q660 302 675 288" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>
+          <g id="{sid}-fam-bob">
+            <path d="M110 720 L165 360 L335 360 L390 720 Z" fill="#4f7cac" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M165 385 L85 260 L125 235 L205 365 Z" fill="#4f7cac" stroke="#16181c" stroke-width="8"/>
+            <circle cx="250" cy="275" r="88" fill="{skin}" stroke="#16181c" stroke-width="8"/>
+            <path d="M160 270 C162 170 338 170 340 270 C340 310 315 245 250 245 C185 245 160 310 160 270 Z" fill="{hair}" stroke="#16181c" stroke-width="7"/>
+            <circle cx="222" cy="276" r="7" fill="#16181c"/><circle cx="278" cy="276" r="7" fill="#16181c"/>
+            <ellipse cx="204" cy="296" rx="13" ry="7" fill="#f4978e"/><ellipse cx="296" cy="296" rx="13" ry="7" fill="#f4978e"/>
+            <path d="M234 306 Q250 322 266 306" fill="none" stroke="#16181c" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="345" cy="465" rx="76" ry="52" transform="rotate(-12 345 465)" fill="{shirt}" stroke="#16181c" stroke-width="7"/>
+            <circle cx="315" cy="445" r="34" fill="{skin}" stroke="#16181c" stroke-width="6"/>
+            <circle cx="305" cy="444" r="4" fill="#16181c"/><circle cx="325" cy="444" r="4" fill="#16181c"/>
+            <path d="M510 720 L565 340 L755 340 L810 720 Z" fill="#3a6b4c" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M755 375 L845 220 L805 198 L720 350 Z" fill="#3a6b4c" stroke="#16181c" stroke-width="8"/>
+            <circle cx="660" cy="245" r="90" fill="{skin}" stroke="#16181c" stroke-width="8"/>
+            {dad_hair}
+            <circle cx="630" cy="260" r="7" fill="#16181c"/><circle cx="690" cy="260" r="7" fill="#16181c"/>
+            <path d="M645 288 Q660 302 675 288" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>
+          </g>
         </svg>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-fam", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }}, {round(st + 0.08, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-badge", {{ scale: 0.3, y: 20, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.40, ease: "back.out(2.0)" }}, {round(st + 0.38, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-fam", {{ y: 60, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "back.out(1.4)" }}, {round(st + 0.06, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-fam-bob", {{ y: 0 }}, {{ y: -6, duration: 0.90, repeat: -1, yoyo: true, ease: "sine.inOut" }}, {round(st + 0.48, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-badge", {{ scale: 0.35, y: 20, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.38, ease: "back.out(2.0)" }}, {round(st + 0.32, 2)});')
         return dom, anim
 
     if kind == "list_law":
         rows = sc.get("rows", [["Rule A", "BANNED", "no"], ["Rule B", "BANNED", "no"], ["Rule C", "APPROVED", "ok"]])
         rows_html = ""
-        for r_i, (label, badge_txt, status) in enumerate(rows[:3]):
+        for r_i, row in enumerate(rows[:3]):
+            label = row[0]
+            badge_txt = row[1] if len(row) > 1 else ""
+            if len(row) >= 3:
+                status = row[2]
+            else:
+                low_b = str(badge_txt).lower()
+                status = "no" if any(w in low_b for w in ("ban", "illegal", "crime", "rude", "offens", "imposs", "no", "skip", "trap", "tax")) else "ok"
             col = "#2a9d8f" if status == "ok" else "#e63946"
             rot = -4 if r_i % 2 == 0 else 4
             border = "border-bottom:3px dashed #cbd5e1;" if r_i < 2 else ""
             rows_html += (
-                f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:40px;font-weight:700;padding:18px 0;{border}">'
+                f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:38px;font-weight:700;padding:18px 0;{border}">'
                 f'<span>{esc(label)}</span>'
                 f'<span id="{sid}-r{r_i}" style="background:{col};color:#fff;border:5px solid #16181c;padding:4px 18px;border-radius:12px;transform:rotate({rot}deg);">{esc(badge_txt)}</span>'
                 f'</div>'
             )
-        age_html = f'<div class="age-stamp">{esc(sc["age"])}</div>' if sc.get("age") else ""
+        char_svg = render_character_svg(ch, 56, 1140, 260, 310, f"{sid}-char", mood=infer_mood(sc))
         dom = f"""    <div id="{sid}" class="scene wall-bg">
+      {life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}
-      <div id="{sid}-card" style="position:absolute;left:165px;top:410px;width:750px;background:#f4efe6;border:7px solid #16181c;border-radius:26px;padding:40px 44px;box-shadow:0 18px 0 rgba(22,24,28,0.2);">
-        <div style="font-size:42px;font-weight:700;text-align:center;border-bottom:5px solid #16181c;padding-bottom:16px;margin-bottom:24px;">{esc(sc.get("card_title", "OFFICIAL RULES"))}</div>
+      <div id="{sid}-card" style="position:absolute;left:155px;top:448px;width:770px;background:#f4efe6;border:7px solid #16181c;border-radius:26px;padding:38px 42px;box-shadow:0 18px 0 rgba(22,24,28,0.22);z-index:20;">
+        <div style="font-size:40px;font-weight:800;text-align:center;border-bottom:5px solid #16181c;padding-bottom:14px;margin-bottom:22px;">{esc(sc.get("card_title", "OFFICIAL RULES"))}</div>
         {rows_html}
       </div>
+      {char_svg}
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.72, y: 55, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.5)" }}, {round(st + 0.12, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-r0", {{ scale: 1.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.8)" }}, {round(st + dur * 0.28, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-r1", {{ scale: 1.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.8)" }}, {round(st + dur * 0.42, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-r2", {{ scale: 1.7, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "back.out(1.8)" }}, {round(st + dur * 0.56, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.74, y: 50, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.40, ease: "back.out(1.5)" }}, {round(st + 0.10, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char", {{ x: -70, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "back.out(1.5)" }}, {round(st + 0.20, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-r0", {{ scale: 1.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }}, {round(st + dur * 0.26, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-r1", {{ scale: 1.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }}, {round(st + dur * 0.40, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-r2", {{ scale: 1.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }}, {round(st + dur * 0.54, 2)});')
         return dom, anim
 
     if kind == "ban_sign":
         icon_key = sc.get("icon", "mosquito")
         icon_markup = VECTOR_ICONS.get(icon_key, VECTOR_ICONS["mosquito"])
-        age_html = f'<div class="age-stamp">{esc(sc["age"])}</div>' if sc.get("age") else ""
-        pill_html = f'<div id="{sid}-pill" class="sub-pill-tag" style="top:310px;background:#f4efe6;">{esc(sc["pill"])}</div>' if sc.get("pill") else ""
+        pill_html = f'<div id="{sid}-pill" class="pill-row" style="top:310px;"><div class="sub-pill-tag" style="background:#f4efe6;">{esc(sc["pill"])}</div></div>' if sc.get("pill") else ""
+        bd = render_scene_backdrop(ep.get("biome", "forest"))
+        is_ban = sc.get("is_ban")
+        if is_ban is None:
+            chk_txt = sc.get("header", "").lower()
+            is_ban = any(k in chk_txt for k in ("zero", "ban", "no ", "illegal", "stopped", "never", "without", "can't", "quit", "don't", "vaping", "inflation", "tiny", "strict", "disconnect"))
+        ring_markup = (
+            f'<g id="{sid}-ban">'
+            f'<circle cx="300" cy="260" r="190" fill="none" stroke="#e63946" stroke-width="26"/>'
+            f'<line x1="165" y1="125" x2="435" y2="395" stroke="#e63946" stroke-width="26" stroke-linecap="round"/>'
+            f'</g>'
+        ) if is_ban else (
+            f'<g id="{sid}-ban">'
+            f'<circle cx="300" cy="260" r="192" fill="none" stroke="#2a9d8f" stroke-width="22"/>'
+            f'</g>'
+        )
         dom = f"""    <div id="{sid}" class="scene meadow-bg">
+      {bd}{life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}{pill_html}
-      <div id="{sid}-sign" style="position:absolute;left:240px;top:495px;width:600px;height:660px;">
+      <div id="{sid}-sign" style="position:absolute;left:240px;top:495px;width:600px;height:660px;z-index:22;">
         <svg viewBox="0 0 600 660" width="600" height="660">
           <rect x="282" y="420" width="36" height="220" fill="#5c4033" stroke="#16181c" stroke-width="7"/>
           <circle cx="300" cy="260" r="215" fill="#f4efe6" stroke="#16181c" stroke-width="10"/>
           {icon_markup}
-          <g id="{sid}-ban">
-            <circle cx="300" cy="260" r="190" fill="none" stroke="#e63946" stroke-width="26"/>
-            <line x1="165" y1="125" x2="435" y2="395" stroke="#e63946" stroke-width="26" stroke-linecap="round"/>
-          </g>
+          {ring_markup}
         </svg>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-sign", {{ scale: 0.52, rotation: -10, opacity: 0 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.42, ease: "back.out(1.8)" }}, {round(st + 0.16, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-ban", {{ scale: 1.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.34, ease: "expo.out" }}, {round(st + dur * 0.34, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-sign", {{ scale: 0.54, rotation: -8, opacity: 0 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.40, ease: "back.out(1.8)" }}, {round(st + 0.14, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-ban", {{ scale: 1.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.32, ease: "expo.out" }}, {round(st + dur * 0.34, 2)});')
         return dom, anim
 
     if kind == "receipt_zero":
@@ -270,59 +500,69 @@ def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
             f'<div style="display:flex;justify-content:space-between;font-size:38px;font-weight:700;padding:16px 0;border-bottom:3px dashed #cbd5e1;"><span>{esc(k)}</span><span style="color:#2a9d8f;">{esc(v)}</span></div>'
             for k, v in rows[:3]
         )
-        age_html = f'<div class="age-stamp">{esc(sc["age"])}</div>' if sc.get("age") else ""
+        char_svg = render_character_svg(ch, 750, 1140, 260, 310, f"{sid}-char", mood="rich")
         dom = f"""    <div id="{sid}" class="scene wall-bg">
+      {life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}
-      <div id="{sid}-rec" style="position:absolute;left:220px;top:410px;width:640px;background:#ffffff;border:7px solid #16181c;border-radius:12px;padding:42px 46px;box-shadow:0 18px 0 rgba(22,24,28,0.2);">
-        <div style="font-size:44px;font-weight:700;text-align:center;letter-spacing:3px;border-bottom:5px solid #16181c;padding-bottom:14px;margin-bottom:22px;">{esc(sc.get("card_title", "RECEIPT"))}</div>
+      <div id="{sid}-rec" style="position:absolute;left:200px;top:448px;width:660px;background:#ffffff;border:7px solid #16181c;border-radius:14px;padding:40px 44px;box-shadow:0 18px 0 rgba(22,24,28,0.22);z-index:20;">
+        <div style="font-size:42px;font-weight:800;text-align:center;letter-spacing:3px;border-bottom:5px solid #16181c;padding-bottom:14px;margin-bottom:22px;">{esc(sc.get("card_title", "RECEIPT"))}</div>
         {rows_html}
-        <div style="display:flex;justify-content:space-between;font-size:48px;font-weight:700;padding-top:24px;">
+        <div style="display:flex;justify-content:space-between;font-size:48px;font-weight:800;padding-top:24px;">
           <span>TOTAL</span><span style="color:#e63946;">{esc(sc.get("total", "$0"))}</span>
         </div>
       </div>
+      {char_svg}
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-rec", {{ y: 90, scale: 0.80, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.44, ease: "back.out(1.6)" }}, {round(st + 0.16, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-rec", {{ y: 85, scale: 0.80, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.6)" }}, {round(st + 0.12, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char", {{ x: 70, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.36, ease: "back.out(1.5)" }}, {round(st + 0.24, 2)});')
         return dom, anim
 
     if kind == "big_stat":
         bg_cls = "snow-bg" if sc.get("snow") else "meadow-bg"
-        age_html = f'<div class="age-stamp">{esc(sc["age"])}</div>' if sc.get("age") else ""
+        bd = render_scene_backdrop("alps" if sc.get("snow") else ep.get("biome", "forest"))
+        mood = infer_mood(sc)
+        char_svg = render_character_svg(ch, 58, 1085, 290, 345, f"{sid}-char", mood=mood)
         dom = f"""    <div id="{sid}" class="scene {bg_cls}">
+      {bd}{life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}
-      <div id="{sid}-pill" class="sub-pill-tag" style="top:310px;background:#f4efe6;">{esc(sc.get("pill", ""))}</div>
-      <div id="{sid}-box" style="position:absolute;left:155px;top:495px;width:770px;background:#f4efe6;border:8px solid #16181c;border-radius:36px;padding:54px 40px;text-align:center;box-shadow:0 20px 0 rgba(22,24,28,0.22);">
-        <div style="font-size:126px;font-weight:700;line-height:0.95;color:#f7c948;-webkit-text-stroke:6px #16181c;paint-order:stroke fill;text-shadow:0 8px 0 #16181c;">{esc(sc["big_num"])}</div>
-        <div style="margin-top:16px;font-size:44px;font-weight:700;color:#16181c;">{esc(sc["big_sub"])}</div>
+      <div id="{sid}-pill" class="pill-row" style="top:310px;"><div class="sub-pill-tag" style="background:#f4efe6;">{esc(sc.get("pill", ""))}</div></div>
+      <div id="{sid}-box" style="position:absolute;left:145px;top:495px;width:790px;background:#f4efe6;border:8px solid #16181c;border-radius:36px;padding:48px 36px;text-align:center;box-shadow:0 20px 0 rgba(22,24,28,0.22);z-index:20;">
+        <div style="font-size:122px;font-weight:800;line-height:0.95;color:#f7c948;-webkit-text-stroke:6px #16181c;paint-order:stroke fill;text-shadow:0 8px 0 #16181c;">{esc(sc["big_num"])}</div>
+        <div style="margin-top:16px;font-size:44px;font-weight:800;color:#16181c;">{esc(sc["big_sub"])}</div>
         <div style="margin-top:8px;font-size:28px;font-weight:700;color:#4b5563;">{esc(sc.get("big_note", ""))}</div>
       </div>
+      {char_svg}
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-pill", {{ scale: 0.5, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.8)" }}, {round(st + 0.16, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-box", {{ scale: 0.65, y: 50, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.44, ease: "back.out(1.7)" }}, {round(st + 0.28, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-pill", {{ scale: 0.55, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.8)" }}, {round(st + 0.12, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-box", {{ scale: 0.68, y: 45, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }}, {round(st + 0.22, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char", {{ y: 70, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.5)" }}, {round(st + 0.28, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-char-bob", {{ y: 0 }}, {{ y: -6, duration: 0.80, repeat: -1, yoyo: true, ease: "sine.inOut" }}, {round(st + 0.65, 2)});')
         return dom, anim
 
     if kind == "rank_shield":
-        age_html = f'<div class="age-stamp">{esc(sc["age"])}</div>' if sc.get("age") else ""
+        bd = render_scene_backdrop(ep.get("biome", "forest"))
         dom = f"""    <div id="{sid}" class="scene meadow-bg">
+      {bd}{life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}
-      <div id="{sid}-sh" style="position:absolute;left:230px;top:430px;width:620px;height:760px;">
+      <div id="{sid}-sh" style="position:absolute;left:230px;top:435px;width:620px;height:760px;z-index:22;">
         <svg viewBox="0 0 620 760" width="620" height="760">
           <path d="M310 60 L540 150 L540 380 C540 540 310 670 310 670 C310 670 80 540 80 380 L80 150 Z" fill="#f7c948" stroke="#16181c" stroke-width="12" stroke-linejoin="round"/>
           <path d="M310 110 L495 182 L495 375 C495 505 310 612 310 612 C310 612 125 505 125 375 L125 182 Z" fill="#2a9d8f" stroke="#16181c" stroke-width="8" stroke-linejoin="round"/>
-          <text x="310" y="315" text-anchor="middle" font-size="118" font-weight="900" fill="#f7c948" stroke="#16181c" stroke-width="6">{esc(sc["rank_big"])}</text>
+          <text x="310" y="315" text-anchor="middle" font-size="114" font-weight="900" fill="#f7c948" stroke="#16181c" stroke-width="6">{esc(sc["rank_big"])}</text>
           <text x="310" y="395" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff" stroke="#16181c" stroke-width="3">{esc(sc["rank_title"])}</text>
           <text x="310" y="455" text-anchor="middle" font-size="27" font-weight="800" fill="#f4efe6">{esc(sc.get("rank_sub", ""))}</text>
         </svg>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-sh", {{ scale: 0.55, y: 40, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.44, ease: "back.out(1.7)" }}, {round(st + 0.16, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-sh", {{ scale: 0.55, y: 40, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.42, ease: "back.out(1.7)" }}, {round(st + 0.14, 2)});')
         return dom, anim
 
     if kind == "phone_card":
-        age_html = f'<div class="age-stamp" style="top:310px;right:68px;">{esc(sc["age"])}</div>' if sc.get("age") else ""
         dom = f"""    <div id="{sid}" class="scene wall-bg">
+      {life_bar}
       <div class="top-cartoon-title">{esc(sc["header"])}</div>
       {age_html}
       <div id="{sid}-cl" style="position:absolute;left:90px;top:730px;width:340px;height:660px;">
@@ -343,62 +583,78 @@ def build_scene_dom(sc: dict, ep: dict, idx: int) -> tuple:
           <path d="M155 260 Q170 272 185 260" fill="none" stroke="#16181c" stroke-width="5" stroke-linecap="round"/>
         </svg>
       </div>
-      <div id="{sid}-card" style="position:absolute;left:240px;top:375px;width:600px;background:#f4efe6;border:7px solid #16181c;border-radius:36px;padding:28px 32px;text-align:center;box-shadow:0 16px 0 rgba(22,24,28,0.22);z-index:28;">
+      <div id="{sid}-card" style="position:absolute;left:220px;top:380px;width:640px;background:#f4efe6;border:7px solid #16181c;border-radius:36px;padding:28px 32px;text-align:center;box-shadow:0 16px 0 rgba(22,24,28,0.22);z-index:28;">
         <div style="font-size:28px;font-weight:700;color:#6b7280;">{esc(sc.get("card_kicker", ""))}</div>
-        <div style="font-size:48px;font-weight:700;color:#2a9d8f;margin-top:6px;">{esc(sc["card_main"])}</div>
+        <div style="font-size:48px;font-weight:800;color:#2a9d8f;margin-top:6px;">{esc(sc["card_main"])}</div>
         <div style="font-size:26px;font-weight:700;color:#16181c;margin-top:4px;">{esc(sc.get("card_sub", ""))}</div>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-cl", {{ x: -80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.40, ease: "power2.out" }}, {round(st + 0.10, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-cr", {{ x: 80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.40, ease: "power2.out" }}, {round(st + 0.10, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.9)" }}, {round(st + dur * 0.34, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-cl", {{ x: -80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.38, ease: "power2.out" }}, {round(st + 0.08, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-cr", {{ x: 80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.38, ease: "power2.out" }}, {round(st + 0.08, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-card", {{ scale: 0.42, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.9)" }}, {round(st + dur * 0.32, 2)});')
         return dom, anim
 
     if kind == "compare_split":
+        top_ico_k = sc.get("top_icon") or infer_split_icon(sc["top_label"], "moon")
+        bot_ico_k = sc.get("bot_icon") or infer_split_icon(sc["bot_label"], "sun")
+        top_ico = MINI_BADGES.get(top_ico_k, MINI_BADGES["moon"])
+        bot_ico = MINI_BADGES.get(bot_ico_k, MINI_BADGES["sun"])
         dom = f"""    <div id="{sid}" class="scene">
+      {life_bar}
       <div id="{sid}-wrap" style="position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;">
-        <div style="background:{esc(sc.get("top_bg", "#173255"))};border-bottom:8px solid #16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 55px;text-align:center;">
-          <svg viewBox="0 0 120 120" width="120" height="120"><path d="M72 20 A40 40 0 1 0 100 76 A32 32 0 1 1 72 20 Z" fill="#f7c948" stroke="#16181c" stroke-width="5"/></svg>
-          <div style="font-size:58px;font-weight:700;line-height:1.1;color:#f4efe6;-webkit-text-stroke:4px #16181c;paint-order:stroke fill;margin-top:14px;">{esc(sc["top_label"])}</div>
+        <div style="background:{esc(sc.get("top_bg", "#173255"))};border-bottom:8px solid #16181c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 55px 20px;text-align:center;">
+          {top_ico}
+          <div style="font-size:56px;font-weight:800;line-height:1.1;color:#f4efe6;-webkit-text-stroke:4px #16181c;paint-order:stroke fill;margin-top:12px;">{esc(sc["top_label"])}</div>
         </div>
-        <div style="background:{esc(sc.get("bot_bg", "#38bdf8"))};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 55px 250px;text-align:center;">
+        <div style="background:{esc(sc.get("bot_bg", "#38bdf8"))};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 55px 260px;text-align:center;">
           <div id="{sid}-bot" style="display:flex;flex-direction:column;align-items:center;">
-            <svg viewBox="0 0 120 120" width="130" height="130"><circle cx="60" cy="60" r="34" fill="#f7c948" stroke="#16181c" stroke-width="5"/></svg>
-            <div style="font-size:58px;font-weight:700;line-height:1.1;color:#f7c948;-webkit-text-stroke:4px #16181c;paint-order:stroke fill;text-shadow:0 5px 0 #16181c;margin-top:10px;">{esc(sc["bot_label"])}</div>
+            {bot_ico}
+            <div style="font-size:56px;font-weight:800;line-height:1.1;color:#f7c948;-webkit-text-stroke:4px #16181c;paint-order:stroke fill;text-shadow:0 5px 0 #16181c;margin-top:10px;">{esc(sc["bot_label"])}</div>
           </div>
         </div>
       </div>
     </div>"""
-        anim.append(f'    tl.fromTo("#{sid}-wrap", {{ scale: 0.88, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.5)" }}, {round(st + 0.14, 2)});')
-        anim.append(f'    tl.fromTo("#{sid}-bot", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.40, ease: "back.out(1.6)" }}, {round(st + dur * 0.36, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-wrap", {{ scale: 0.90, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.5)" }}, {round(st + 0.12, 2)});')
+        anim.append(f'    tl.fromTo("#{sid}-bot", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.38, ease: "back.out(1.6)" }}, {round(st + dur * 0.34, 2)});')
         return dom, anim
 
-    # Default finale scene (warm starry / aurora / sunset ending with grown-up character!)
+    # Finale scene: starry aurora ending + character + Life Score Comment-Bait Stamp!
     sky = sc.get("sky", "linear-gradient(180deg, #0d253f 0%, #144d53 45%, #2a9d8f 72%, #2f5d38 72.5%, #23472a 100%)")
+    tier = esc(ep.get("tier_label", "KEEP OR RE-SPIN?"))
     dom = f"""    <div id="{sid}" class="scene" style="background: {esc(sky)};">
       <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;">
         {stars_svg}
         <path d="M-40 360 Q280 180 560 320 T1120 240 L1120 500 Q760 410 490 540 T-40 480 Z" fill="#4ade80" opacity="0.34"/>
       </svg>
-      <div id="{sid}-pill" class="sub-pill-tag" style="top:210px;font-size:50px;padding:12px 44px;">{esc(ep["odds"])} · {esc(ep["country_label"].upper())}</div>
-      <div id="{sid}-hero" style="position:absolute;left:290px;top:620px;width:500px;height:700px;">
-        <svg viewBox="0 0 400 560" width="500" height="700">
-          <path d="M85 530 L135 280 L265 280 L315 530 Z" fill="{shirt}" stroke="#16181c" stroke-width="9" stroke-linejoin="round"/>
-          <circle cx="200" cy="195" r="88" fill="{skin}" stroke="#16181c" stroke-width="9"/>
-          <path d="M112 186 C118 96 282 96 288 186 C290 220 264 168 200 168 C136 168 110 220 112 186 Z" fill="{hair}" stroke="#16181c" stroke-width="8"/>
-          <circle cx="172" cy="198" r="7" fill="#16181c"/><circle cx="228" cy="198" r="7" fill="#16181c"/>
-          <ellipse cx="152" cy="216" rx="13" ry="7" fill="#f4978e"/><ellipse cx="248" cy="216" rx="13" ry="7" fill="#f4978e"/>
-          <path d="M180 226 Q200 245 220 226" fill="none" stroke="#16181c" stroke-width="6" stroke-linecap="round"/>
+      <div id="{sid}-pill" class="pill-row" style="top:190px;">
+        <div class="sub-pill-tag" style="font-size:48px;padding:12px 44px;">{esc(ep["odds"])} · {esc(ep["country_label"].upper())}</div>
+      </div>
+      <div id="{sid}-hero" style="position:absolute;left:290px;top:520px;width:500px;height:660px;">
+        <svg viewBox="0 0 400 560" width="500" height="660">
+          <g id="{sid}-hero-bob">
+            <path d="M85 530 L135 280 L265 280 L315 530 Z" fill="{shirt}" stroke="#16181c" stroke-width="9" stroke-linejoin="round"/>
+            <circle cx="200" cy="195" r="88" fill="{skin}" stroke="#16181c" stroke-width="9"/>
+            <path d="M112 186 C118 96 282 96 288 186 C290 220 264 168 200 168 C136 168 110 220 112 186 Z" fill="{hair}" stroke="#16181c" stroke-width="8"/>
+            <circle cx="172" cy="198" r="7" fill="#16181c"/><circle cx="228" cy="198" r="7" fill="#16181c"/>
+            <ellipse cx="152" cy="216" rx="13" ry="7" fill="#f4978e"/><ellipse cx="248" cy="216" rx="13" ry="7" fill="#f4978e"/>
+            <path d="M180 226 Q200 245 220 226" fill="none" stroke="#16181c" stroke-width="6" stroke-linecap="round"/>
+          </g>
         </svg>
       </div>
+      <div id="{sid}-verdict" style="position:absolute;left:180px;top:1190px;width:720px;background:#f4efe6;border:7px solid #16181c;border-radius:26px;padding:22px 28px;text-align:center;box-shadow:0 14px 0 #16181c;">
+        <div style="font-size:26px;font-weight:800;color:#6b7280;letter-spacing:2px;">RATE THIS SPAWN OUT OF 10</div>
+        <div style="font-size:44px;font-weight:900;color:#e63946;margin-top:4px;">{tier}</div>
+      </div>
     </div>"""
-    anim.append(f'    tl.fromTo("#{sid}-hero", {{ scale: 0.78, y: 50, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.48, ease: "back.out(1.5)" }}, {round(st + 0.16, 2)});')
-    anim.append(f'    tl.fromTo("#{sid}-pill", {{ scale: 0.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.7)" }}, {round(st + dur * 0.40, 2)});')
+    anim.append(f'    tl.fromTo("#{sid}-hero", {{ scale: 0.78, y: 50, opacity: 0 }}, {{ scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.5)" }}, {round(st + 0.12, 2)});')
+    anim.append(f'    tl.fromTo("#{sid}-hero-bob", {{ y: 0 }}, {{ y: -8, duration: 0.90, repeat: -1, yoyo: true, ease: "sine.inOut" }}, {round(st + 0.60, 2)});')
+    anim.append(f'    tl.fromTo("#{sid}-pill", {{ scale: 0.65, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" }}, {round(st + 0.25, 2)});')
+    anim.append(f'    tl.fromTo("#{sid}-verdict", {{ y: 36, scale: 0.85, opacity: 0 }}, {{ y: 0, scale: 1, opacity: 1, duration: 0.40, ease: "back.out(1.8)" }}, {round(st + dur * 0.45, 2)});')
     return dom, anim
 
 
 async def _stream_tts(clean: str, voice_name: str, out_mp3: Path):
-    communicate = edge_tts.Communicate(clean, voice_name, rate="+4%", boundary="WordBoundary")
+    communicate = edge_tts.Communicate(clean, voice_name, rate="+5%", boundary="WordBoundary")
     words = []
     got_audio = False
     with open(out_mp3, "wb") as f:
@@ -447,7 +703,26 @@ def probe_duration(path: Path) -> float:
     return float(out)
 
 
-def split_sentence_captions(orig_text: str, words: list, highlights: list, max_words: int = 8) -> list:
+def _apply_highlights(txt: str, highlights) -> str:
+    if isinstance(highlights, str):
+        highlights = [highlights]
+    clean_hl = [h.rstrip(".,!?").strip() for h in (highlights or []) if isinstance(h, str) and len(h.rstrip(".,!?").strip()) >= 2]
+    if not clean_hl:
+        return esc(txt)
+    pat = "|".join(rf"{re.escape(h)}[.,!?]?" for h in sorted(clean_hl, key=len, reverse=True))
+    out = []
+    pos = 0
+    for m in re.finditer(pat, txt, flags=re.I):
+        if m.start() > pos:
+            out.append(esc(txt[pos:m.start()]))
+        out.append(f'<span class="cap-hi">{esc(m.group(0))}</span>')
+        pos = m.end()
+    if pos < len(txt):
+        out.append(esc(txt[pos:]))
+    return "".join(out)
+
+
+def split_sentence_captions(orig_text: str, words: list, highlights: list, max_words: int = 5) -> list:
     orig_toks = orig_text.split()
     if len(orig_toks) == len(words):
         for w, ot in zip(words, orig_toks):
@@ -459,26 +734,18 @@ def split_sentence_captions(orig_text: str, words: list, highlights: list, max_w
         ends = w["text"].endswith((".", "!", "?"))
         if len(cur) >= max_words or (ends and len(cur) >= 2):
             txt = " ".join(x["text"] for x in cur)
-            html_txt = esc(txt)
-            for h in highlights:
-                eh = esc(h.rstrip(".,!?"))
-                html_txt = re.sub(rf"({re.escape(eh)}[.,!?]?)", r'<span class="cap-hi">\1</span>', html_txt, flags=re.I)
             chunks.append({
-                "html": html_txt,
+                "html": _apply_highlights(txt, highlights),
                 "start": round(cur[0]["start"], 3),
-                "end": round(max(cur[-1]["end"] + 0.08, cur[0]["start"] + 0.40), 3),
+                "end": round(max(cur[-1]["end"] + 0.07, cur[0]["start"] + 0.35), 3),
             })
             cur = []
     if cur:
         txt = " ".join(x["text"] for x in cur)
-        html_txt = esc(txt)
-        for h in highlights:
-            eh = esc(h.rstrip(".,!?"))
-            html_txt = re.sub(rf"({re.escape(eh)}[.,!?]?)", r'<span class="cap-hi">\1</span>', html_txt, flags=re.I)
         chunks.append({
-            "html": html_txt,
+            "html": _apply_highlights(txt, highlights),
             "start": round(cur[0]["start"], 3),
-            "end": round(max(cur[-1]["end"] + 0.14, cur[0]["start"] + 0.40), 3),
+            "end": round(max(cur[-1]["end"] + 0.12, cur[0]["start"] + 0.35), 3),
         })
     for i in range(len(chunks) - 1):
         if chunks[i]["end"] > chunks[i + 1]["start"] - 0.02:
@@ -494,12 +761,20 @@ def load_pcm(mp3_path: Path) -> np.ndarray:
     return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)
 
 
+def make_roulette_tick(dur_s: float = 0.024, freq: float = 920.0) -> np.ndarray:
+    n = int(SR * dur_s)
+    t = np.arange(n, dtype=np.float32) / SR
+    env = np.exp(-t * 170.0)
+    sig = env * (0.65 * np.sin(2.0 * np.pi * freq * t) + 0.35 * np.sin(2.0 * np.pi * (freq * 1.9) * t))
+    return np.column_stack([sig, sig]).astype(np.float32)
+
+
 def render_sfx(total_dur: float, cues: list, sfx_dir: Path, out_wav: Path):
     n = int(SR * (total_dur + 1.5))
     buf = np.zeros((n, 2), dtype=np.float32)
     fmap = {
-        "ding": ("sfx_ding.mp3", 0.48),
-        "pop": ("sfx_pop_soft.mp3", 0.36),
+        "ding": ("sfx_ding.mp3", 0.50),
+        "pop": ("sfx_pop_soft.mp3", 0.38),
         "whoosh": ("sfx_air_soft.mp3", 0.30),
     }
     cache = {}
@@ -507,6 +782,7 @@ def render_sfx(total_dur: float, cues: list, sfx_dir: Path, out_wav: Path):
         p = sfx_dir / fn
         if p.exists():
             cache[k] = (load_pcm(p), g)
+    cache["tick"] = (make_roulette_tick(), 0.24)
     for kind, t0 in cues:
         if kind not in cache:
             continue
@@ -539,8 +815,8 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
     tl_js = "\n".join(tl_lines)
     t_lon = float(ep["lon"])
     t_lat = float(ep["lat"])
-    # Smart center latitude so the needle tip lands cleanly on ANY target latitude!
     end_lat0 = round(max(-24.0, min(42.0, t_lat - 18.0)), 2)
+    globe_target = ep.get("globe_key") or GLOBE_KEY_ALIASES.get(ep["country_label"], ep["country_label"])
 
     payload_js = json.dumps({
         "dur": round(total_dur, 2),
@@ -548,6 +824,9 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
         "t_lon": t_lon,
         "t_lat": t_lat,
         "end_lat0": end_lat0,
+        "country": ep["country_label"].upper(),
+        "globe_target": globe_target,
+        "roulette": [r for r in ROULETTE_NAMES if r != ep["country_label"].upper()],
         "captions": captions,
     }, ensure_ascii=False)
 
@@ -568,20 +847,21 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
     #stage {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; }}
     .scene {{ position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; overflow: hidden; pointer-events: none; }}
     .wall-bg {{ background: linear-gradient(180deg, #b8b5ab 0%, #aba79c 68%, #9b7d5c 68.5%, #8a6c4c 100%); }}
-    .meadow-bg {{ background: linear-gradient(180deg, #747d8c 0%, #8691a1 58%, #477838 58.5%, #3c682e 100%); }}
+    .meadow-bg {{ background: linear-gradient(180deg, #74849a 0%, #8fa1b5 58%, #477838 58.5%, #3c682e 100%); }}
     .snow-bg {{ background: linear-gradient(180deg, #7d8b99 0%, #99a7b5 62%, #edf2f7 62.5%, #dce5ef 100%); }}
-    .top-cartoon-title {{ position: absolute; top: 155px; left: 50px; right: 50px; text-align: center; font-size: 86px; font-weight: 700; line-height: 1.05; color: #f7c948; -webkit-text-stroke: 5px #16181c; paint-order: stroke fill; text-shadow: 0 7px 0 #16181c; z-index: 25; }}
-    .sub-pill-tag {{ position: absolute; top: 280px; left: 50%; transform: translateX(-50%); background: #f7c948; color: #16181c; border: 5px solid #16181c; border-radius: 16px; padding: 8px 28px; font-size: 38px; font-weight: 700; box-shadow: 0 6px 0 #16181c; white-space: nowrap; z-index: 26; }}
-    .age-stamp {{ position: absolute; top: 385px; right: 62px; font-size: 56px; font-weight: 700; color: #f7c948; -webkit-text-stroke: 4px #16181c; paint-order: stroke fill; transform: rotate(-10deg); z-index: 35; }}
-    .ticket-card {{ position: absolute; top: 560px; left: 50%; width: 740px; margin-left: -370px; background: #f4efe6; border: 7px solid #16181c; border-radius: 36px; padding: 34px 38px; text-align: center; box-shadow: 0 18px 0 rgba(22,24,28,0.22); z-index: 22; }}
-    .tk-kicker {{ font-size: 26px; font-weight: 700; letter-spacing: 3px; color: #6b7280; }}
-    .tk-place {{ margin-top: 8px; font-size: 56px; font-weight: 700; color: #16181c; }}
-    .tk-gender {{ font-size: 40px; font-weight: 700; color: #d95d39; margin-top: 2px; }}
-    .tk-odds {{ margin-top: 6px; font-size: 96px; font-weight: 700; line-height: 1; color: #f7c948; -webkit-text-stroke: 5px #16181c; paint-order: stroke fill; text-shadow: 0 6px 0 #16181c; }}
-    .tk-desc {{ margin-top: 12px; font-size: 32px; font-weight: 700; color: #16181c; }}
+    .top-cartoon-title {{ position: absolute; top: 158px; left: 50px; right: 50px; text-align: center; font-size: 82px; font-weight: 700; line-height: 1.05; color: #f7c948; -webkit-text-stroke: 5px #16181c; paint-order: stroke fill; text-shadow: 0 7px 0 #16181c; z-index: 25; }}
+    .pill-row {{ position: absolute; left: 0; right: 0; display: flex; justify-content: center; z-index: 26; }}
+    .sub-pill-tag {{ background: #f7c948; color: #16181c; border: 5px solid #16181c; border-radius: 16px; padding: 8px 28px; font-size: 36px; font-weight: 700; box-shadow: 0 6px 0 #16181c; white-space: nowrap; }}
+    .age-stamp {{ position: absolute; top: 358px; right: 50px; font-size: 52px; font-weight: 700; color: #f7c948; -webkit-text-stroke: 4px #16181c; paint-order: stroke fill; transform: rotate(-9deg); z-index: 35; }}
+    .ticket-card {{ position: absolute; top: 500px; left: 50%; width: 750px; margin-left: -375px; background: #f4efe6; border: 7px solid #16181c; border-radius: 36px; padding: 34px 38px; text-align: center; box-shadow: 0 18px 0 rgba(22,24,28,0.22); z-index: 22; }}
+    .tk-kicker {{ font-size: 25px; font-weight: 700; letter-spacing: 3px; color: #6b7280; }}
+    .tk-place {{ margin-top: 8px; font-size: 54px; font-weight: 700; color: #16181c; }}
+    .tk-gender {{ font-size: 38px; font-weight: 700; color: #d95d39; margin-top: 2px; }}
+    .tk-odds {{ margin-top: 6px; font-size: 92px; font-weight: 700; line-height: 1; color: #f7c948; -webkit-text-stroke: 5px #16181c; paint-order: stroke fill; text-shadow: 0 6px 0 #16181c; }}
+    .tk-desc {{ margin-top: 12px; font-size: 31px; font-weight: 700; color: #16181c; }}
     .tk-est {{ margin-top: 4px; font-size: 24px; color: #6b7280; }}
-    #cap-wrap {{ position: absolute; left: 60px; right: 60px; bottom: 350px; display: flex; justify-content: center; z-index: 60; pointer-events: none; }}
-    #cap-pill {{ background: rgba(20,22,26,0.90); border: 3px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 14px 28px; font-family: 'Nunito', sans-serif; font-size: 36px; font-weight: 900; line-height: 1.28; color: #fff; text-align: center; box-shadow: 0 12px 28px rgba(0,0,0,0.45); opacity: 0; }}
+    #cap-wrap {{ position: absolute; left: 55px; right: 55px; bottom: 350px; display: flex; justify-content: center; z-index: 60; pointer-events: none; }}
+    #cap-pill {{ background: rgba(18,20,25,0.92); border: 4px solid #16181c; border-radius: 20px; padding: 14px 30px; font-family: 'Nunito', sans-serif; font-size: 40px; font-weight: 900; line-height: 1.24; color: #fff; text-align: center; box-shadow: 0 10px 0 rgba(22,24,28,0.45); opacity: 0; }}
     .cap-hi {{ color: #f7c948; }}
     #badge-cta {{ position: absolute; left: 50%; bottom: 245px; transform: translateX(-50%); background: #f4efe6; border: 4px solid #16181c; border-radius: 12px; padding: 6px 20px; font-size: 24px; font-weight: 700; color: #16181c; box-shadow: 0 4px 0 #16181c; z-index: 58; white-space: nowrap; }}
   </style>
@@ -601,6 +881,7 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
     const gCanvas = document.getElementById("globe-canvas");
     const gCtx = gCanvas ? gCanvas.getContext("2d") : null;
     const gPin = document.getElementById("g-pin");
+    const rPill = document.getElementById("roulette-pill");
     const capPill = document.getElementById("cap-pill");
 
     function drawCartoonGlobe(t) {{
@@ -609,7 +890,7 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
       gCtx.clearRect(0, 0, W, H);
       gCtx.beginPath();
       gCtx.arc(CX, CY, R + 28, 0, Math.PI * 2);
-      gCtx.fillStyle = "rgba(88, 152, 212, 0.16)";
+      gCtx.fillStyle = "rgba(88, 152, 212, 0.18)";
       gCtx.fill();
 
       const p = Math.min(1, t / 2.10);
@@ -617,11 +898,26 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
       const lon0 = (D.t_lon - 460.0 * easeLeft) * Math.PI / 180;
       const lat0 = (D.end_lat0 - 18.0 * easeLeft) * Math.PI / 180;
 
-      // Exact screen Y of target country so tapered red needle lands DEAD ON target landmass!
+      if (rPill) {{
+        if (p >= 0.96) {{
+          rPill.textContent = D.country + "!";
+          rPill.style.background = "#f7c948";
+          rPill.style.color = "#16181c";
+        }} else {{
+          const idx = Math.floor(Math.pow(p, 0.65) * D.roulette.length) % D.roulette.length;
+          rPill.textContent = D.roulette[idx] + "...";
+          rPill.style.background = "#f4efe6";
+          rPill.style.color = "#16181c";
+        }}
+      }}
+
+      let pinTipY = 272;
       if (gPin) {{
         const tla = D.t_lat * Math.PI / 180;
         const targetY = CY - R * (Math.cos(lat0) * Math.sin(tla) - Math.sin(lat0) * Math.cos(tla));
-        gPin.style.top = `${{Math.max(-24, Math.min(180, targetY - 272)).toFixed(1)}}px`;
+        const clampedTop = Math.max(-24, Math.min(180, targetY - 272));
+        gPin.style.top = `${{clampedTop.toFixed(1)}}px`;
+        pinTipY = clampedTop + 272;
       }}
 
       gCtx.save();
@@ -638,6 +934,7 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
       for (const name of Object.keys(COUNTRIES)) {{
         const polys = COUNTRIES[name];
         if (!polys) continue;
+        const isTarget = name === D.globe_target && p > 0.72;
         gCtx.beginPath();
         let any = false;
         for (const poly of polys) {{
@@ -656,10 +953,20 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
           }}
         }}
         if (any) {{
-          gCtx.fillStyle = "#b5c57c";
+          gCtx.fillStyle = isTarget ? "#f7c948" : "#b5c57c";
           gCtx.fill();
           gCtx.strokeStyle = "#16181c";
-          gCtx.lineWidth = 2.2;
+          gCtx.lineWidth = isTarget ? 3.4 : 2.2;
+          gCtx.stroke();
+        }}
+      }}
+      if (p >= 0.96) {{
+        const rp = Math.min(1, (t - 2.02) / 0.45);
+        if (rp > 0) {{
+          gCtx.beginPath();
+          gCtx.arc(CX, pinTipY, 12 + rp * 54, 0, Math.PI * 2);
+          gCtx.strokeStyle = `rgba(247, 201, 72, ${{(1 - rp * 0.85).toFixed(2)}})`;
+          gCtx.lineWidth = 6;
           gCtx.stroke();
         }}
       }}
@@ -698,7 +1005,7 @@ def generate_html(ep: dict, total_dur: float, scenes_timed: list, captions: list
       paused: true,
       onUpdate: () => {{
         const t = tl.time();
-        if (t < D.s0_end + 0.1) drawCartoonGlobe(t);
+        if (t < D.s0_end + 0.15) drawCartoonGlobe(t);
         renderCap(t);
       }},
     }});
@@ -760,7 +1067,7 @@ async def build_episode(slug_filter=None):
     captions = []
     seg_wavs = []
     sfx_cues = []
-    pause_gap = 0.16
+    pause_gap = 0.14
 
     for idx, sc in enumerate(ep["scenes"]):
         mp3_p = audio_dir / f"sc_{idx}.mp3"
@@ -775,25 +1082,28 @@ async def build_episode(slug_filter=None):
         ], check=True)
         seg_wavs.append((cursor, wav_p, dur))
         shifted = [{"text": w["text"], "start": cursor + w["start"], "end": cursor + w["end"]} for w in words]
-        captions.extend(split_sentence_captions(sc["text"], shifted, sc.get("highlights", []), max_words=8))
+        captions.extend(split_sentence_captions(sc["text"], shifted, sc.get("highlights", []), max_words=5))
 
         st = round(cursor, 2)
-        en = round(cursor + dur + pause_gap, 2)
+        min_s0 = 2.45 if idx == 0 else dur + pause_gap
+        en = round(max(cursor + dur + pause_gap, cursor + min_s0), 2)
         sc_copy = dict(sc)
         sc_copy["start"] = st
         sc_copy["end"] = en
         scenes_timed.append(sc_copy)
 
         if idx == 0:
-            sfx_cues.append(("whoosh", st + 0.08))
+            sfx_cues.append(("whoosh", st + 0.04))
+            for tk_t in (0.35, 0.50, 0.67, 0.87, 1.12, 1.42, 1.76):
+                sfx_cues.append(("tick", tk_t))
             sfx_cues.append(("ding", st + 2.02))
         else:
             sfx_cues.append(("whoosh", st + 0.02))
-            sfx_cues.append(("ding" if sc["kind"] in ("parents", "ban_sign", "rank_shield", "phone_card", "finale") else "pop", st + min(0.85, (en - st) * 0.42)))
+            sfx_cues.append(("ding" if sc["kind"] in ("parents", "ban_sign", "rank_shield", "phone_card", "finale") else "pop", st + min(0.80, (en - st) * 0.40)))
 
         cursor = en
 
-    total_dur = max(60.0, round(cursor + 0.65, 2))
+    total_dur = max(61.5, round(cursor + 0.65, 2))
 
     voice_raw = audio_dir / "voice_raw.wav"
     n_tot = int((total_dur + 1.0) * SR)
@@ -818,10 +1128,10 @@ async def build_episode(slug_filter=None):
     final_mix = audio_dir / "final_mix.wav"
     fade_out_s = max(0.5, total_dur - 1.2)
     filter_complex = (
-        f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=8,volume=1.08[v];"
+        f"[0:a]loudnorm=I=-14:TP=-1.5:LRA=7,volume=1.10[v];"
         f"[1:a]aloop=loop=-1:size=2000000,atrim=0:{total_dur:.2f},highpass=f=45,lowpass=f=11000,"
-        f"volume=0.22,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_s:.2f}:d=1.1[m];"
-        f"[2:a]atrim=0:{total_dur:.2f},volume=0.80[s];"
+        f"volume=0.20,afade=t=in:st=0:d=0.4,afade=t=out:st={fade_out_s:.2f}:d=1.1[m];"
+        f"[2:a]atrim=0:{total_dur:.2f},volume=0.82[s];"
         f"[v][m][s]amix=inputs=3:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95[out]"
     )
     subprocess.run([
@@ -840,7 +1150,7 @@ async def build_episode(slug_filter=None):
         "entry": "index.html",
         "width": 1080,
         "height": 1920,
-        "fps": 30,
+        "fps": 60,
         "duration": total_dur,
     }, indent=2), encoding="utf-8")
 

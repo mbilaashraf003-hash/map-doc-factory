@@ -3008,5 +3008,5042 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "born-in-india",
+    "status": "pending",
+    "country_label": "India",
+    "region_label": "South Asia",
+    "lon": 78.9,
+    "lat": 22.5,
+    "gender": "boy",
+    "odds": "1 in 6",
+    "annual_births": "23,000,000",
+    "baby_name": "Aarav",
+    "biome": "city",
+    "tier_label": "1 IN 6 · KEEP OR SPIN?",
+    "character": {
+      "shirt": "#f7c948",
+      "hair": "#1f2937",
+      "skin": "#d99b66"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? India (1 in 6)",
+    "tiktok_caption": "Born in India (1 in 6): highest birth odds on Earth: 23M babies a year, cricket in the streets, zero-dollar space missions, and spice at breakfast! Would you keep this spawn? #india #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "India. Roughly a 1 in 6 chance. About 23,000,000 babies are born here every year.",
+        "highlights": [
+          "1 in 6",
+          "23,000,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Aarav.",
+        "highlights": [
+          "Aarav."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "highest odds!",
+        "pill": "GLOBAL SPAWN LEADER",
+        "big_num": "17%",
+        "big_sub": "OF ALL HUMANS BORN HERE",
+        "big_note": "23 MILLION BABIES EVERY YEAR",
+        "text": "Here is the plot twist: this is statistically the single most likely spawn point on Earth, accounting for one in every six babies born today.",
+        "highlights": [
+          "one in every six",
+          "most likely"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 5",
+        "header": "spicy start",
+        "pill": "MORNING TRADITION",
+        "big_num": "ZERO",
+        "big_sub": "BLAND KIDS MEALS",
+        "big_note": "CURRY & MASALA BY AGE 4",
+        "text": "By age five, your tolerance for spicy food destroys most adults overseas, and you already recognize fifty different street snacks by smell.",
+        "highlights": [
+          "age five",
+          "fifty different"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 8",
+        "header": "grandparent rule",
+        "card_kicker": "FAMILY HOUSEHOLD",
+        "card_main": "3 GENERATIONS",
+        "card_sub": "OFTEN UNDER ONE ROOF · FREE BABYSITTING 24/7",
+        "text": "Growing up, half the neighborhood feels like family. Grandparents, uncles, and cousins debate everything loudly over hot chai every single evening.",
+        "highlights": [
+          "family",
+          "chai"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 11",
+        "header": "street cricket!",
+        "icon": "cricket",
+        "pill": "NO PITCH NEEDED",
+        "rank_extra": "ANY ALLEY WORKS",
+        "text": "At eleven, traffic stops whenever someone shouts sixer, because any narrow street doubles as a full championship cricket stadium.",
+        "highlights": [
+          "cricket stadium"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 14",
+        "header": "math & space",
+        "rank_big": "#4 ON EARTH",
+        "rank_title": "LOW-COST MARS",
+        "rank_sub": "$74M ORBITER RECORD",
+        "text": "Your country landed a probe on the Moon's south pole for less than the budget of a single Hollywood superhero movie.",
+        "highlights": [
+          "Moon's south pole",
+          "Hollywood"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 16",
+        "header": "instant payments",
+        "card_title": "UPI MOBILE PAY",
+        "rows": [
+          [
+            "Tea Stall QR",
+            "5 Cents"
+          ],
+          [
+            "Rickshaw Ride",
+            "25 Cents"
+          ],
+          [
+            "Bank Fee",
+            "$0"
+          ]
+        ],
+        "total": "$0 FEE",
+        "text": "Even street fruit carts use instant phone QR codes, handling more digital payments every month than America and Europe combined.",
+        "highlights": [
+          "more digital payments"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 18",
+        "header": "exam season",
+        "card_title": "CAREER PRESSURE",
+        "rows": [
+          [
+            "Board Exams",
+            "MANDATORY"
+          ],
+          [
+            "Coaching Class",
+            "6 AM DAILY"
+          ],
+          [
+            "Backup Plan",
+            "ENGINEER"
+          ]
+        ],
+        "text": "At eighteen, one national entrance exam decides which college gets you, with over a million students competing for top engineering seats.",
+        "highlights": [
+          "one million students"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "CHILLI SUMMER · 45°C",
+        "bot_label": "MONSOON FLOOD · 100%",
+        "text": "One season melts the asphalt, the next turns streets into rivers, yet trains carrying twenty million people somehow keep running anyway.",
+        "highlights": [
+          "twenty million"
+        ],
+        "top_bg": "#d95d39",
+        "bot_bg": "#1e3b63"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 6 roll, and that's what growing up in India looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 6",
+          "India",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-united-states",
+    "status": "pending",
+    "country_label": "United States",
+    "region_label": "North America",
+    "lon": -98.5,
+    "lat": 39.8,
+    "gender": "girl",
+    "odds": "1 in 37",
+    "annual_births": "3,600,000",
+    "baby_name": "Maya",
+    "biome": "forest",
+    "tier_label": "HIGH RISK, HIGH REWARD?",
+    "character": {
+      "shirt": "#3a5a99",
+      "hair": "#8b4513",
+      "skin": "#f5cbb0"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? United States (1 in 37)",
+    "tiktok_caption": "Born in United States (1 in 37): yellow school buses, free refills, $15,000 hospital bills, driving at 16, and huge salaries! Would you keep this spawn? #unitedstates #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "United States. Roughly a 1 in 37 chance. About 3,600,000 babies are born here every year.",
+        "highlights": [
+          "1 in 37",
+          "3,600,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Maya.",
+        "highlights": [
+          "Maya."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "wait... the bill?!",
+        "pill": "HOSPITAL DELIVERY",
+        "big_num": "$18K",
+        "big_sub": "AVERAGE BIRTH BILL",
+        "big_note": "BEFORE INSURANCE COVERS IT",
+        "text": "First shock before you even open your eyes: simply being born in a hospital triggers an average medical bill of eighteen thousand dollars.",
+        "highlights": [
+          "eighteen thousand"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "yellow bus era",
+        "pill": "CHILDHOOD ICON",
+        "big_num": "22M",
+        "big_sub": "KIDS ON YELLOW BUSES",
+        "big_note": "FREE REFILLS EVERYWHERE",
+        "text": "At age six, you climb onto an iconic yellow school bus, and restaurants shock tourists by giving you unlimited free soda refills.",
+        "highlights": [
+          "yellow school bus",
+          "free soda"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 12",
+        "header": "sales tax trap",
+        "card_title": "CHECKOUT MATH",
+        "rows": [
+          [
+            "Sticker Price",
+            "$9.99"
+          ],
+          [
+            "Secret Tax",
+            "+8% AT TILL"
+          ],
+          [
+            "Tip Expected",
+            "+20%"
+          ]
+        ],
+        "text": "Nothing costs what the price tag says. Tax gets added at the register, and tipping twenty percent feels mandatory almost everywhere.",
+        "highlights": [
+          "price tag",
+          "tipping"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 16",
+        "header": "keys at sixteen!",
+        "pill": "TEEN FREEDOM",
+        "big_num": "16",
+        "big_sub": "DRIVING LICENSE AGE",
+        "big_note": "NO CAR = STUCK AT HOME",
+        "text": "In most suburbs there are no trains to your friends' houses, so passing your driving test at sixteen basically unlocks your whole social life.",
+        "highlights": [
+          "driving test",
+          "sixteen"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 18",
+        "header": "strange age rules",
+        "icon": "gum",
+        "pill": "DRINKING AGE 21",
+        "rank_extra": "WHILE DRIVING AT 16",
+        "text": "Weird twist at eighteen: you can vote, buy a truck, and join the army, yet ordering a single beer stays illegal for three more years.",
+        "highlights": [
+          "eighteen",
+          "three more years"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 21",
+        "header": "credit score game",
+        "card_kicker": "ADULT SURVIVAL",
+        "card_main": "CREDIT SCORE",
+        "card_sub": "DECIDES YOUR RENT · NO HISTORY = DENIED",
+        "text": "Suddenly an invisible three-digit credit score controls your apartment, car loan, and phone plan, even before you get your first real job.",
+        "highlights": [
+          "credit score"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "COLLEGE DEBT · -$38K",
+        "bot_label": "TOP TECH PAY · $140K+",
+        "text": "University tuition can bury you in debt for a decade, yet landing a top career pays double what European peers make.",
+        "highlights": [
+          "double"
+        ],
+        "top_bg": "#e63946",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "rank_shield",
+        "header": "national parks",
+        "rank_big": "50x",
+        "rank_title": "FIFTY MINI COUNTRIES",
+        "rank_sub": "DESERTS, ALPS, TROPICS",
+        "text": "With one passport, you can ski in Colorado, surf in Hawaii, or cross glaciers in Alaska without ever crossing a border.",
+        "highlights": [
+          "without ever crossing"
+        ]
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 37 roll, and that's what growing up in United States looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 37",
+          "United States",
+          "spin again"
+        ]
+      }
+    ],
+    "globe_key": "United States of America"
+  },
+  {
+    "slug": "born-in-brazil",
+    "status": "pending",
+    "country_label": "Brazil",
+    "region_label": "South America",
+    "lon": -51.9,
+    "lat": -14.2,
+    "gender": "boy",
+    "odds": "1 in 52",
+    "annual_births": "2,500,000",
+    "baby_name": "Lucas",
+    "biome": "coastal",
+    "tier_label": "VIBES 10/10 · KEEP?",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#2c1e16",
+      "skin": "#d69a6e"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Brazil (1 in 52)",
+    "tiktok_caption": "Born in Brazil (1 in 52): football before walking, 2 daily showers, mandatory voting, and living next to the Amazon! Would you keep this spawn? #brazil #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Brazil. Roughly a 1 in 52 chance. About 2,500,000 babies are born here every year.",
+        "highlights": [
+          "1 in 52",
+          "2,500,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Lucas.",
+        "highlights": [
+          "Lucas."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "football first!",
+        "pill": "NATIONAL RELIGION",
+        "big_num": "5x",
+        "big_sub": "WORLD CUP CHAMPIONS",
+        "big_note": "BALL AT AGE TWO",
+        "text": "Before you learn proper grammar, someone places a soccer ball at your feet, because winning five World Cups makes football sacred.",
+        "highlights": [
+          "five World Cups"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "two showers a day",
+        "pill": "HYGIENE STANDARD",
+        "big_num": "2-3x",
+        "big_sub": "DAILY HOT SHOWERS",
+        "big_note": "BRUSH TEETH AT WORK TOO",
+        "text": "Here is a cultural rule that shocks tourists: Brazilians take two or even three showers every day and brush their teeth right after lunch at school.",
+        "highlights": [
+          "three showers"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 10",
+        "header": "earth's lungs",
+        "rank_big": "60%",
+        "rank_title": "AMAZON RAINFOREST",
+        "rank_sub": "HOME TO 10% OF SPECIES",
+        "text": "Your backyard holds sixty percent of the Amazon rainforest, plus huge waterfalls, white beaches, and cities bigger than New York.",
+        "highlights": [
+          "Amazon rainforest"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 15",
+        "header": "sunday feast",
+        "card_title": "CHURRASCO BBQ",
+        "rows": [
+          [
+            "Picanha Steak",
+            "ENDLESS"
+          ],
+          [
+            "Cheese Bread",
+            "WARM"
+          ],
+          [
+            "Rice & Beans",
+            "DAILY"
+          ]
+        ],
+        "text": "Wait until Sunday afternoon. Families stretch charcoal barbecues for five straight hours, passing skewers of sizzling beef around the yard.",
+        "highlights": [
+          "five straight hours"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 18",
+        "header": "voting is a law",
+        "card_kicker": "CIVIC DUTY",
+        "card_main": "MANDATORY VOTE",
+        "card_sub": "REQUIRED AT 18 · FINE IF YOU SKIP",
+        "text": "At eighteen, voting isn't just a right—it is legally required, and electronic machines count over a hundred million ballots in one single night.",
+        "highlights": [
+          "legally required",
+          "one single night"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 20",
+        "header": "carnival shutdown",
+        "pill": "WORLD'S BIGGEST PARTY",
+        "big_num": "5 DAYS",
+        "big_sub": "ENTIRE COUNTRY PAUSES",
+        "big_note": "SAMBA PARADES 24/7",
+        "text": "Every February, offices, banks, and highways grind to a halt for Carnival while millions dance down the streets until sunrise.",
+        "highlights": [
+          "Carnival"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "header": "zero hurricanes",
+        "icon": "car",
+        "pill": "TROPICAL WITHOUT STORMS",
+        "rank_extra": "RARE COASTAL WEATHER",
+        "text": "Despite thousands of miles of warm Atlantic coast, Brazil sits just off the storm belt and almost never sees deadly hurricanes.",
+        "highlights": [
+          "never sees deadly"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "CHAOTIC MEGACITIES",
+        "bot_label": "TROPICAL BEACH PARADISE",
+        "text": "Life jumps between insane megacity traffic and the warmest beaches on Earth, all wrapped in unmatched friendliness.",
+        "highlights": [
+          "warmest beaches"
+        ],
+        "top_bg": "#374151",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 52 roll, and that's what growing up in Brazil looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 52",
+          "Brazil",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-australia",
+    "status": "pending",
+    "country_label": "Australia",
+    "region_label": "Oceania",
+    "lon": 133.8,
+    "lat": -25.2,
+    "gender": "girl",
+    "odds": "1 in 440",
+    "annual_births": "300,000",
+    "baby_name": "Chloe",
+    "biome": "coastal",
+    "tier_label": "SURF + $24/HR WAGE?",
+    "character": {
+      "shirt": "#f7c948",
+      "hair": "#c68642",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Australia (1 in 440)",
+    "tiktok_caption": "Born in Australia (1 in 440): highest minimum wage, spiders in your shoes, 10,000 beaches, and mandatory voting! Would you keep this spawn? #australia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Australia. Roughly a 1 in 440 chance. About 300,000 babies are born here every year.",
+        "highlights": [
+          "1 in 440",
+          "300,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Chloe.",
+        "highlights": [
+          "Chloe."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "check your shoes!",
+        "pill": "WILDLIFE RULE",
+        "big_num": "20+",
+        "big_sub": "DEADLY SNAKE SPECIES",
+        "big_note": "SHAKE BOOTS EVERY MORNING",
+        "text": "Rule number one as soon as you can walk: always shake your sneakers upside down before putting them on, just in case a spider moved in.",
+        "highlights": [
+          "shake your sneakers"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 7",
+        "header": "christmas in shorts",
+        "pill": "SOUTHERN HEMISPHERE",
+        "big_num": "35°C",
+        "big_sub": "DECEMBER BEACH BBQ",
+        "big_note": "SUNSCREEN AT SCHOOL",
+        "text": "Forget snowmen—here December is peak summer. You celebrate Christmas on the beach in shorts, and schools ban playing outdoors without a hat.",
+        "highlights": [
+          "Christmas on the beach"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 10",
+        "header": "no hat no play",
+        "icon": "sun",
+        "pill": "UV SAFETY LAW",
+        "rank_extra": "SUNGLASSES FOR KIDS",
+        "text": "Every schoolyard enforces strict 'no hat, no play' rules because the Australian sun burns twice as fast as Europe's.",
+        "highlights": [
+          "no hat, no play"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 14",
+        "header": "10,685 beaches",
+        "rank_big": "#1 COASTLINE",
+        "rank_title": "29 YRS",
+        "rank_sub": "TO VISIT ONE PER DAY",
+        "text": "If you visited one new Australian beach every single morning starting today, you still would not finish all of them for twenty-nine years.",
+        "highlights": [
+          "twenty-nine years"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 17",
+        "header": "first teen job",
+        "card_title": "WORLD RECORD WAGE",
+        "rows": [
+          [
+            "Min Wage / Hr",
+            "$24 AUD"
+          ],
+          [
+            "Weekend Rate",
+            "$35+ AUD"
+          ],
+          [
+            "Medicare Visit",
+            "$0"
+          ]
+        ],
+        "total": "$24+/HR",
+        "text": "Your first part-time job flipping burgers pays nearly twenty-four dollars an hour, and weekend shifts pay even more.",
+        "highlights": [
+          "twenty-four dollars"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 18",
+        "header": "voting + sausage",
+        "card_title": "ELECTION DAY",
+        "rows": [
+          [
+            "Show Up",
+            "MANDATORY"
+          ],
+          [
+            "Skip Ballot",
+            "$20 FINE"
+          ],
+          [
+            "Polling Grill",
+            "SAUSAGE"
+          ]
+        ],
+        "text": "At eighteen, skipping an election gets you fined, so everyone shows up, votes, and grabs a grilled charity sausage outside the school hall.",
+        "highlights": [
+          "charity sausage"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "empty continent",
+        "pill": "WILD SPACING",
+        "big_num": "85%",
+        "big_sub": "LIVE WITHIN 50KM OF SEA",
+        "big_note": "GIANT EMPTY OUTBACK",
+        "text": "Australia is almost as wide as Europe, yet eighty-five percent of people hug the green coastline while the red center stays wildly empty.",
+        "highlights": [
+          "coastline"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "10-HR FLIGHT TO ANYWHERE",
+        "bot_label": "SUNNY CHILL OUTDOOR LIFE",
+        "text": "Flying to Europe takes twenty-four hours, but waking up to coffee, ocean surf, and high wages makes leaving pretty hard.",
+        "highlights": [
+          "twenty-four hours"
+        ],
+        "top_bg": "#1e3b63",
+        "bot_bg": "#e76f51"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 440 roll, and that's what growing up in Australia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 440",
+          "Australia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-germany",
+    "status": "pending",
+    "country_label": "Germany",
+    "region_label": "Europe",
+    "lon": 10.4,
+    "lat": 51.1,
+    "gender": "boy",
+    "odds": "1 in 190",
+    "annual_births": "690,000",
+    "baby_name": "Lukas",
+    "biome": "forest",
+    "tier_label": "NO SPEED LIMIT + $0 UNI!",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#a67c52",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Germany (1 in 190)",
+    "tiktok_caption": "Born in Germany (1 in 190): $0 college, no speed limit Autobahn, quiet Sundays by law, and paid 25 cents per recycled bottle! Would you keep this spawn? #germany #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Germany. Roughly a 1 in 190 chance. About 690,000 babies are born here every year.",
+        "highlights": [
+          "1 in 190",
+          "690,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Lukas.",
+        "highlights": [
+          "Lukas."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "2,000+ castles!",
+        "pill": "FAIRY TALE LAND",
+        "big_num": "25K",
+        "big_sub": "MEDIEVAL CASTLES LEFT",
+        "big_note": "MORE THAN MCDONALDS",
+        "text": "In Germany there are more ancient castles than McDonald's restaurants, so weekend family drives pass stone fortresses on almost every hill.",
+        "highlights": [
+          "ancient castles"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 6",
+        "header": "strict quiet sunday",
+        "icon": "clock",
+        "pill": "RUHETAG LAW",
+        "rank_extra": "SHOPS SHUT ON SUNDAY",
+        "text": "By age six, you learn Sunday is legally silent: grocery stores close, lawnmowers are illegal, and tossing glass bottles can earn a neighbor's glare.",
+        "highlights": [
+          "legally silent"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 10",
+        "header": "plastic = free cash",
+        "pill": "PFAND SYSTEM",
+        "big_num": "€0.25",
+        "big_sub": "CASH BACK PER BOTTLE",
+        "big_note": "EVERY SUPERMARKET PAYS",
+        "text": "Every plastic bottle and soda can acts like tiny cash: kids collect empties around the park and feed them into machines for instant grocery money.",
+        "highlights": [
+          "instant grocery money"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "bread obsession",
+        "card_title": "BAKERY RULES",
+        "rows": [
+          [
+            "Bread Types",
+            "3,200+"
+          ],
+          [
+            "Cross Red Light",
+            "ILLEGAL"
+          ],
+          [
+            "Sparkling Water",
+            "DEFAULT"
+          ]
+        ],
+        "text": "With over three thousand official types of bread, bakeries sit on every corner—and never jaywalk a red pedestrian light, even at two in the morning.",
+        "highlights": [
+          "three thousand"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 18",
+        "header": "no speed limit!",
+        "pill": "THE AUTOBAHN",
+        "big_num": "∞",
+        "big_sub": "UNLIMITED HIGHWAY",
+        "big_note": "PASS ON LEFT ONLY",
+        "text": "When you get your license, stretches of the Autobahn literally have no speed limit at all, so minivans cruise beside Porsches at 150 miles an hour.",
+        "highlights": [
+          "no speed limit"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 19",
+        "header": "free university",
+        "card_title": "PUBLIC COLLEGE",
+        "rows": [
+          [
+            "Engineering BA",
+            "$0"
+          ],
+          [
+            "Medical School",
+            "$0"
+          ],
+          [
+            "Train Pass",
+            "INCLUDED"
+          ]
+        ],
+        "total": "$0 DEBT",
+        "text": "Turn nineteen and public universities charge zero tuition—not even for medical school—while thirty vacation days await your first job.",
+        "highlights": [
+          "zero tuition"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "cash is king",
+        "card_kicker": "PAYMENT QUIRK",
+        "card_main": "BARGELD ONLY",
+        "card_sub": "CARDS OFTEN REFUSED · CARRY COINS EVERYWHERE",
+        "text": "Twist for a modern powerhouse: half of small bakeries and cafes still hate credit cards, so carrying real cash stays essential.",
+        "highlights": [
+          "carrying real cash"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "LATE TRAINS + BUREAUCRACY",
+        "bot_label": "FREE COLLEGE + HIGH SAFETY",
+        "text": "Wait patiently for mountains of paper forms, because in return you get clean forests, free degrees, and top worker protections.",
+        "highlights": [
+          "free degrees"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 190 roll, and that's what growing up in Germany looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 190",
+          "Germany",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-china",
+    "status": "pending",
+    "country_label": "China",
+    "region_label": "East Asia",
+    "lon": 104.1,
+    "lat": 35.8,
+    "gender": "girl",
+    "odds": "1 in 15",
+    "annual_births": "9,000,000",
+    "baby_name": "Lin",
+    "biome": "city",
+    "tier_label": "2050 TECH · HIGH PRESSURE",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#16181c",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? China (1 in 15)",
+    "tiktok_caption": "Born in China (1 in 15): living in the future: face-scan payments, 220mph bullet trains everywhere, and the world's toughest exam! Would you keep this spawn? #china #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "China. Roughly a 1 in 15 chance. About 9,000,000 babies are born here every year.",
+        "highlights": [
+          "1 in 15",
+          "9,000,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Lin.",
+        "highlights": [
+          "Lin."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "2050 tech city",
+        "pill": "HIGH-SPEED RAIL",
+        "big_num": "45K KM",
+        "big_sub": "BULLET TRAIN TRACKS",
+        "big_note": "LONGEST NETWORK ON EARTH",
+        "text": "You grow up watching cities transform overnight, connected by forty-five thousand kilometers of bullet train lines gliding at 220 miles an hour.",
+        "highlights": [
+          "bullet train lines"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 7",
+        "header": "pay with your palm",
+        "card_kicker": "CASHLESS NATION",
+        "card_main": "WECHAT + ALIPAY",
+        "card_sub": "ZERO PAPER CASH · BROWSE FOOD AT 2 AM",
+        "text": "By age seven, nobody carries a wallet. Even street dumpling stalls scan QR codes or your palm, and drone delivery drops dinner in city parks.",
+        "highlights": [
+          "scan QR codes"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 10",
+        "header": "school naps!",
+        "pill": "DAILY CLASS SCHEDULE",
+        "big_num": "30 MIN",
+        "big_sub": "DESK NAP AFTER LUNCH",
+        "big_note": "EYE EXERCISES TWICE DAILY",
+        "text": "Elementary schools play eye-massage music between classes, and after a warm lunch every student puts their head down for an afternoon nap.",
+        "highlights": [
+          "afternoon nap"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "mega cities",
+        "card_title": "URBAN SCALE",
+        "rows": [
+          [
+            "Cities > 1M Pop",
+            "100+"
+          ],
+          [
+            "Subway Rides",
+            "$0.40"
+          ],
+          [
+            "Evening Markets",
+            "PACKED"
+          ]
+        ],
+        "text": "Over a hundred cities hold more than a million people each, glowing with neon skyscrapers, safe midnight street food, and silent electric cars.",
+        "highlights": [
+          "electric cars"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 17",
+        "header": "one test decides all",
+        "pill": "THE GAOKAO EXAM",
+        "big_num": "13M",
+        "big_sub": "STUDENTS TEST SAME DAY",
+        "big_note": "TRAFFIC HONKING BANNED",
+        "text": "At seventeen, the whole country falls silent for the two-day Gaokao exam—traffic detours away from schools so thirteen million teens can focus.",
+        "highlights": [
+          "Gaokao exam"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "parallel internet",
+        "icon": "phone_hand",
+        "pill": "SEPARATE APP WORLD",
+        "rank_extra": "OWN ECOSYSTEM",
+        "text": "Instead of YouTube, Instagram, or Google, you live inside mega-apps like WeChat and Douyin where shopping, banking, and taxis merge into one screen.",
+        "highlights": [
+          "mega-apps"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "one time zone!",
+        "rank_big": "1 ZONE",
+        "rank_title": "ALL OF CHINA SHARES BEIJING",
+        "rank_sub": "SUNRISES AT 10 AM OUT WEST",
+        "text": "Even though China spans five geographic time zones, the whole nation uses one clock, so kids out west eat breakfast at ten in the morning.",
+        "highlights": [
+          "one clock"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "INTENSE EXAM GRIND",
+        "bot_label": "INSANE SPEED + SAFETY",
+        "text": "High-school competition is brutal, yet stepping into ultra-modern electric cities feels like visiting the year 2050.",
+        "highlights": [
+          "year 2050"
+        ],
+        "top_bg": "#1e3b63",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 15 roll, and that's what growing up in China looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 15",
+          "China",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-qatar",
+    "status": "pending",
+    "country_label": "Qatar",
+    "region_label": "Middle East",
+    "lon": 51.18,
+    "lat": 25.35,
+    "gender": "boy",
+    "odds": "1 in 4,500",
+    "annual_births": "29,000",
+    "baby_name": "Tariq",
+    "biome": "desert",
+    "tier_label": "ULTIMATE TAX-FREE SPAWN?",
+    "character": {
+      "shirt": "#f4efe6",
+      "hair": "#16181c",
+      "skin": "#d6a478"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Qatar (1 in 4,500)",
+    "tiktok_caption": "Born in Qatar (1 in 4,500): $0 income tax, air-conditioned outdoor streets, free utilities for citizens, and gold ATM machines! Would you keep this spawn? #qatar #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Qatar. Roughly a 1 in 4,500 chance. About 29,000 babies are born here every year.",
+        "highlights": [
+          "1 in 4,500",
+          "29,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Tariq.",
+        "highlights": [
+          "Tariq."
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "header": "zero tax forever",
+        "card_title": "QATARI BENEFITS",
+        "rows": [
+          [
+            "Income Tax",
+            "$0"
+          ],
+          [
+            "Citizen Utilities",
+            "$0"
+          ],
+          [
+            "Healthcare",
+            "$0"
+          ]
+        ],
+        "total": "0% TAX",
+        "text": "As a Qatari citizen, income tax is zero percent. Not reduced—zero. Add subsidized power, water, and land grants once you turn adult.",
+        "highlights": [
+          "zero percent"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "ac sidewalks!",
+        "pill": "BEAT 48°C HEAT",
+        "big_num": "48°C",
+        "big_sub": "OUTDOOR STREET COOLING",
+        "big_note": "VENTS RIGHT IN PAVEMENT",
+        "text": "Summer hits forty-eight degrees, so engineers literally built air-conditioning vents right under outdoor malls, plazas, and World Cup stadiums.",
+        "highlights": [
+          "air-conditioning vents"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 10",
+        "header": "richest citizen club",
+        "rank_big": "90%",
+        "rank_title": "EXPATS RUN THE CITY",
+        "rank_sub": "CITIZENS ARE ONLY 10%",
+        "text": "Look around school and realize a stunning stat: nearly nine out of ten people living in Qatar moved here from abroad.",
+        "highlights": [
+          "nine out of ten"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 14",
+        "header": "desert meets skyline",
+        "pill": "FUTURE ARCHITECTURE",
+        "big_num": "15 MIN",
+        "big_sub": "FROM DUNES TO TOWERS",
+        "big_note": "FALCONS FLY FIRST CLASS",
+        "text": "Wait until airport boarding: wealthy locals can even buy an airline seat for their pet falcon to fly calmly beside them.",
+        "highlights": [
+          "pet falcon"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 17",
+        "header": "ultra-low crime",
+        "icon": "car",
+        "pill": "ZERO PETTY CRIME",
+        "rank_extra": "DOORS LEFT UNLOCKED",
+        "text": "People leave laptops, iPhones, and luxury cars unlocked outside coffee shops because violent street crime is virtually nonexistent.",
+        "highlights": [
+          "virtually nonexistent"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "header": "no weekend friday",
+        "card_title": "MIDDLE EAST WEEK",
+        "rows": [
+          [
+            "Work Starts",
+            "SUNDAY"
+          ],
+          [
+            "Day Off",
+            "FRI - SAT"
+          ],
+          [
+            "Midnight Malls",
+            "PACKED"
+          ]
+        ],
+        "text": "Your school week runs Sunday through Thursday, and because days are scorching, families gather at cafés past midnight.",
+        "highlights": [
+          "Sunday through Thursday"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "marriage support",
+        "card_kicker": "ADULT BONUS",
+        "card_main": "STATE GRANTS",
+        "card_sub": "LAND & WEDDING SUPPORT",
+        "text": "Starting adult life comes with government housing programs, zero-interest loans, and world-class hospitals.",
+        "highlights": [
+          "housing programs"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "BRUTAL DESERT HEAT",
+        "bot_label": "ZERO TAX + VIP LUXURY",
+        "text": "Five months feel like stepping into an oven, but tax-free wealth and futuristic comfort make it an elite spawn.",
+        "highlights": [
+          "tax-free wealth"
+        ],
+        "top_bg": "#d95d39",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 4,500 roll, and that's what growing up in Qatar looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 4,500",
+          "Qatar",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-ethiopia",
+    "status": "pending",
+    "country_label": "Ethiopia",
+    "region_label": "East Africa",
+    "lon": 40.48,
+    "lat": 9.14,
+    "gender": "girl",
+    "odds": "1 in 34",
+    "annual_births": "3,900,000",
+    "baby_name": "Selam",
+    "biome": "forest",
+    "tier_label": "13 MONTHS · TIME TRAVEL?!",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#16181c",
+      "skin": "#6f4428"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Ethiopia (1 in 34)",
+    "tiktok_caption": "Born in Ethiopia (1 in 34): 13 months in a year, the calendar is 7 years behind the world, coffee was born here, and Olympic runners! Would you keep this spawn? #ethiopia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Ethiopia. Roughly a 1 in 34 chance. About 3,900,000 babies are born here every year.",
+        "highlights": [
+          "1 in 34",
+          "3,900,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Selam.",
+        "highlights": [
+          "Selam."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "time travel nation!",
+        "pill": "UNIQUE CALENDAR",
+        "big_num": "13 MOS",
+        "big_sub": "13 MONTHS EVERY YEAR",
+        "big_note": "NEW YEAR IS IN SEPTEMBER",
+        "text": "Shock number one: Ethiopia does not have twelve months. Your calendar has thirteen months, and the New Year happens in September.",
+        "highlights": [
+          "thirteen months"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 5",
+        "header": "7 years behind!",
+        "card_kicker": "WAIT WHAT YEAR IS IT",
+        "card_main": "7-8 YEARS",
+        "card_sub": "BEHIND WESTERN CALENDAR · EVEN CLOCKS START AT DAWN",
+        "text": "Not only that—the Ethiopian calendar sits seven to eight years behind the rest of the world, and people count sunrise as one o'clock!",
+        "highlights": [
+          "sunrise as one"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 9",
+        "header": "birthplace of coffee",
+        "pill": "ARABICA ORIGIN",
+        "big_num": "100%",
+        "big_sub": "WORLD COFFEE ROOTED HERE",
+        "big_note": "ROASTED FRESH AT HOME",
+        "text": "Every morning in your house starts with a traditional coffee ceremony—green beans roasted over charcoal while incense fills the room.",
+        "highlights": [
+          "coffee ceremony"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 13",
+        "header": "marathon royalty",
+        "rank_big": "7,700 FT",
+        "rank_title": "HIGHLAND TRAINING AIR",
+        "rank_sub": "LEGENDS RUN AT SUNRISE",
+        "text": "Addis Ababa sits higher than Denver, so running up thin mountain air every dawn turns neighborhood kids into Olympic marathon champions.",
+        "highlights": [
+          "Olympic marathon"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 16",
+        "header": "never colonized",
+        "card_title": "ANCIENT PRIDE",
+        "rows": [
+          [
+            "Colonial Rule",
+            "ZERO DAYS"
+          ],
+          [
+            "Own Alphabet",
+            "FIDEL SCRIPT"
+          ],
+          [
+            "Injera Bread",
+            "EVERY MEAL"
+          ]
+        ],
+        "text": "Unlike almost all of Africa, Ethiopia was never colonized, keeping its own ancient alphabet, music scales, and spongy sour injera bread.",
+        "highlights": [
+          "never colonized"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "giant fossils",
+        "pill": "CRADLE OF MANKIND",
+        "big_num": "3.2M",
+        "big_sub": "YEARS OLD · LUCY FOSSIL",
+        "big_note": "ROCK CHURCHES CARVED DOWN",
+        "text": "Tourists fly from across Earth just to see the oldest human ancestors and massive 900-year-old churches carved downward out of solid volcanic rock.",
+        "highlights": [
+          "carved downward"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "highland chill",
+        "icon": "sun",
+        "pill": "NOT ALWAYS DESERT",
+        "rank_extra": "GREEN MOUNTAINS",
+        "text": "Forget stereotypes of flat desert: huge plateaus, waterfalls, and cool misty highlands cover the heart of the country.",
+        "highlights": [
+          "cool misty highlands"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "INFRASTRUCTURE STRUGGLES",
+        "bot_label": "13 MONTHS + RICHEST HERITAGE",
+        "text": "Economy and power cuts stay tough, yet few cultures on Earth feel as proud, ancient, and completely original.",
+        "highlights": [
+          "completely original"
+        ],
+        "top_bg": "#5c4033",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 34 roll, and that's what growing up in Ethiopia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 34",
+          "Ethiopia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-greenland",
+    "status": "pending",
+    "country_label": "Greenland",
+    "region_label": "Arctic",
+    "lon": -42.6,
+    "lat": 71.7,
+    "gender": "boy",
+    "odds": "1 in 175,000",
+    "annual_births": "750",
+    "baby_name": "Malik",
+    "biome": "alps",
+    "tier_label": "ULTRA RARE · SURVIVE IT?",
+    "character": {
+      "shirt": "#3a5a99",
+      "hair": "#16181c",
+      "skin": "#efc4a0"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Greenland (1 in 175,000)",
+    "tiktok_caption": "Born in Greenland (1 in 175,000): 1 in 175,000 odds: zero highways connecting towns, dog sled traffic, and 24-hour sunlight! Would you keep this spawn? #greenland #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Greenland. Roughly a 1 in 175,000 chance. About 750 babies are born here every year.",
+        "highlights": [
+          "1 in 175,000",
+          "750"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Malik.",
+        "highlights": [
+          "Malik."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "1 in 175,000!",
+        "pill": "WORLDS LARGEST ISLAND",
+        "big_num": "56K",
+        "big_sub": "PEOPLE ON HUGE ICE SHEET",
+        "big_note": "80% COVERED IN SOLID ICE",
+        "text": "Only fifty-six thousand humans live across the biggest island on Earth—meaning you are basically guaranteed to know neighbors in every town.",
+        "highlights": [
+          "biggest island"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 5",
+        "header": "zero roads between cities",
+        "icon": "car",
+        "pill": "NO INTERCITY HIGHWAYS",
+        "rank_extra": "FLY OR BOAT ONLY",
+        "text": "Plot twist at age five: there is not a single paved road connecting two towns. To visit relatives, you take a boat, helicopter, or dog sled.",
+        "highlights": [
+          "not a single paved road"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 8",
+        "header": "sled dogs outnumber cars",
+        "pill": "ARCTIC TRANSPORT",
+        "big_num": "24/7",
+        "big_sub": "ICEBERG BACKYARD VIEW",
+        "big_note": "POLAR BEARS NEAR COAST",
+        "text": "Up north, husky teams outnumber vehicles, and seeing colossal blue icebergs drift past your classroom window is just normal Tuesday weather.",
+        "highlights": [
+          "icebergs"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "compare_split",
+        "age": "age 12",
+        "top_label": "WINTER · 0 HRS SUNLIGHT",
+        "bot_label": "SUMMER · 24 HRS SUNLIGHT",
+        "text": "For weeks in winter the sun never rises at all; six months later it shines straight through midnight while kids play soccer at 1 AM.",
+        "highlights": [
+          "soccer at 1 AM"
+        ],
+        "top_bg": "#0d253f",
+        "bot_bg": "#38bdf8"
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 16",
+        "header": "free danish passport",
+        "card_title": "NORDIC SYSTEM",
+        "rows": [
+          [
+            "Healthcare",
+            "$0"
+          ],
+          [
+            "Denmark Tuition",
+            "$0"
+          ],
+          [
+            "Monthly Grant",
+            "PAID"
+          ]
+        ],
+        "total": "$0 BILLS",
+        "text": "As part of the Danish Kingdom, you get free healthcare and free university in Copenhagen with student living support.",
+        "highlights": [
+          "free university"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 19",
+        "header": "wildlife rules",
+        "card_title": "ARCTIC SURVIVAL",
+        "rows": [
+          [
+            "Polar Bears",
+            "RIGHT OF WAY"
+          ],
+          [
+            "Fresh Seal",
+            "TRADITIONAL"
+          ],
+          [
+            "Northern Lights",
+            "NIGHTLY"
+          ]
+        ],
+        "text": "Your pantry mixes modern European groceries with fresh Arctic fish, while green aurora ribbons dance overhead almost every clear night.",
+        "highlights": [
+          "aurora ribbons"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "everyone knows your name",
+        "card_kicker": "TINY NATION",
+        "card_main": "NO LAST-MINUTE FLIGHTS",
+        "card_sub": "WEATHER DELAYS ALL",
+        "text": "If a blizzard hits the runway, flights cancel for days—so patience becomes your biggest survival skill.",
+        "highlights": [
+          "biggest survival skill"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "purest air",
+        "rank_big": "80%",
+        "rank_title": "UNTOUCHED GLACIAL ICE",
+        "rank_sub": "TRUE FRONTIER LIFE",
+        "text": "Ultra-rare 1 in 175,000 odds—peaceful, fierce, and nothing like city life anywhere else.",
+        "highlights": [
+          "1 in 175,000"
+        ]
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 175,000 roll, and that's what growing up in Greenland looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 175,000",
+          "Greenland",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-mongolia",
+    "status": "pending",
+    "country_label": "Mongolia",
+    "region_label": "Central Asia",
+    "lon": 103.8,
+    "lat": 46.8,
+    "gender": "girl",
+    "odds": "1 in 2,100",
+    "annual_births": "63,000",
+    "baby_name": "Anu",
+    "biome": "alps",
+    "tier_label": "HORSES > PEOPLE · WILD!",
+    "character": {
+      "shirt": "#d95d39",
+      "hair": "#16181c",
+      "skin": "#eec29f"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Mongolia (1 in 2,100)",
+    "tiktok_caption": "Born in Mongolia (1 in 2,100): more horses than people, eagle hunting at age 13, and living in warm circular gers! Would you keep this spawn? #mongolia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Mongolia. Roughly a 1 in 2,100 chance. About 63,000 babies are born here every year.",
+        "highlights": [
+          "1 in 2,100",
+          "63,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Anu.",
+        "highlights": [
+          "Anu."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "horses outnumber humans!",
+        "pill": "EMPTY STEPPE RECORD",
+        "big_num": "2x",
+        "big_sub": "MORE HORSES THAN PEOPLE",
+        "big_note": "ZERO FENCES FOR MILES",
+        "text": "Welcome to the least crowded nation on Earth: horses outnumber people, and millions of goats roam completely free without a single fence.",
+        "highlights": [
+          "least crowded"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "riding before biking",
+        "pill": "NOMAD CHILDHOOD",
+        "big_num": "AGE 4",
+        "big_sub": "GALLOPING ON STEPPE",
+        "big_note": "NAADAM HORSE RACES",
+        "text": "While city kids get training wheels at six, Mongolian six-year-olds ride semi-wild steppe horses across open prairies in legendary summer races.",
+        "highlights": [
+          "steppe horses"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 10",
+        "header": "portable felt home",
+        "card_title": "GER (YURT) LIFE",
+        "rows": [
+          [
+            "Setup Time",
+            "2 HOURS"
+          ],
+          [
+            "Round Walls",
+            "NO WIND CATCH"
+          ],
+          [
+            "Door Direction",
+            "ALWAYS SOUTH"
+          ]
+        ],
+        "text": "Many families still live in cozy round felt homes called gers, built in two hours and warmed by a wood stove in the dead of winter.",
+        "highlights": [
+          "called gers"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 13",
+        "header": "coldest capital on earth",
+        "pill": "ULAANBAATAR WINTER",
+        "big_num": "-40°C",
+        "big_sub": "WINTER MORNING WALK",
+        "big_note": "FREEZES BOILING WATER",
+        "text": "Wait until January: Ulaanbaatar is the coldest national capital on Earth, plunging to minus forty degrees while breath freezes into ice crystals.",
+        "highlights": [
+          "minus forty"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 16",
+        "header": "eagle hunters",
+        "rank_big": "13 LB",
+        "rank_title": "GOLDEN EAGLES ON ARM",
+        "rank_sub": "HUNT ON HORSEBACK",
+        "text": "Out in the western Altai mountains, teenagers ride horses with giant golden eagles perched on leather gauntlets just like centuries ago.",
+        "highlights": [
+          "golden eagles"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "fastest growing desert",
+        "card_kicker": "STARS UNFILTERED",
+        "card_main": "ZERO LIGHT",
+        "card_sub": "MILKY WAY EVERY NIGHT · NO CITIES FOR HOURS",
+        "text": "Step outside at midnight beyond the capital and the Milky Way stretches brighter than any planetarium you have ever seen.",
+        "highlights": [
+          "Milky Way"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "no ocean access",
+        "icon": "car",
+        "pill": "LANDLOCKED GIANT",
+        "rank_extra": "SANDWICHED BY GIANTS",
+        "text": "Sitting right between Russia and China, the nearest ocean is a thousand miles away, yet throat-singing rock bands tour globally.",
+        "highlights": [
+          "throat-singing"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "-40°C WINTER & TRAFFIC",
+        "bot_label": "ENDLESS FREEDOM & HORSES",
+        "text": "Harsh winters and smoky city traffic test you hard, but true open-horizon freedom still exists here.",
+        "highlights": [
+          "open-horizon"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 2,100 roll, and that's what growing up in Mongolia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 2,100",
+          "Mongolia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-mexico",
+    "status": "pending",
+    "country_label": "Mexico",
+    "region_label": "North America",
+    "lon": -102.5,
+    "lat": 23.6,
+    "gender": "boy",
+    "odds": "1 in 66",
+    "annual_births": "2,000,000",
+    "baby_name": "Mateo",
+    "biome": "desert",
+    "tier_label": "BEST FOOD ON EARTH?",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#1f2937",
+      "skin": "#dda575"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Mexico (1 in 66)",
+    "tiktok_caption": "Born in Mexico (1 in 66): taco carts 10/10, 4-generation Sunday parties, chocolate invented here, and Dia de los Muertos! Would you keep this spawn? #mexico #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Mexico. Roughly a 1 in 66 chance. About 2,000,000 babies are born here every year.",
+        "highlights": [
+          "1 in 66",
+          "2,000,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Mateo.",
+        "highlights": [
+          "Mateo."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "food paradise!",
+        "pill": "UNESCO HERITAGE CUISINE",
+        "big_num": "#1",
+        "big_sub": "STREET TACOS ON EARTH",
+        "big_note": "CORN, CHILI & CHOCOLATE",
+        "text": "Good news for your tastebuds: Mexico literally invented chocolate, vanilla, and modern corn, making street food cheaper and better than five-star dining.",
+        "highlights": [
+          "invented chocolate"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 5",
+        "header": "candy is spicy!",
+        "pill": "MEXICAN TREATS",
+        "big_num": "CHILI",
+        "big_sub": "EVEN IN LOLLIPOPS",
+        "big_note": "MANGO + LIME + TAJIN",
+        "text": "Plot twist at age five: even your birthday piñata candy has chili powder and lime on it—sweet alone feels boring here.",
+        "highlights": [
+          "chili powder"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 9",
+        "header": "sunday family fiesta",
+        "card_title": "ABUELA RULES",
+        "rows": [
+          [
+            "Piñatas",
+            "MANDATORY"
+          ],
+          [
+            "Mariachi",
+            "LOUD"
+          ],
+          [
+            "Leave Early",
+            "IMPOSSIBLE"
+          ]
+        ],
+        "text": "Try saying goodbye at a family party. Saying 'I'm leaving' triggers three more plates of tamales and another hour of laughter at the door.",
+        "highlights": [
+          "three more plates"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 13",
+        "header": "ancient pyramids",
+        "rank_big": "68",
+        "rank_title": "INDIGENOUS LANGUAGES",
+        "rank_sub": "AZTEC & MAYAN RUINS",
+        "text": "Your history textbooks go back thousands of years before Europe arrived, surrounded by massive stone pyramids hidden inside jungles and suburbs.",
+        "highlights": [
+          "stone pyramids"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 16",
+        "header": "day of the dead",
+        "card_kicker": "NOVEMBER RITUAL",
+        "card_main": "MARIGOLDS",
+        "card_sub": "HONORING ANCESTORS · MUSIC IN CEMETERIES",
+        "text": "Every November, death isn't gloomy—families cover altars with bright orange marigolds, candles, and favorite foods for loved ones.",
+        "highlights": [
+          "marigolds"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 18",
+        "header": "giant capital",
+        "pill": "CDMX LIVING",
+        "big_num": "22M",
+        "big_sub": "PEOPLE IN MEXICO CITY",
+        "big_note": "TACO STAND EVERY BLOCK",
+        "text": "Mexico City alone holds twenty-two million people, built atop an ancient Aztec lake bed with tree-lined cafés and nonstop street markets.",
+        "highlights": [
+          "twenty-two million"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "no tap water",
+        "icon": "plastic",
+        "pill": "BOTTLED WATER RULE",
+        "rank_extra": "GARRAFON JUGS",
+        "text": "One everyday quirk: giant five-gallon water jugs get delivered to your door every week because nobody drinks straight from the tap.",
+        "highlights": [
+          "giant five-gallon"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "TRAFFIC & SAFETY WORRIES",
+        "bot_label": "WARMEST FAMILIES + BEST FOOD",
+        "text": "City safety takes street smarts, yet few countries match the warmth, music, beaches, and daily joy.",
+        "highlights": [
+          "warmest"
+        ],
+        "top_bg": "#374151",
+        "bot_bg": "#e76f51"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 66 roll, and that's what growing up in Mexico looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 66",
+          "Mexico",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-united-kingdom",
+    "status": "pending",
+    "country_label": "United Kingdom",
+    "region_label": "Europe",
+    "lon": -2.5,
+    "lat": 54.0,
+    "gender": "girl",
+    "odds": "1 in 195",
+    "annual_births": "675,000",
+    "baby_name": "Amelia",
+    "biome": "forest",
+    "tier_label": "TEA + FREE NHS · KEEP?",
+    "character": {
+      "shirt": "#4f7cac",
+      "hair": "#8b4513",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? United Kingdom (1 in 195)",
+    "tiktok_caption": "Born in United Kingdom (1 in 195): free healthcare at birth, 150 rainy days, polite queues, and tea solving every crisis! Would you keep this spawn? #unitedkingdom #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "United Kingdom. Roughly a 1 in 195 chance. About 675,000 babies are born here every year.",
+        "highlights": [
+          "1 in 195",
+          "675,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Amelia.",
+        "highlights": [
+          "Amelia."
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "header": "free from day 1",
+        "card_title": "NHS HEALTHCARE",
+        "rows": [
+          [
+            "Hospital Birth",
+            "$0"
+          ],
+          [
+            "ER Visit",
+            "$0"
+          ],
+          [
+            "Ambulance",
+            "$0"
+          ]
+        ],
+        "total": "$0 BILL",
+        "text": "Start life inside the NHS: broken arm, ER visit, or newborn delivery—every hospital bill comes out to zero at the door.",
+        "highlights": [
+          "zero at the door"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "always rain gear",
+        "pill": "BRITISH WEATHER",
+        "big_num": "156",
+        "big_sub": "RAINY DAYS A YEAR",
+        "big_note": "TALK ABOUT WEATHER DAILY",
+        "text": "By age six, owning three rain jackets is mandatory, and complaining politely about grey drizzle becomes your favorite small-talk superpower.",
+        "highlights": [
+          "grey drizzle"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 10",
+        "header": "queue is sacred",
+        "card_title": "UNWRITTEN LAW",
+        "rows": [
+          [
+            "Cut In Line",
+            "UNFORGIVABLE"
+          ],
+          [
+            "Tea First",
+            "ANY CRISIS"
+          ],
+          [
+            "Say Sorry",
+            "IF BUMPED"
+          ]
+        ],
+        "text": "Break any rule, just never skip a queue. Even if someone accidentally steps on your foot in London, you will both somehow apologize.",
+        "highlights": [
+          "both somehow apologize"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 13",
+        "header": "free museums everywhere",
+        "pill": "LONDON PERK",
+        "big_num": "FREE",
+        "big_sub": "WORLD-CLASS MUSEUMS",
+        "big_note": "DINOSAURS TO ROSSETTA STONE",
+        "text": "Wait until school field trips: almost every giant museum in London—dinosaurs, Egyptian mummies, Van Gogh paintings—is completely free forever.",
+        "highlights": [
+          "completely free"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 16",
+        "header": "100m accent change",
+        "card_kicker": "ACCENT LABYRINTH",
+        "card_main": "40+ ACCENTS",
+        "card_sub": "CHANGES EVERY 20 MILES · CHIPS VS CRISPS WAR",
+        "text": "Drive thirty minutes north and suddenly nobody understands the slang, bread rolls get a totally new name, and tea gets even stronger.",
+        "highlights": [
+          "bread rolls"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 19",
+        "header": "global passport",
+        "rank_big": "#1",
+        "rank_title": "FOOTBALL CULTURE",
+        "rank_sub": "PUBS OLDER THAN USA",
+        "text": "Your town holds tiny corner pubs older than the United States, while Saturday afternoons belong to Premier League football debates.",
+        "highlights": [
+          "older than the United States"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "tiny refrigerators",
+        "icon": "car",
+        "pill": "DRIVING LEFT SIDE",
+        "rank_extra": "ROUNDABOUTS EVERYWHERE",
+        "text": "Everything feels slightly miniature: narrow brick terraces, tiny parking spots, driving on the left, and giant roundabouts.",
+        "highlights": [
+          "driving on the left"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "GREY SKIES + HIGH RENT",
+        "bot_label": "FREE NHS + ELITE CULTURE",
+        "text": "London rent hurts and sunshine plays hide-and-seek, but free healthcare, dry humor, and historic charm hit hard.",
+        "highlights": [
+          "dry humor"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 195 roll, and that's what growing up in United Kingdom looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 195",
+          "United Kingdom",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-italy",
+    "status": "pending",
+    "country_label": "Italy",
+    "region_label": "Europe",
+    "lon": 12.5,
+    "lat": 42.8,
+    "gender": "boy",
+    "odds": "1 in 340",
+    "annual_births": "380,000",
+    "baby_name": "Lorenzo",
+    "biome": "coastal",
+    "tier_label": "FOOD + LA DOLCE VITA?",
+    "character": {
+      "shirt": "#e76f51",
+      "hair": "#2c1e16",
+      "skin": "#f5d0b5"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Italy (1 in 340)",
+    "tiktok_caption": "Born in Italy (1 in 340): villages paying people to move in, nonna pasta rules, no cappuccino after noon, and 60 UNESCO sites! Would you keep this spawn? #italy #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Italy. Roughly a 1 in 340 chance. About 380,000 babies are born here every year.",
+        "highlights": [
+          "1 in 340",
+          "380,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Lorenzo.",
+        "highlights": [
+          "Lorenzo."
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "60 world wonders!",
+        "rank_big": "60",
+        "rank_title": "UNESCO HERITAGE SITES",
+        "rank_sub": "MORE THAN ANY NATION",
+        "text": "Italy holds more UNESCO World Heritage sites than any country on Earth—even simple highway stops sit beside two-thousand-year-old Roman ruins.",
+        "highlights": [
+          "more UNESCO"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 7",
+        "header": "strict food laws",
+        "icon": "coffee",
+        "pill": "NO CAPPUCCINO AFTER 11 AM",
+        "rank_extra": "NEVER BREAK SPAGHETTI",
+        "text": "Break this rule and watch Italians gasp: cappuccino is strictly for morning, never put chicken on pasta, and never snap spaghetti in half.",
+        "highlights": [
+          "chicken on pasta"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 12",
+        "header": "nonna feeds you",
+        "pill": "SUNDAY LUNCH",
+        "big_num": "4 HRS",
+        "big_sub": "PASTA, MEAT, ESPRESSO",
+        "big_note": "LEFT HUNGRY = IMPOSSIBLE",
+        "text": "Sunday afternoon at Grandma's means four straight hours of handmade pasta, yelling with love, and leaving twice as heavy.",
+        "highlights": [
+          "handmade pasta"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "list_law",
+        "age": "age 16",
+        "header": "espresso = 1 euro",
+        "card_title": "CAFE CULTURE",
+        "rows": [
+          [
+            "Stand At Bar",
+            "€1.20"
+          ],
+          [
+            "Pineapples Pizza",
+            "CRIME"
+          ],
+          [
+            "August Vacation",
+            "COUNTRY SHUTS"
+          ]
+        ],
+        "text": "Standing at the counter, a world-class espresso costs one euro—and every August, factories and shops lock up so the nation hits the beach.",
+        "highlights": [
+          "one euro"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 22",
+        "header": "1 euro houses!",
+        "card_kicker": "VILLAGE OFFER",
+        "card_main": "€1 HOMES",
+        "card_sub": "TOWNS PAY TO MOVE IN · AGING VILLAGES NEED YOUTH",
+        "text": "Plot twist as an adult: quiet hilltop villages literally auction crumbling stone homes for one euro—just to keep communities alive.",
+        "highlights": [
+          "one euro"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 24",
+        "header": "living with mama",
+        "pill": "FAMILY TIES",
+        "big_num": "30",
+        "big_sub": "AVG AGE MOVING OUT",
+        "big_note": "STAY HOME & SAVE RENT",
+        "text": "Unlike America, nobody rushes you out at eighteen. Most Italians happily stay with family into their late twenties eating homemade cooking.",
+        "highlights": [
+          "late twenties"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "slow paperwork",
+        "icon": "clock",
+        "pill": "BUREAUCRACY MAZE",
+        "rank_extra": "WAITING AT POST OFFICE",
+        "text": "Need a simple stamped permit? Bring snacks—Italian paperwork moves like molasses while ferries and scooters zoom past.",
+        "highlights": [
+          "Italian paperwork"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "LOW ENTRY PAY + PAPERWORK",
+        "bot_label": "GREAT FOOD + MEDITERRANEAN",
+        "text": "Youth wages lag behind Germany, yet sunsets over Tuscany, free hospitals, and unbeatable food make life taste incredible.",
+        "highlights": [
+          "unbeatable food"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#e76f51"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 340 roll, and that's what growing up in Italy looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 340",
+          "Italy",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-france",
+    "status": "pending",
+    "country_label": "France",
+    "region_label": "Europe",
+    "lon": 2.2,
+    "lat": 46.2,
+    "gender": "girl",
+    "odds": "1 in 200",
+    "annual_births": "660,000",
+    "baby_name": "Camille",
+    "biome": "forest",
+    "tier_label": "35-HR WORK WEEK · WIN?",
+    "character": {
+      "shirt": "#1d4ed8",
+      "hair": "#5c4033",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? France (1 in 200)",
+    "tiktok_caption": "Born in France (1 in 200): 35-hour work week, legal ban on after-work emails, 25 vacation days, and chef-made school lunches! Would you keep this spawn? #france #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "France. Roughly a 1 in 200 chance. About 660,000 babies are born here every year.",
+        "highlights": [
+          "1 in 200",
+          "660,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Camille.",
+        "highlights": [
+          "Camille."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "chef-cooked school lunch!",
+        "pill": "NO CAFETERIA SLOP",
+        "big_num": "4",
+        "big_sub": "COURSES AT SCHOOL LUNCH",
+        "big_note": "CHEESE & FRUIT INCLUDED",
+        "text": "Forget mystery pizza at school—French kids sit down to real four-course lunches with fresh baguettes, warm stew, and cheese.",
+        "highlights": [
+          "four-course lunches"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 8",
+        "header": "bakery law!",
+        "pill": "DAILY BREAD",
+        "big_num": "€1.20",
+        "big_sub": "FRESH WARM BAGUETTE",
+        "big_note": "MADE EVERY MORNING",
+        "text": "Wait until you walk home with a baguette under your arm—traditional bakeries follow strict ingredient laws and bake fresh batches twice a day.",
+        "highlights": [
+          "strict ingredient laws"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 14",
+        "header": "right to disconnect",
+        "icon": "phone_hand",
+        "pill": "NO WORK EMAILS AFTER 6",
+        "rank_extra": "PROTECTED BY LAW",
+        "text": "Here is a rule Americans dream about: French law guarantees workers the 'right to disconnect'—no boss can punish you for ignoring evening emails.",
+        "highlights": [
+          "right to disconnect"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 18",
+        "header": "35-hour work week",
+        "card_title": "WORK-LIFE BALANCE",
+        "rows": [
+          [
+            "Standard Week",
+            "35 HOURS"
+          ],
+          [
+            "Paid Vacation",
+            "5 WEEKS MIN"
+          ],
+          [
+            "Protest Skill",
+            "EXPERT"
+          ]
+        ],
+        "text": "Your official workweek starts at thirty-five hours, with five guaranteed weeks of paid vacation—plus if anyone touches pensions, streets fill with protests.",
+        "highlights": [
+          "five guaranteed weeks"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 21",
+        "header": "cheap college + health",
+        "card_title": "PUBLIC BENEFITS",
+        "rows": [
+          [
+            "Public Uni / Yr",
+            "€175"
+          ],
+          [
+            "Doctor Co-Pay",
+            "TINY"
+          ],
+          [
+            "TGV Fast Trains",
+            "200 MPH"
+          ]
+        ],
+        "total": "€175/YR",
+        "text": "College tuition at top public universities costs less than two hundred euros a year, and two-hundred-mile-an-hour trains link every corner.",
+        "highlights": [
+          "two hundred euros"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "#1 visited country",
+        "rank_big": "100M",
+        "rank_title": "VISITORS EVERY YEAR",
+        "rank_sub": "MOST IN HUMAN HISTORY",
+        "text": "France pulls more tourists than anywhere on Earth—from sunny Riviera beaches to snowy Alps and Paris boulevards.",
+        "highlights": [
+          "more tourists"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "say bonjour first!",
+        "card_kicker": "CRITICAL MANNERS",
+        "card_main": "BONJOUR RULE",
+        "card_sub": "SAY IT ENTERING SHOPS · SKIP IT = COLD STARE",
+        "text": "Golden social secret: always say 'Bonjour' the instant you enter any bakery or shop, or expect the coldest silence imaginable.",
+        "highlights": [
+          "Bonjour"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "HIGH TAXES + STRIKES",
+        "bot_label": "5 WEEKS OFF + 35-HR WEEK",
+        "text": "Trains sometimes strike on Friday, yet work-life balance and healthcare give you actual time to enjoy living.",
+        "highlights": [
+          "enjoy living"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 200 roll, and that's what growing up in France looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 200",
+          "France",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-russia",
+    "status": "pending",
+    "country_label": "Russia",
+    "region_label": "Eurasia",
+    "lon": 95.0,
+    "lat": 61.5,
+    "gender": "boy",
+    "odds": "1 in 105",
+    "annual_births": "1,250,000",
+    "baby_name": "Ivan",
+    "biome": "alps",
+    "tier_label": "11 TIME ZONES · SURVIVE?",
+    "character": {
+      "shirt": "#3a5a99",
+      "hair": "#c68642",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Russia (1 in 105)",
+    "tiktok_caption": "Born in Russia (1 in 105): 11 time zones in one country, palace subway stations, dashcams everywhere, and -60°C winters! Would you keep this spawn? #russia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Russia. Roughly a 1 in 105 chance. About 1,250,000 babies are born here every year.",
+        "highlights": [
+          "1 in 105",
+          "1,250,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Ivan.",
+        "highlights": [
+          "Ivan."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "11 time zones!",
+        "pill": "BIGGEST NATION ON EARTH",
+        "big_num": "11",
+        "big_sub": "TIME ZONES IN 1 COUNTRY",
+        "big_note": "1/8 OF ALL LAND ON EARTH",
+        "text": "Russia is so wide it covers eleven time zones and has a bigger surface area than the dwarf planet Pluto.",
+        "highlights": [
+          "eleven time zones"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "palace subways!",
+        "pill": "MOSCOW METRO",
+        "big_num": "100%",
+        "big_sub": "CHANDELIERS UNDERGROUND",
+        "big_note": "TRAINS EVERY 90 SECONDS",
+        "text": "Your morning commute to school looks like a royal art museum—subways hang crystal chandeliers beneath marble arches and arrive every ninety seconds.",
+        "highlights": [
+          "crystal chandeliers"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 10",
+        "header": "always slippers indoors",
+        "card_title": "BABUSHKA LAW",
+        "rows": [
+          [
+            "Shoes Inside",
+            "BANNED"
+          ],
+          [
+            "Wool Slippers",
+            "REQUIRED"
+          ],
+          [
+            "Smile At Strangers",
+            "WEIRD"
+          ]
+        ],
+        "text": "Take off your boots the instant you enter any house—and remember, Russians rarely fake-smile at strangers, reserving real warmth for close friends.",
+        "highlights": [
+          "rarely fake-smile"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 14",
+        "header": "coldest inhabited place",
+        "pill": "SIBERIAN WINTER",
+        "big_num": "-60°C",
+        "big_sub": "OYMYAKON RECORD COLD",
+        "big_note": "SCHOOL OPEN TILL -50°C",
+        "text": "Up in Siberia, school doesn't even close for snow until temperatures plunge near minus fifty degrees Celsius.",
+        "highlights": [
+          "minus fifty degrees"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 17",
+        "header": "dashcams on every car",
+        "card_kicker": "ROAD SURVIVAL",
+        "card_main": "DASHCAMS",
+        "card_sub": "REQUIRED FOR INSURANCE · METEORS CAUGHT LIVE",
+        "text": "Every windshield runs a dashcam for insurance proof—which is why Russian highways accidentally film meteors falling from space.",
+        "highlights": [
+          "film meteors"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "chess at school",
+        "icon": "book",
+        "pill": "CHESS & MATH CULTURE",
+        "rank_extra": "GRANDMASTER FACTORY",
+        "text": "Chess boards fill park benches and schools, churning out generations of world champions, cosmonauts, and classical musicians.",
+        "highlights": [
+          "world champions"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "deepest lake on earth",
+        "rank_big": "20%",
+        "rank_title": "WORLDS FRESH WATER",
+        "rank_sub": "FROZEN GLASS ICE IN WINTER",
+        "text": "Lake Baikal alone holds twenty percent of Earth's unfrozen fresh water, freezing into crystal clear sheets you can drive across.",
+        "highlights": [
+          "Lake Baikal"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "HARSH WINTERS & POLITICS",
+        "bot_label": "TOUGHNESS + GRAND CULTURE",
+        "text": "Brutal winters and tough global isolation define adult reality, paired with unmatched grit, poetry, and wilderness.",
+        "highlights": [
+          "unmatched grit"
+        ],
+        "top_bg": "#1e3b63",
+        "bot_bg": "#64748b"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 105 roll, and that's what growing up in Russia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 105",
+          "Russia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-nigeria",
+    "status": "pending",
+    "country_label": "Nigeria",
+    "region_label": "West Africa",
+    "lon": 8.67,
+    "lat": 9.08,
+    "gender": "boy",
+    "odds": "1 in 17",
+    "annual_births": "7,600,000",
+    "baby_name": "Chidi",
+    "biome": "city",
+    "tier_label": "AFROBEATS + HUSTLE KING?",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#16181c",
+      "skin": "#5c3824"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Nigeria (1 in 17)",
+    "tiktok_caption": "Born in Nigeria (1 in 17): 7.6M births a year, Jollof rice wars, Nollywood giant, Afrobeats taking over the planet! Would you keep this spawn? #nigeria #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Nigeria. Roughly a 1 in 17 chance. About 7,600,000 babies are born here every year.",
+        "highlights": [
+          "1 in 17",
+          "7,600,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Chidi.",
+        "highlights": [
+          "Chidi."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "youngest giant!",
+        "pill": "POPULATION EXPLOSION",
+        "big_num": "18",
+        "big_sub": "MEDIAN AGE IN NIGERIA",
+        "big_note": "500+ LANGUAGES SPOKEN",
+        "text": "One of the youngest, loudest, most energetic places on Earth—over five hundred languages ring out across bustling cities.",
+        "highlights": [
+          "five hundred languages"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "jollof rice debates",
+        "pill": "WEST AFRICAN PRIDE",
+        "big_num": "#1",
+        "big_sub": "SMOKY PARTY JOLLOF",
+        "big_note": "NEVER INSULT GRANDMAS",
+        "text": "At age six, you learn the golden rule: Nigerian party Jollof rice cooked over firewood beats Ghana's every single day of the week.",
+        "highlights": [
+          "Jollof rice"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 11",
+        "header": "nollywood empire",
+        "rank_big": "2,500",
+        "rank_title": "MOVIES MADE EVERY YEAR",
+        "rank_sub": "SECOND ONLY TO INDIA",
+        "text": "Your country runs Nollywood—producing over two thousand movies a year and pumping Afrobeats hits into speakers from Tokyo to London.",
+        "highlights": [
+          "Nollywood"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 15",
+        "header": "tech & fintech boom",
+        "card_kicker": "SILICON LAGOON",
+        "card_main": "LAGOS HUSTLE",
+        "card_sub": "YOUTHS BUILD APPS FAST · TRAFFIC TURNS INTO MARKETS",
+        "text": "In Lagos traffic jams, vendors sprint between cars selling cold drinks, phone chargers, and snacks while young coders build billion-dollar fintech startups.",
+        "highlights": [
+          "billion-dollar fintech"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 18",
+        "header": "strict mom goals",
+        "card_title": "FAMILY DREAMS",
+        "rows": [
+          [
+            "Doctor",
+            "APPROVED"
+          ],
+          [
+            "Engineer / Tech",
+            "APPROVED"
+          ],
+          [
+            "Lazy Day",
+            "BANNED"
+          ]
+        ],
+        "text": "Parents expect maximum ambition: respect your elders with a bow or greeting, and push relentlessly toward doctor, lawyer, or tech founder.",
+        "highlights": [
+          "maximum ambition"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 21",
+        "header": "loud wedding parties",
+        "pill": "OWAMBE ENERGY",
+        "big_num": "1,000+",
+        "big_sub": "GUESTS AT A WEDDING",
+        "big_note": "MATCHING OUTFITS FOR ALL",
+        "text": "Sunday weddings turn into giant color-coordinated fashion festivals where hundreds of guests spray crispy banknotes while Afrobeats blasts.",
+        "highlights": [
+          "fashion festivals"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "up NEPA!",
+        "icon": "clock",
+        "pill": "GENERATOR BACKGROUND HUM",
+        "rank_extra": "SOLAR BOOMING FAST",
+        "text": "Power outages are so famous that neighborhoods cheer together the second electricity flickers back on—earning the roar 'Up NEPA!'",
+        "highlights": [
+          "Up NEPA"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "POWER CUTS & TRAFFIC",
+        "bot_label": "UNSTOPPABLE HUSTLE & MUSIC",
+        "text": "Infrastructure lags behind the ambition, yet pure hustle, humor, and global cultural impact are off the charts.",
+        "highlights": [
+          "global cultural"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#f7c948"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 17 roll, and that's what growing up in Nigeria looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 17",
+          "Nigeria",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-thailand",
+    "status": "pending",
+    "country_label": "Thailand",
+    "region_label": "Southeast Asia",
+    "lon": 100.9,
+    "lat": 15.8,
+    "gender": "girl",
+    "odds": "1 in 210",
+    "annual_births": "620,000",
+    "baby_name": "Mali",
+    "biome": "coastal",
+    "tier_label": "10/10 FOOD & ISLANDS?",
+    "character": {
+      "shirt": "#ec4899",
+      "hair": "#16181c",
+      "skin": "#e8b892"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Thailand (1 in 210)",
+    "tiktok_caption": "Born in Thailand (1 in 210): $1.50 Michelin street food, 40,000 golden temples, Songkran water war, and 7-Eleven toasties! Would you keep this spawn? #thailand #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Thailand. Roughly a 1 in 210 chance. About 620,000 babies are born here every year.",
+        "highlights": [
+          "1 in 210",
+          "620,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Mali.",
+        "highlights": [
+          "Mali."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "$1.50 michelin food!",
+        "pill": "BANGKOK STREETS",
+        "big_num": "$1.50",
+        "big_sub": "PAD THAI AT MIDNIGHT",
+        "big_note": "7-ELEVEN ON EVERY CORNER",
+        "text": "Kitchens barely get used in big cities because piping hot basil chicken and Michelin-rated street noodles cost under two dollars around the clock.",
+        "highlights": [
+          "under two dollars"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "longest city name",
+        "pill": "BANGKOK REAL NAME",
+        "big_num": "168",
+        "big_sub": "LETTERS IN REAL NAME",
+        "big_note": "EVEN TURNED INTO A SONG",
+        "text": "Wait till school: Bangkok's full ceremonial name is 168 letters long—holding the Guinness World Record for the longest place name.",
+        "highlights": [
+          "168 letters"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 10",
+        "header": "respect rules!",
+        "card_title": "THAI ETIQUETTE",
+        "rows": [
+          [
+            "Head Touching",
+            "RUDE"
+          ],
+          [
+            "Point With Foot",
+            "OFFENSIVE"
+          ],
+          [
+            "Wai Greeting",
+            "POLITE"
+          ]
+        ],
+        "text": "Never touch anyone's head or point your feet at temples, and greet elders with palms pressed together in a graceful wai bow.",
+        "highlights": [
+          "wai bow"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 13",
+        "header": "biggest water fight!",
+        "pill": "SONGKRAN APRIL",
+        "big_num": "3 DAYS",
+        "big_sub": "COUNTRY-WIDE WATER WAR",
+        "big_note": "EVERY STREET SOAKED",
+        "text": "Every April during New Year, the entire nation grabs massive water guns and buckets for Songkran—literally soaking tourists and police alike.",
+        "highlights": [
+          "massive water guns"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 16",
+        "header": "40,000 temples",
+        "rank_big": "40K+",
+        "rank_title": "SHIMMERING GOLD TEMPLES",
+        "rank_sub": "NEVER COLONIZED IN SE ASIA",
+        "text": "Thailand is the only Southeast Asian nation never colonized by Europe, glowing with forty thousand golden temples and turquoise limestone bays.",
+        "highlights": [
+          "forty thousand"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 18",
+        "header": "red bull born here!",
+        "card_kicker": "FACT CHECK",
+        "card_main": "KRATING DAENG",
+        "card_sub": "ENERGY DRINK ORIGIN · BORN IN BANGKOK 1976",
+        "text": "Fun boast at eighteen: Red Bull wasn't invented in Europe—its recipe was born right here for Thai truck drivers in the seventies.",
+        "highlights": [
+          "Red Bull"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "vaping banned!",
+        "icon": "gum",
+        "pill": "STRICT LAWS",
+        "rank_extra": "FINE FOR VAPES OR LITTER",
+        "text": "Behind the 'Land of Smiles' warmth sit surprisingly tough laws—e-cigarettes carry heavy fines, and insulting the monarchy lands prison time.",
+        "highlights": [
+          "heavy fines"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "STEAMY TRAFFIC + LOW PAY",
+        "bot_label": "ISLANDS + $2 STREET FEASTS",
+        "text": "Bangkok rush hour crawls slowly, yet turquoise islands, warm smiles, and unbeatable street food heal everything.",
+        "highlights": [
+          "street food"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 210 roll, and that's what growing up in Thailand looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 210",
+          "Thailand",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-turkey",
+    "status": "pending",
+    "country_label": "Turkey",
+    "region_label": "Eurasia",
+    "lon": 35.2,
+    "lat": 38.9,
+    "gender": "boy",
+    "odds": "1 in 135",
+    "annual_births": "960,000",
+    "baby_name": "Emir",
+    "biome": "coastal",
+    "tier_label": "2 CONTINENTS + CAT ROYALTY!",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#1f2937",
+      "skin": "#f0c6a4"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Turkey (1 in 135)",
+    "tiktok_caption": "Born in Turkey (1 in 135): living across Europe and Asia, stray cats treated like kings, and 1,300 cups of tea a year! Would you keep this spawn? #turkey #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Turkey. Roughly a 1 in 135 chance. About 960,000 babies are born here every year.",
+        "highlights": [
+          "1 in 135",
+          "960,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Emir.",
+        "highlights": [
+          "Emir."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "two continents in 10 min!",
+        "pill": "ISTANBUL FERRY",
+        "big_num": "2",
+        "big_sub": "CONTINENTS IN ONE CITY",
+        "big_note": "WORK IN ASIA, LIVE IN EUROPE",
+        "text": "Only here can your daily school ferry cross from Europe into Asia in fifteen minutes while seagulls chase pieces of sesame bread.",
+        "highlights": [
+          "Europe into Asia"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 6",
+        "header": "cats run the city",
+        "rank_big": "100K+",
+        "rank_title": "PAMPERED STREET CATS",
+        "rank_sub": "SLEEP ON SUBWAY & CAFES",
+        "text": "Look down in Istanbul: friendly street cats nap inside luxury boutiques, church pews, and ATMs—fed tiny feasts by every neighborhood shopkeeper.",
+        "highlights": [
+          "street cats"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 10",
+        "header": "tea champion of earth",
+        "pill": "CAY ADDICTION",
+        "big_num": "1,300",
+        "big_sub": "CUPS OF TEA PER PERSON/YR",
+        "big_note": "SERVED IN TULIP GLASSES",
+        "text": "Before you ever touch coffee, you drink five tulip-shaped glasses of strong black tea every day—more tea per citizen than Britain or India.",
+        "highlights": [
+          "more tea per citizen"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "twenty-plate breakfast",
+        "card_title": "KAHVALTI FEAST",
+        "rows": [
+          [
+            "Olives & Honey",
+            "ON TABLE"
+          ],
+          [
+            "Feta & Tomatoes",
+            "FRESH"
+          ],
+          [
+            "Eggs & Tea",
+            "ENDLESS"
+          ]
+        ],
+        "text": "Skip a quick bowl of cereal—Sunday breakfast spreads across twenty small bowls of warm bread, honey cream, cheeses, olives, and spiced eggs.",
+        "highlights": [
+          "twenty small bowls"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 17",
+        "header": "evil eye everywhere",
+        "card_kicker": "NAZAR CHARM",
+        "card_main": "BLUE EYE",
+        "card_sub": "HANGS IN CARS & HOMES · STOPS JEALOUS VIBES",
+        "text": "Blue glass evil-eye charms hang above baby cribs, taxis, and apartment doors to bounce bad luck straight back out.",
+        "highlights": [
+          "evil-eye"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 20",
+        "header": "ancient crossroads",
+        "pill": "GOBEKLI TEPE",
+        "big_num": "12K YRS",
+        "big_sub": "TEMPLE OLDER THAN PYRAMIDS",
+        "big_note": "CAPPADOCIA HOT AIR BALLOONS",
+        "text": "Drive inland and watch sunrise over fairy chimneys in Cappadocia or ancient stone temples twice as old as the Egyptian pyramids.",
+        "highlights": [
+          "Egyptian pyramids"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "header": "wild inflation",
+        "icon": "money",
+        "pill": "PRICES JUMP FAST",
+        "rank_extra": "LIRA CHANGES MONTHLY",
+        "text": "One modern headache: prices at grocery stores climb quickly due to inflation, turning locals into sharpest bargain hunters on Earth.",
+        "highlights": [
+          "inflation"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "HIGH INFLATION SQUEEZE",
+        "bot_label": "FOOD + HOSPITABLE CHAOS",
+        "text": "Prices stay chaotic, yet Turkish hospitality—where strangers invite you in for tea—feels priceless.",
+        "highlights": [
+          "Turkish hospitality"
+        ],
+        "top_bg": "#e63946",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 135 roll, and that's what growing up in Turkey looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 135",
+          "Turkey",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-sweden",
+    "status": "pending",
+    "country_label": "Sweden",
+    "region_label": "Nordics",
+    "lon": 18.6,
+    "lat": 60.1,
+    "gender": "girl",
+    "odds": "1 in 1,300",
+    "annual_births": "100,000",
+    "baby_name": "Astrid",
+    "biome": "forest",
+    "tier_label": "PAID TO STUDY · S-TIER?",
+    "character": {
+      "shirt": "#3a5a99",
+      "hair": "#f4c430",
+      "skin": "#fde2c8"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Sweden (1 in 1,300)",
+    "tiktok_caption": "Born in Sweden (1 in 1,300): 480 days paid baby leave, government pays students monthly to go to school, mandatory coffee breaks! Would you keep this spawn? #sweden #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Sweden. Roughly a 1 in 1,300 chance. About 100,000 babies are born here every year.",
+        "highlights": [
+          "1 in 1,300",
+          "100,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Astrid.",
+        "highlights": [
+          "Astrid."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "480 days paid leave!",
+        "pill": "PARENT JACKPOT",
+        "big_num": "480",
+        "big_sub": "DAYS PAID PARENTAL LEAVE",
+        "big_note": "DADS TAKE MONTHS TOO",
+        "text": "The moment you're born, your mom and dad split four hundred eighty paid days off work—explaining why dads push strollers at every café.",
+        "highlights": [
+          "four hundred eighty"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 10",
+        "header": "school pays you!",
+        "card_title": "STUDENT ALLOWANCE",
+        "rows": [
+          [
+            "High School Pay",
+            "$120/MO"
+          ],
+          [
+            "Hot School Lunch",
+            "$0"
+          ],
+          [
+            "Uni Tuition",
+            "$0"
+          ]
+        ],
+        "total": "PAID TO LEARN",
+        "text": "At sixteen, the government literally sends you monthly cash just to attend high school—plus hot school lunches stay completely free.",
+        "highlights": [
+          "monthly cash"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 13",
+        "header": "sacred coffee break",
+        "card_title": "FIKA CULTURE",
+        "rows": [
+          [
+            "Morning Fika",
+            "MANDATORY"
+          ],
+          [
+            "Cinnamon Bun",
+            "REQUIRED"
+          ],
+          [
+            "Saturday Candy",
+            "LÖRDAGSGODIS"
+          ]
+        ],
+        "text": "You only eat sweets on Saturday—a national tradition called Saturday Candy—yet offices pause every afternoon for sacred 'fika' coffee and cinnamon buns.",
+        "highlights": [
+          "Saturday Candy"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 16",
+        "header": "zero cash accepted",
+        "card_kicker": "SWISH NATION",
+        "card_main": "100% CASHLESS",
+        "card_sub": "EVEN CHURCHES USE APPS",
+        "text": "Try paying a Stockholm bus driver or bakery with paper bills and watch them look confused—Sweden practically retired cash altogether.",
+        "highlights": [
+          "retired cash"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 19",
+        "header": "lagom mindset",
+        "pill": "NOT TOO MUCH OR LITTLE",
+        "big_num": "#1",
+        "big_sub": "POP MUSIC EXPORTER PER CAPITA",
+        "big_note": "SPOTIFY, ABBA, MINECRAFT",
+        "text": "This tiny ten-million-person country somehow invented Spotify, Minecraft, IKEA, and half of all global pop hits.",
+        "highlights": [
+          "Spotify, Minecraft"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 22",
+        "header": "don't brag loud!",
+        "icon": "billboard",
+        "pill": "JANTE SOCIAL CODE",
+        "rank_extra": "HUMILITY WINS ALWAYS",
+        "text": "Show off flashy Lamborghinis or brag about your paycheck and people will silently judge—humble equality rules Swedish society.",
+        "highlights": [
+          "humble equality"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "island archipelago",
+        "pill": "RECORD ISLANDS",
+        "big_num": "267K",
+        "big_sub": "ISLANDS MORE THAN ANY NATION",
+        "big_note": "MOST EVER ON EARTH",
+        "text": "Sweden quietly holds more islands than any country on the planet—two hundred sixty-seven thousand pine islands stretching into the sea.",
+        "highlights": [
+          "more islands than any"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "DARK WINTERS AT 3 PM",
+        "bot_label": "SAFE + PAID PARENTAL PARADISE",
+        "text": "November darkness hits by three in the afternoon, but clean air, work balance, and free education make it a top tier roll.",
+        "highlights": [
+          "top tier roll"
+        ],
+        "top_bg": "#173255",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 1,300 roll, and that's what growing up in Sweden looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 1,300",
+          "Sweden",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-saudi-arabia",
+    "status": "pending",
+    "country_label": "Saudi Arabia",
+    "region_label": "Middle East",
+    "lon": 45.07,
+    "lat": 23.88,
+    "gender": "boy",
+    "odds": "1 in 210",
+    "annual_births": "620,000",
+    "baby_name": "Faisal",
+    "biome": "desert",
+    "tier_label": "0% TAX + MEGA CITIES?",
+    "character": {
+      "shirt": "#f4efe6",
+      "hair": "#16181c",
+      "skin": "#d6a478"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Saudi Arabia (1 in 210)",
+    "tiktok_caption": "Born in Saudi Arabia (1 in 210): $0 income tax, desert snow shocks, 2 AM café life, and trillion-dollar futuristic cities! Would you keep this spawn? #saudiarabia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Saudi Arabia. Roughly a 1 in 210 chance. About 620,000 babies are born here every year.",
+        "highlights": [
+          "1 in 210",
+          "620,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Faisal.",
+        "highlights": [
+          "Faisal."
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "header": "no income tax",
+        "card_title": "SAUDI PAYCHECK",
+        "rows": [
+          [
+            "Personal Income Tax",
+            "$0"
+          ],
+          [
+            "Healthcare",
+            "$0"
+          ],
+          [
+            "Gasoline / Liter",
+            "$0.62"
+          ]
+        ],
+        "total": "0% TAX",
+        "text": "Keep every dollar of your paycheck—income tax stays zero percent, healthcare is free, and filling up an SUV tank costs pocket change.",
+        "highlights": [
+          "pocket change"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "desert midnight life",
+        "pill": "BEAT THE SUN",
+        "big_num": "1 AM",
+        "big_sub": "KIDS AT PARKS & MALLS",
+        "big_note": "STORES CLOSE FOR PRAYER",
+        "text": "Daytime sun melts everything past forty-five degrees, so malls, soccer fields, and ice cream shops come alive past midnight.",
+        "highlights": [
+          "past midnight"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 10",
+        "header": "snow in the desert?!",
+        "pill": "TABUK SHOCK",
+        "big_num": "SNOW",
+        "big_sub": "EVEN FALLS ON CAMELS",
+        "big_note": "HIGH NORTHERN MOUNTAINS",
+        "text": "Wait—Saudi Arabia isn't just endless hot sand. Up north in Tabuk, snow blankets desert mountains every few winters.",
+        "highlights": [
+          "snow blankets"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 14",
+        "header": "strict desert rules",
+        "icon": "mosquito",
+        "pill": "NO RIVERS ANYWHERE",
+        "rank_extra": "LARGEST RIVERLESS LAND",
+        "text": "Plot twist from geography class: it is the largest country on Earth without a single permanent river—drinking water is pulled right from ocean desalination.",
+        "highlights": [
+          "single permanent river"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 18",
+        "header": "vision 2030 boom",
+        "card_kicker": "MEGA-PROJECTS",
+        "card_main": "NEOM + QIDDIYA",
+        "card_sub": "TRILLION DOLLAR BUILDS · WORLD CUP HOST 2034",
+        "text": "At eighteen, massive theme parks, futuristic glass cities, and esports arenas rise from the desert as the country builds past oil.",
+        "highlights": [
+          "futuristic glass"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 21",
+        "header": "coffee + dates ritual",
+        "card_title": "GENEROUS CULTURE",
+        "rows": [
+          [
+            "Arabian Coffee",
+            "CARDAMOM"
+          ],
+          [
+            "Sweet Dates",
+            "FIRST BITE"
+          ],
+          [
+            "Host Bill",
+            "FOUGHT OVER"
+          ]
+        ],
+        "text": "Never reach for the restaurant check too slowly—friends literally wrestle each other just for the honor of paying everyone's dinner.",
+        "highlights": [
+          "paying everyone's"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "two sacred cities",
+        "rank_big": "18M+",
+        "rank_title": "VISITORS TO MECCA",
+        "rank_sub": "OLDEST DESERT HERITAGE",
+        "text": "From red sandstone tombs at AlUla to millions gathering in Mecca, ancient history meets ultra-modern glass towers.",
+        "highlights": [
+          "AlUla"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "45°C SUMMER HEAT",
+        "bot_label": "ZERO TAX + FAST BOOM",
+        "text": "Summer afternoon heat forces life indoors, yet massive growth and zero-tax salaries reshape your whole twenties.",
+        "highlights": [
+          "zero-tax"
+        ],
+        "top_bg": "#d95d39",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 210 roll, and that's what growing up in Saudi Arabia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 210",
+          "Saudi Arabia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-vietnam",
+    "status": "pending",
+    "country_label": "Vietnam",
+    "region_label": "Southeast Asia",
+    "lon": 108.27,
+    "lat": 14.05,
+    "gender": "girl",
+    "odds": "1 in 92",
+    "annual_births": "1,430,000",
+    "baby_name": "Linh",
+    "biome": "forest",
+    "tier_label": "WORLD'S CHEAPEST GOOD LIFE?",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#16181c",
+      "skin": "#efd0b2"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Vietnam (1 in 92)",
+    "tiktok_caption": "Born in Vietnam (1 in 92): 70M motorbikes, egg coffee, caves big enough for skyscrapers, and $1.50 fresh pho! Would you keep this spawn? #vietnam #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Vietnam. Roughly a 1 in 92 chance. About 1,430,000 babies are born here every year.",
+        "highlights": [
+          "1 in 92",
+          "1,430,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Linh.",
+        "highlights": [
+          "Linh."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "motorbike ocean!",
+        "pill": "HANOI STREETS",
+        "big_num": "70M",
+        "big_sub": "MOTORBIKES IN ONE NATION",
+        "big_note": "WALK ACROSS SLOWLY",
+        "text": "Lesson one before crossing the street: never run or stop suddenly—just walk calmly forward and the river of scooters flows around you like fish.",
+        "highlights": [
+          "river of scooters"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 7",
+        "header": "egg inside coffee?!",
+        "pill": "CA PHE TRUNG",
+        "big_num": "#2",
+        "big_sub": "COFFEE EXPORTER ON EARTH",
+        "big_note": "WHIPPED SWEET EGG FOAM",
+        "text": "At age seven, adults sip bold Vietnamese iced coffee—or famous Hanoi egg coffee, whipped sweet yolk turning bitter roast into liquid tiramisu.",
+        "highlights": [
+          "egg coffee"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 11",
+        "header": "dollar banh mi",
+        "card_title": "STREET PRICES",
+        "rows": [
+          [
+            "Banh Mi Sandwich",
+            "$1.00"
+          ],
+          [
+            "Hot Pho Bowl",
+            "$1.50"
+          ],
+          [
+            "Iced Coffee",
+            "$0.80"
+          ]
+        ],
+        "total": "$1.50 FEAST",
+        "text": "Grab a crispy French-style Banh Mi stuffed with herbs for one dollar, or sit on tiny plastic stools eating sizzling pho at dawn.",
+        "highlights": [
+          "tiny plastic stools"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 15",
+        "header": "cave big as skyscrapers",
+        "rank_big": "SON DOONG",
+        "rank_title": "OWN JUNGLE & WEATHER INSIDE",
+        "rank_sub": "40-STORY TALL CAVERN",
+        "text": "Hidden inside central jungles sits Son Doong, a cave so absurdly massive it holds its own clouds, river, and forty-story skyscrapers inside.",
+        "highlights": [
+          "own clouds"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 18",
+        "header": "nap at noon!",
+        "card_title": "DAILY RHYTHM",
+        "rows": [
+          [
+            "Wake Up",
+            "6:00 AM"
+          ],
+          [
+            "Lunch + Nap",
+            "12:00 PM"
+          ],
+          [
+            "Night Market",
+            "VIBING"
+          ]
+        ],
+        "text": "Cities wake up early at six, pause for a peaceful midday nap, and flood parks with badminton and street snacks till midnight.",
+        "highlights": [
+          "midnight"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "most common surname",
+        "card_kicker": "FUN STAT",
+        "card_main": "NGUYEN ~40%",
+        "card_sub": "FOUR IN TEN SHARE NAME · FIRST NAMES COME LAST",
+        "text": "Fun classroom twist: nearly forty percent of classmates share the family name Nguyen, so teachers call everyone by first name.",
+        "highlights": [
+          "forty percent"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "rising tech factory",
+        "pill": "FAST GROWTH",
+        "big_num": "99%",
+        "big_sub": "LITERACY & TECH BOOM",
+        "big_note": "SAMSUNG TO CHIP HUBS",
+        "text": "Wait as you enter your twenties: global electronics factories and software hubs boom fast, turning cities upside down every five years.",
+        "highlights": [
+          "electronics factories"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "SCOOTER HONKING CHAOS",
+        "bot_label": "FRESH FOOD + INSANE GROWTH",
+        "text": "Crossing streets takes nerve, yet electric energy, green mountains, and $1.50 feasts win people over fast.",
+        "highlights": [
+          "electric energy"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 92 roll, and that's what growing up in Vietnam looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 92",
+          "Vietnam",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-egypt",
+    "status": "pending",
+    "country_label": "Egypt",
+    "region_label": "North Africa",
+    "lon": 30.8,
+    "lat": 26.8,
+    "gender": "boy",
+    "odds": "1 in 62",
+    "annual_births": "2,100,000",
+    "baby_name": "Omar",
+    "biome": "desert",
+    "tier_label": "PYRAMIDS IN YOUR BACKYARD!",
+    "character": {
+      "shirt": "#3a5a99",
+      "hair": "#16181c",
+      "skin": "#d6a478"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Egypt (1 in 62)",
+    "tiktok_caption": "Born in Egypt (1 in 62): seeing 4,500-year pyramids from a Pizza Hut, 95% along one river, and cities awake at 2 AM! Would you keep this spawn? #egypt #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Egypt. Roughly a 1 in 62 chance. About 2,100,000 babies are born here every year.",
+        "highlights": [
+          "1 in 62",
+          "2,100,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Omar.",
+        "highlights": [
+          "Omar."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "pyramids beside pizza!",
+        "pill": "GIZA VIEW",
+        "big_num": "4,500",
+        "big_sub": "YEARS OLD AT BUS STOP",
+        "big_note": "OLDEST WONDER STILL STANDS",
+        "text": "Where else on Earth do you look past city traffic, apartment laundry, and a Pizza Hut sign—and see the Great Pyramids towering overhead?",
+        "highlights": [
+          "Great Pyramids"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "95% hug one river!",
+        "pill": "GEOGRAPHY RULE",
+        "big_num": "95%",
+        "big_sub": "LIVE ALONG NILE RIBBON",
+        "big_note": "REST IS GOLDEN SAHARA",
+        "text": "Look from space at night: ninety-five percent of over a hundred million Egyptians crowd along the green Nile ribbon like a glowing spine.",
+        "highlights": [
+          "Nile ribbon"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 10",
+        "header": "city never sleeps",
+        "card_title": "CAIRO HOURS",
+        "rows": [
+          [
+            "Dinner Time",
+            "9:30 PM"
+          ],
+          [
+            "Tea Cafes Full",
+            "2:00 AM"
+          ],
+          [
+            "Traffic Horn",
+            "LANGUAGE"
+          ]
+        ],
+        "text": "Bedtime doesn't exist in Cairo—families stroll brightly lit markets past midnight while friends play dominoes at tea cafés till two in the morning.",
+        "highlights": [
+          "two in the morning"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 14",
+        "header": "ancient inventions",
+        "rank_big": "365",
+        "rank_title": "DAY SOLAR CALENDAR HERE",
+        "rank_sub": "PAPER, INK, SURGERY TOOLS",
+        "text": "Your ancestors practically invented paper, black ink, locks, and the 365-day year while Woolly Mammoths still walked the Arctic.",
+        "highlights": [
+          "Woolly Mammoths"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 17",
+        "header": "cheap street fuel",
+        "card_title": "KOSHARI CLASSIC",
+        "rows": [
+          [
+            "Koshari Bowl",
+            "$0.90"
+          ],
+          [
+            "Falafel Wrap",
+            "$0.40"
+          ],
+          [
+            "Metro Ticket",
+            "$0.25"
+          ]
+        ],
+        "total": "$1 MEALS",
+        "text": "Grab Koshari—a wild comfort bowl of pasta, rice, lentils, crispy onions, and spicy tomato sauce—for under one dollar.",
+        "highlights": [
+          "Koshari"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "115 million loud hearts",
+        "card_kicker": "HUMOR CAPITAL",
+        "card_main": "DARK HUMOR",
+        "card_sub": "MEMES FOR EVERY CRISIS · NO SILENT STREETS EVER",
+        "text": "Egyptians are famous across the Middle East for roasting every problem with relentless comedy—no crisis stops a good joke.",
+        "highlights": [
+          "relentless comedy"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "red sea coral",
+        "pill": "HIDDEN GEM",
+        "big_num": "TOP 5",
+        "big_sub": "DIVING REEFS ON EARTH",
+        "big_note": "HURGHADA & SHARM",
+        "text": "Drive four hours east and dusty desert flips into crystal-clear Red Sea coral walls packed with dolphins and shipwrecks.",
+        "highlights": [
+          "Red Sea coral"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "TRAFFIC & HARD ECONOMY",
+        "bot_label": "HUMOR + 5,000 YR HISTORY",
+        "text": "Hustle and inflation keep wallets tight, yet unmatched warmth, jokes, and ancient wonders never fade.",
+        "highlights": [
+          "ancient wonders"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#f7c948"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 62 roll, and that's what growing up in Egypt looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 62",
+          "Egypt",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-argentina",
+    "status": "pending",
+    "country_label": "Argentina",
+    "region_label": "South America",
+    "lon": -63.6,
+    "lat": -38.4,
+    "gender": "boy",
+    "odds": "1 in 275",
+    "annual_births": "480,000",
+    "baby_name": "Mateo",
+    "biome": "alps",
+    "tier_label": "MATE TEA + MESSI + FREE UNI!",
+    "character": {
+      "shirt": "#38bdf8",
+      "hair": "#4a3222",
+      "skin": "#f5cbb0"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Argentina (1 in 275)",
+    "tiktok_caption": "Born in Argentina (1 in 275): 10 PM dinner, free universities even for foreigners, carrying mate everywhere, and Messi murals! Would you keep this spawn? #argentina #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Argentina. Roughly a 1 in 275 chance. About 480,000 babies are born here every year.",
+        "highlights": [
+          "1 in 275",
+          "480,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Mateo.",
+        "highlights": [
+          "Mateo."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "dinner at 10:30 PM!",
+        "pill": "LATE SCHEDULE",
+        "big_num": "10 PM",
+        "big_sub": "NORMAL FAMILY DINNER",
+        "big_note": "CLUBS START AT 2 AM",
+        "text": "Forget eating at six—here dinner doesn't hit the table until ten at night, and teenagers don't even walk into parties until two in the morning.",
+        "highlights": [
+          "two in the morning"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 7",
+        "header": "yerba mate forever",
+        "icon": "coffee",
+        "pill": "THERMOS UNDER EVERY ARM",
+        "rank_extra": "SHARE ONE METAL STRAW",
+        "text": "Every student walks around holding a thermos of hot water and a gourd of green yerba mate tea, passing the same metal straw around the circle.",
+        "highlights": [
+          "yerba mate"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 18",
+        "header": "free public college",
+        "card_title": "UNIVERSITY OF BA",
+        "rows": [
+          [
+            "Tuition Fee",
+            "$0"
+          ],
+          [
+            "Healthcare",
+            "$0"
+          ],
+          [
+            "World Cups",
+            "3 STARS"
+          ]
+        ],
+        "total": "$0 COLLEGE",
+        "text": "At eighteen, public universities—including elite schools that trained Nobel winners—charge zero tuition, even for foreign students!",
+        "highlights": [
+          "zero tuition"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 20",
+        "header": "sunday asado bbq",
+        "card_title": "BEEF CAPITAL",
+        "rows": [
+          [
+            "Slow Roast Beef",
+            "4 HOURS"
+          ],
+          [
+            "Steak Price",
+            "AFFORDABLE"
+          ],
+          [
+            "Messi Murals",
+            "EVERY BLOCK"
+          ]
+        ],
+        "text": "Spend Sunday afternoons guarding an open wood-fire grill while relatives arrive with red wine, empanadas, and football highlights.",
+        "highlights": [
+          "football highlights"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "highest mountains + glaciers",
+        "rank_big": "#1",
+        "rank_title": "SOUTHERNMOST CITY ON EARTH",
+        "rank_sub": "USHUAIA EDGE OF ANTARCTICA",
+        "text": "One domestic flight takes you from subtropical Iguazu waterfalls down to snow-covered Patagonian peaks near Antarctica.",
+        "highlights": [
+          "near Antarctica"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "100%+ inflation chaos",
+        "pill": "EXCHANGE GAME",
+        "big_num": "BLUE $",
+        "big_sub": "DOLLARS HIDDEN IN MATTRESS",
+        "big_note": "EVERYONE IS AN ECONOMIST",
+        "text": "Plot twist in adult life: wild inflation makes saving local cash almost impossible, so twelve-year-olds follow US dollar exchange rates.",
+        "highlights": [
+          "exchange rates"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "spanish with italian song",
+        "card_kicker": "ACCENT QUIRK",
+        "card_main": "SH-SOUND",
+        "card_sub": "SOUNDS LIKE ITALIAN · THERAPY IS POPULAR",
+        "text": "Fun note: Buenos Aires has more psychologists per person than any city on Earth, plus Spanish spoken with melodic Italian rhythm.",
+        "highlights": [
+          "Buenos Aires"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "WILD CURRENCY SWINGS",
+        "bot_label": "PASSION, STEAK & PATAGONIA",
+        "text": "Your wallet gets a roller coaster, yet football passion, free education, and epic landscapes feel unforgettable.",
+        "highlights": [
+          "epic landscapes"
+        ],
+        "top_bg": "#e63946",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 275 roll, and that's what growing up in Argentina looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 275",
+          "Argentina",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-indonesia",
+    "status": "pending",
+    "country_label": "Indonesia",
+    "region_label": "Southeast Asia",
+    "lon": 113.9,
+    "lat": -0.78,
+    "gender": "girl",
+    "odds": "1 in 30",
+    "annual_births": "4,400,000",
+    "baby_name": "Putri",
+    "biome": "coastal",
+    "tier_label": "17,000 ISLANDS · VOLCANO LIFE!",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#16181c",
+      "skin": "#d69c6d"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Indonesia (1 in 30)",
+    "tiktok_caption": "Born in Indonesia (1 in 30): 17,500 islands, 130 active volcanoes, Komodo dragons, and 700 languages in one country! Would you keep this spawn? #indonesia #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Indonesia. Roughly a 1 in 30 chance. About 4,400,000 babies are born here every year.",
+        "highlights": [
+          "1 in 30",
+          "4,400,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Putri.",
+        "highlights": [
+          "Putri."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "17,500 islands!",
+        "pill": "ARCHIPELAGO GIANT",
+        "big_num": "17K+",
+        "big_sub": "ISLANDS IN ONE NATION",
+        "big_note": "700+ LANGUAGES SPOKEN",
+        "text": "Born in the fourth largest nation on Earth, spread across more than seventeen thousand islands stretching wider than Europe.",
+        "highlights": [
+          "seventeen thousand"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "nasi goreng mornings",
+        "pill": "FLAVOR EXPLOSION",
+        "big_num": "$1",
+        "big_sub": "FRIED RICE EVERY CORNER",
+        "big_note": "CHILI SAUCE IS MANDATORY",
+        "text": "By age six, breakfast isn't sweet cereal—it's smoky fried rice, crispy tempeh, and fiery sambal chili paste.",
+        "highlights": [
+          "fried rice"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 10",
+        "header": "real dragons!",
+        "rank_big": "130",
+        "rank_title": "ACTIVE VOLCANOES",
+        "rank_sub": "LARGEST LIZARDS ON EARTH",
+        "text": "You grow up with volcano drills instead of snow days, and share your nation with real ten-foot-long Komodo dragons.",
+        "highlights": [
+          "Komodo dragons"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "polite teamwork",
+        "card_title": "GOTONG ROYONG",
+        "rows": [
+          [
+            "Greet Elders",
+            "HAND TO FOREHEAD"
+          ],
+          [
+            "Rain Coat",
+            "ON MOTORBIKE"
+          ],
+          [
+            "Instant Noodles",
+            "INDOMIE KING"
+          ]
+        ],
+        "text": "Neighbors help build roofs and clean streets together under 'Gotong Royong'—while Indomie noodles basically run the late-night economy.",
+        "highlights": [
+          "Indomie"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 17",
+        "header": "building a new capital!",
+        "card_kicker": "JAKARTA SINKING",
+        "card_main": "NUSANTARA",
+        "card_sub": "NEW CAPITAL IN JUNGLE · MOVING OFF JAVA ISLAND",
+        "text": "Plot twist in your teens: Jakarta is sinking into the sea so fast the country is building a brand-new green capital city deep inside Borneo.",
+        "highlights": [
+          "new green capital"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "one huge island crowds",
+        "icon": "car",
+        "pill": "JAVA ISLAND = 150M+",
+        "rank_extra": "BUSY MOTORBIKE COMMUTE",
+        "text": "More than half the country squeezes onto just one volcanic island—making Java the most crowded island on planet Earth.",
+        "highlights": [
+          "most crowded island"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "bali & coral triangle",
+        "pill": "REEF PARADISE",
+        "big_num": "#1",
+        "big_sub": "MARINE BIODIVERSITY",
+        "big_note": "SURF YEAR-ROUND",
+        "text": "Quick boat trips land on pink sand beaches, terraced emerald rice paddies, and reefs holding three-quarters of Earth's coral species.",
+        "highlights": [
+          "coral species"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "TRAFFIC + VOLCANIC QUAKES",
+        "bot_label": "SMILING WARMTH & ISLANDS",
+        "text": "Busy traffic and monsoon floods stay real, yet kindness, lush islands, and $1 food make every day colorful.",
+        "highlights": [
+          "colorful"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 30 roll, and that's what growing up in Indonesia looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 30",
+          "Indonesia",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-morocco",
+    "status": "pending",
+    "country_label": "Morocco",
+    "region_label": "North Africa",
+    "lon": -7.09,
+    "lat": 31.79,
+    "gender": "boy",
+    "odds": "1 in 205",
+    "annual_births": "640,000",
+    "baby_name": "Youssef",
+    "biome": "desert",
+    "tier_label": "SAHARA TO SKI SLOPES IN 1 DAY!",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#16181c",
+      "skin": "#e1ac80"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Morocco (1 in 205)",
+    "tiktok_caption": "Born in Morocco (1 in 205): ski in the morning & Sahara dunes by dinner, blue city alleys, and mint tea from 3 feet high! Would you keep this spawn? #morocco #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Morocco. Roughly a 1 in 205 chance. About 640,000 babies are born here every year.",
+        "highlights": [
+          "1 in 205",
+          "640,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Youssef.",
+        "highlights": [
+          "Youssef."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "ski + sahara in 1 day!",
+        "pill": "ATLAS TO DUNES",
+        "big_num": "2 IN 1",
+        "big_sub": "SNOWY PEAKS & SAND DUNES",
+        "big_note": "AFRICA MEETS EUROPE",
+        "text": "Only a few miles off Spain, Morocco lets you ski snowy Atlas mountain peaks in the morning and watch sunset over Sahara sand dunes by dinner.",
+        "highlights": [
+          "Sahara sand dunes"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "3-foot tea pour!",
+        "pill": "MINT TEA LAW",
+        "big_num": "100%",
+        "big_sub": "SWEET FRESH MINT TEA",
+        "big_note": "POURED HIGH FOR FOAM",
+        "text": "Watch your uncle pour steaming green mint tea from three feet above the glass just to crown every cup with delicate white foam.",
+        "highlights": [
+          "three feet above"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 10",
+        "header": "oldest university!",
+        "rank_big": "859 AD",
+        "rank_title": "AL-QARAWIYYIN UNIVERSITY",
+        "rank_sub": "OLDEST STILL OPERATING",
+        "text": "Long before Oxford opened, the city of Fez launched the world's oldest continuously running university, founded by a woman in 859 AD.",
+        "highlights": [
+          "oldest continuously"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "friday couscous!",
+        "card_title": "SACRED FRIDAYS",
+        "rows": [
+          [
+            "Friday Couscous",
+            "FAMILY RULE"
+          ],
+          [
+            "Tajine Clay Pot",
+            "SLOW COOKED"
+          ],
+          [
+            "Blue City",
+            "CHEFCHAOUEN"
+          ]
+        ],
+        "text": "No matter how busy life gets, Friday lunch means a mountain of steamed couscous topped with caramelized vegetables and tender lamb.",
+        "highlights": [
+          "Friday lunch"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 17",
+        "header": "high speed african rail!",
+        "card_kicker": "MODERN INFRASTRUCTURE",
+        "card_main": "200 MPH",
+        "card_sub": "AFRICA'S FIRST BULLET TRAIN · LINKS TANGIER & CASABLANCA",
+        "text": "Surprise modernization: you zip between Atlantic ports aboard Africa's very first two-hundred-mile-an-hour bullet train.",
+        "highlights": [
+          "first two-hundred"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "no fixed market prices",
+        "icon": "money",
+        "pill": "SOUK HAGGLING ART",
+        "rank_extra": "ALWAYS NEGOTIATE 50%",
+        "text": "Step inside historic woven-alley markets and never pay the first price asked—friendly bargaining with tea is part of the sport.",
+        "highlights": [
+          "friendly bargaining"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "3 languages effortless!",
+        "pill": "POLYGLOT KIDS",
+        "big_num": "3+",
+        "big_sub": "ARABIC, FRENCH, AMAZIGH",
+        "big_note": "SWITCH IN ONE SENTENCE",
+        "text": "By twenty, you casually switch between Moroccan Arabic, Berber Amazigh, and fluent French inside one single sentence.",
+        "highlights": [
+          "one single sentence"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "YOUTH JOB HUNTS TOUGH",
+        "bot_label": "RICHEST COLORS + WARM TEA",
+        "text": "Jobs take patience or moves abroad, yet blue towns, Atlantic surf, and deep hospitality shine bright.",
+        "highlights": [
+          "hospitality"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#38bdf8"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 205 roll, and that's what growing up in Morocco looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 205",
+          "Morocco",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-kenya",
+    "status": "pending",
+    "country_label": "Kenya",
+    "region_label": "East Africa",
+    "lon": 37.9,
+    "lat": -0.02,
+    "gender": "girl",
+    "odds": "1 in 88",
+    "annual_births": "1,500,000",
+    "baby_name": "Amani",
+    "biome": "forest",
+    "tier_label": "LIONS NEXT TO SKYSCRAPERS!",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#16181c",
+      "skin": "#663e24"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Kenya (1 in 88)",
+    "tiktok_caption": "Born in Kenya (1 in 88): only city with a lion safari park inside it, mobile cash pioneer M-Pesa, and marathon goats! Would you keep this spawn? #kenya #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Kenya. Roughly a 1 in 88 chance. About 1,500,000 babies are born here every year.",
+        "highlights": [
+          "1 in 88",
+          "1,500,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Amani.",
+        "highlights": [
+          "Amani."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "lions beside office towers!",
+        "pill": "ONLY ON EARTH",
+        "big_num": "#1",
+        "big_sub": "SAFARI PARK INSIDE CAPITAL",
+        "big_note": "GIRAFFES WITH SKYLINE",
+        "text": "Welcome to Nairobi—the only capital city on Earth where wild lions, rhinos, and giraffes roam a national park right against glass skyscrapers.",
+        "highlights": [
+          "right against glass"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 8",
+        "header": "invented phone cash!",
+        "card_kicker": "M-PESA PIONEER",
+        "card_main": "M-PESA",
+        "card_sub": "TEXT-MESSAGE BANKING · SINCE 2007 ON NOKIA PHONES",
+        "text": "Long before Apple Pay existed, Kenya pioneered mobile cash—letting grandmothers send money across mountains on basic push-button phones.",
+        "highlights": [
+          "Apple Pay"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 11",
+        "header": "toughest plastic ban!",
+        "icon": "plastic",
+        "pill": "PLASTIC BAGS BANNED",
+        "rank_extra": "UP TO $38K FINES",
+        "text": "Try sneaking a single-use plastic shopping bag past customs—Kenya enforces one of the strictest plastic bag bans in the world.",
+        "highlights": [
+          "strictest plastic"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 14",
+        "header": "marathon dynasty",
+        "rank_big": "#1",
+        "rank_title": "LONG DISTANCE RUNNERS",
+        "rank_sub": "UNDER 2-HR MARATHON ROOTS",
+        "text": "Kids in the Rift Valley sprint miles to school over seven-thousand-foot trails—forging the greatest marathon runners in human history.",
+        "highlights": [
+          "marathon runners"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 17",
+        "header": "nyama choma + chai",
+        "card_title": "KENYAN VIBES",
+        "rows": [
+          [
+            "Kenyan Chai",
+            "MILKY & SWEET"
+          ],
+          [
+            "Nyama Choma",
+            "GRILLED GOAT"
+          ],
+          [
+            "Hakuna Matata",
+            "REAL PHRASE"
+          ]
+        ],
+        "text": "Yes, 'Hakuna Matata' is real Swahili spoken every day, usually over sweet milky tea and weekend grilled Nyama Choma.",
+        "highlights": [
+          "Hakuna Matata"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 20",
+        "header": "clean geothermal power",
+        "pill": "GREEN LEADER",
+        "big_num": "90%",
+        "big_sub": "RENEWABLE ELECTRICITY",
+        "big_note": "VOLCANIC STEAM POWER",
+        "text": "Ninety percent of Kenya's national grid already runs on clean geothermal steam and wind, beating most rich Western nations.",
+        "highlights": [
+          "clean geothermal"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "wildlife migration",
+        "pill": "MASAI MARA",
+        "big_num": "1.5M",
+        "big_sub": "WILDEBEEST CROSSING RIVERS",
+        "big_note": "GREATEST SHOW ON EARTH",
+        "text": "A short drive west puts you front row for a million-animal migration thundering across the savanna.",
+        "highlights": [
+          "million-animal"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "TRAFFIC & HARD ECONOMY",
+        "bot_label": "CLEAN ENERGY + SAFARI MAGIC",
+        "text": "City traffic bites hard and youth jobs stay competitive, yet green tech and wildlife magic are unmatched.",
+        "highlights": [
+          "unmatched"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 88 roll, and that's what growing up in Kenya looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 88",
+          "Kenya",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-kazakhstan",
+    "status": "pending",
+    "country_label": "Kazakhstan",
+    "region_label": "Central Asia",
+    "lon": 66.9,
+    "lat": 48.0,
+    "gender": "boy",
+    "odds": "1 in 330",
+    "annual_births": "400,000",
+    "baby_name": "Alikhan",
+    "biome": "alps",
+    "tier_label": "APPLES, HORSES & ROCKETS!",
+    "character": {
+      "shirt": "#38bdf8",
+      "hair": "#16181c",
+      "skin": "#f0c8a4"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Kazakhstan (1 in 330)",
+    "tiktok_caption": "Born in Kazakhstan (1 in 330): where apples & tame horses were born, world's largest landlocked nation, and space rockets launch! Would you keep this spawn? #kazakhstan #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Kazakhstan. Roughly a 1 in 330 chance. About 400,000 babies are born here every year.",
+        "highlights": [
+          "1 in 330",
+          "400,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Alikhan.",
+        "highlights": [
+          "Alikhan."
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "biggest landlocked land",
+        "rank_big": "SIZE",
+        "rank_title": "BIGGER THAN WESTERN EUROPE",
+        "rank_sub": "9TH BIGGEST COUNTRY ON EARTH",
+        "text": "Surprise on the map: Kazakhstan is wider than all of Western Europe—the largest landlocked nation anywhere on the planet.",
+        "highlights": [
+          "Western Europe"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 6",
+        "header": "birthplace of apples!",
+        "pill": "ALMATY MOUNTAINS",
+        "big_num": "100%",
+        "big_sub": "EVERY APPLE CAME FROM HERE",
+        "big_note": "CITY LITERALLY MEANS APPLE",
+        "text": "Bite into any apple on Earth and thank Almaty—DNA shows domesticated apples AND horseback riding both started right here.",
+        "highlights": [
+          "horseback riding"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 10",
+        "header": "rockets over the steppe",
+        "pill": "BAIKONUR COSMODROME",
+        "big_num": "1957",
+        "big_sub": "FIRST SATELLITE & HUMAN",
+        "big_note": "LAUNCHED FROM THIS DESERT",
+        "text": "Wait till science class: humanity's first satellite Sputnik and first astronaut Yuri Gagarin blasted into space right from Kazakh soil.",
+        "highlights": [
+          "into space"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "warm hospitality",
+        "card_title": "DASTARKHAN TABLE",
+        "rows": [
+          [
+            "Hot Tea",
+            "POURED NONSTOP"
+          ],
+          [
+            "Horse Sausage",
+            "TRADITIONAL"
+          ],
+          [
+            "Remove Shoes",
+            "AT DOOR"
+          ]
+        ],
+        "text": "Guests get treated like royalty: the table overflows with warm flatbreads, sweet raisins, meat platters, and fresh tea.",
+        "highlights": [
+          "treated like royalty"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 18",
+        "header": "futuristic winter city",
+        "pill": "ASTANA CAPITAL",
+        "big_num": "-35°C",
+        "big_sub": "WINTERS WITH SCI-FI TOWERS",
+        "big_note": "GIANT GLASS TENT MALL",
+        "text": "Your capital city looks like a sci-fi movie set rising straight from snowy plains, complete with a heated transparent tent holding an indoor beach.",
+        "highlights": [
+          "indoor beach"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "phone_card",
+        "header": "singing sand dunes",
+        "card_kicker": "CRAZY NATURE",
+        "card_main": "PINK FLAMINGOS",
+        "card_sub": "LAKES RIGHT NEXT TO SNOW · TURQUOISE CANYONS",
+        "text": "Northern lakes host pink flamingos, southern steppes hum with singing sand dunes, and turquoise lakes drown pine trees in snowy valleys.",
+        "highlights": [
+          "pink flamingos"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "zero ocean coast",
+        "icon": "car",
+        "pill": "CASPIAN INLAND SEA",
+        "rank_extra": "OIL & COPPER GIANT",
+        "text": "No open ocean shoreline sits anywhere nearby, yet rich oil, uranium, and high-speed rail keep trade humming across Eurasia.",
+        "highlights": [
+          "rich oil"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "FREEZING STEPPE WINDS",
+        "bot_label": "SPACE HERITAGE & ALPINE GEMS",
+        "text": "Winter winds bite fiercely, yet alpine canyons, space history, and fierce hospitality shine bright.",
+        "highlights": [
+          "space history"
+        ],
+        "top_bg": "#1e3b63",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 330 roll, and that's what growing up in Kazakhstan looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 330",
+          "Kazakhstan",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-chile",
+    "status": "pending",
+    "country_label": "Chile",
+    "region_label": "South America",
+    "lon": -71.5,
+    "lat": -35.6,
+    "gender": "girl",
+    "odds": "1 in 690",
+    "annual_births": "190,000",
+    "baby_name": "Sofia",
+    "biome": "alps",
+    "tier_label": "DRIEST DESERT + GLACIERS!",
+    "character": {
+      "shirt": "#e63946",
+      "hair": "#4a3222",
+      "skin": "#f4cbad"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Chile (1 in 690)",
+    "tiktok_caption": "Born in Chile (1 in 690): skinny strip with driest desert + Antarctic glaciers, earthquake-proof towers, and 40% telescopes! Would you keep this spawn? #chile #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Chile. Roughly a 1 in 690 chance. About 190,000 babies are born here every year.",
+        "highlights": [
+          "1 in 690",
+          "190,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Sofia.",
+        "highlights": [
+          "Sofia."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "skinniest country on earth",
+        "pill": "ANDES TO PACIFIC",
+        "big_num": "4,300 KM",
+        "big_sub": "LONG BY ONLY 175 KM WIDE",
+        "big_note": "MOUNTAINS & OCEAN BOTH SIDES",
+        "text": "Look east and touch snow-capped Andes peaks; look west and crash into the cold Pacific—all packed into the longest skinny strip on Earth.",
+        "highlights": [
+          "skinny strip"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "ban_sign",
+        "age": "age 7",
+        "header": "shake drill experts",
+        "icon": "clock",
+        "pill": "EARTHQUAKE PROOF TOWERS",
+        "rank_extra": "STAY CALM AT 8.0",
+        "text": "Chile builds the toughest skyscrapers on Earth—so when a massive earthquake rolls through, students just wait calmly under desks and keep going.",
+        "highlights": [
+          "earthquake rolls"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 11",
+        "header": "driest non-polar desert",
+        "rank_big": "#1",
+        "rank_title": "NIGHT SKIES FOR ASTRONOMY",
+        "rank_sub": "70% WORLD TELESCOPES COMING",
+        "text": "Up north in the Atacama desert, corners haven't seen a single drop of rain in centuries—making it the world's premier window into deep space.",
+        "highlights": [
+          "deep space"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 15",
+        "header": "tea + avocado bread",
+        "card_title": "ONCE EVENING RITUAL",
+        "rows": [
+          [
+            "Avocado Toast",
+            "EVERY NIGHT"
+          ],
+          [
+            "Empanadas",
+            "BAKED SUNDAY"
+          ],
+          [
+            "Hot Tea",
+            "6 PM ONCE"
+          ]
+        ],
+        "text": "Skip heavy late dinners some nights for 'Once'—a warm evening spread of fresh bread, mashed avocado, and hot tea with family.",
+        "highlights": [
+          "mashed avocado"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 18",
+        "header": "penguins + glaciers",
+        "pill": "PATAGONIAN SOUTH",
+        "big_num": "500+",
+        "big_sub": "SPECIES ALONG FJORDS",
+        "big_note": "EASTER ISLAND ALSO YOURS",
+        "text": "Your single passport even unlocks mysterious stone Moai statues out on Easter Island—plus wild Patagonian fjords full of penguins.",
+        "highlights": [
+          "Easter Island"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "header": "fast mountain accent",
+        "card_kicker": "CHILENO SLANG",
+        "card_main": "PO AT END",
+        "card_sub": "SUPER FAST SPANISH · LAUGHS OUT LOUD",
+        "text": "Famous meme across Latin America: Chileans speak Spanish so quickly with unique slang that even other Spanish speakers pause for subtitles.",
+        "highlights": [
+          "subtitles"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "copper + lithium king",
+        "pill": "GREEN TECH METALS",
+        "big_num": "#1",
+        "big_sub": "COPPER SUPPLIER ON EARTH",
+        "big_note": "POWERS GLOBAL EVS",
+        "text": "Inside that skinny desert sits more copper and lithium wealth than almost anywhere else, wiring half the green cars on the planet.",
+        "highlights": [
+          "copper and lithium"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "EARTHQUAKES & LONG FLIGHTS",
+        "bot_label": "DRIEST DESERT TO GLACIERS",
+        "text": "Tremors keep you alert, yet stargazing deserts, wine valleys, and wild glaciers make Chile unforgettable.",
+        "highlights": [
+          "glaciers"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 690 roll, and that's what growing up in Chile looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 690",
+          "Chile",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-portugal",
+    "status": "pending",
+    "country_label": "Portugal",
+    "region_label": "Europe",
+    "lon": -8.22,
+    "lat": 39.39,
+    "gender": "boy",
+    "odds": "1 in 1,550",
+    "annual_births": "85,000",
+    "baby_name": "Tiago",
+    "biome": "coastal",
+    "tier_label": "80-FT WAVES + 300 SUNNY DAYS!",
+    "character": {
+      "shirt": "#2a9d8f",
+      "hair": "#3b271c",
+      "skin": "#f3c7a7"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Portugal (1 in 1,550)",
+    "tiktok_caption": "Born in Portugal (1 in 1,550): world's biggest surf waves, 300 sunny days, warm custard tarts, and oldest border in Europe! Would you keep this spawn? #portugal #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Portugal. Roughly a 1 in 1,550 chance. About 85,000 babies are born here every year.",
+        "highlights": [
+          "1 in 1,550",
+          "85,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Tiago.",
+        "highlights": [
+          "Tiago."
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "header": "oldest borders in europe",
+        "rank_big": "880+ YRS",
+        "rank_title": "UNCHANGED BORDERS",
+        "rank_sub": "WORLD'S OLDEST ALLIANCE",
+        "text": "Portugal carved its map nearly nine hundred years ago and keeps the oldest continuous diplomatic alliance in history with England.",
+        "highlights": [
+          "nine hundred years"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 7",
+        "header": "pastel de nata mornings",
+        "pill": "BAKERY HEAVEN",
+        "big_num": "€1.30",
+        "big_sub": "WARM CUSTARD TART",
+        "big_note": "DUSTED WITH CINNAMON",
+        "text": "Walk past any neighborhood café for warm flaky custard tarts dusted with cinnamon, served beside tiny eighty-cent espressos.",
+        "highlights": [
+          "custard tarts"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 12",
+        "header": "80-foot monster waves!",
+        "pill": "NAZARE RECORD",
+        "big_num": "86 FT",
+        "big_sub": "BIGGEST SURFED WAVE EVER",
+        "big_note": "UNDERWATER CANYON AMPLIFIES",
+        "text": "Right off the town of Nazaré, a deep ocean canyon funnels winter swells into eight-story walls of water for the bravest surfers alive.",
+        "highlights": [
+          "eight-story walls"
+        ],
+        "snow": true
+      },
+      {
+        "kind": "list_law",
+        "age": "age 15",
+        "header": "300 sunny days",
+        "card_title": "ATLANTIC COAST",
+        "rows": [
+          [
+            "Sunshine Days",
+            "300 / YEAR"
+          ],
+          [
+            "Seafood Price",
+            "FRESH & FAIR"
+          ],
+          [
+            "Lisbon Hills",
+            "FREE WORKOUT"
+          ]
+        ],
+        "text": "Walking up Lisbon's tiled cobblestone hills keeps your calves iron-strong under three hundred golden sunny days every year.",
+        "highlights": [
+          "three hundred"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 18",
+        "header": "effortless english!",
+        "card_kicker": "NO DUBBING TV",
+        "card_main": "SUBTITLES ONLY",
+        "card_sub": "LOCALS SPEAK ENGLISH FAST · DIGITAL NOMAD MAGNET",
+        "text": "Because movies stay subtitled instead of dubbed, almost everyone under forty speaks smooth English alongside poetic Portuguese.",
+        "highlights": [
+          "subtitled"
+        ]
+      },
+      {
+        "kind": "receipt_zero",
+        "age": "age 21",
+        "header": "public transit & health",
+        "card_title": "RELAXED PACE",
+        "rows": [
+          [
+            "Safety Rank",
+            "TOP 7"
+          ],
+          [
+            "Healthcare",
+            "UNIVERSAL"
+          ],
+          [
+            "Surf Spot",
+            "30 MIN AWAY"
+          ]
+        ],
+        "total": "PEACEFUL",
+        "text": "Ranked among the ten safest countries on Earth, with mild winters, late sunset dinners, and zero rush mentality.",
+        "highlights": [
+          "ten safest"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "local wage squeeze",
+        "icon": "money",
+        "pill": "HIGH LISBON RENT",
+        "rank_extra": "HARD FOR YOUNG LOCALS",
+        "text": "Twist hitting twenty-somethings hard: booming tourism and remote-worker demand pushed Lisbon apartment rents way past local wages.",
+        "highlights": [
+          "apartment rents"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "TOUGH LOCAL HOUSING COST",
+        "bot_label": "300 SUNNY DAYS + TOP SAFETY",
+        "text": "Local salaries stay modest against sky-high rents, yet sunshine, Atlantic cliffs, and calm living are magic.",
+        "highlights": [
+          "Atlantic cliffs"
+        ],
+        "top_bg": "#e63946",
+        "bot_bg": "#38bdf8"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 1,550 roll, and that's what growing up in Portugal looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 1,550",
+          "Portugal",
+          "spin again"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "born-in-peru",
+    "status": "pending",
+    "country_label": "Peru",
+    "region_label": "South America",
+    "lon": -75.01,
+    "lat": -9.18,
+    "gender": "girl",
+    "odds": "1 in 240",
+    "annual_births": "550,000",
+    "baby_name": "Valeria",
+    "biome": "alps",
+    "tier_label": "3,800 POTATOES + MACHU PICCHU!",
+    "character": {
+      "shirt": "#e76f51",
+      "hair": "#16181c",
+      "skin": "#dca679"
+    },
+    "tiktok_title": "Where Will You Be Born This Time? Peru (1 in 240)",
+    "tiktok_caption": "Born in Peru (1 in 240): 3,800 kinds of potatoes, Machu Picchu in the clouds, #1 South American food, and rainbow mountains! Would you keep this spawn? #peru #bornin #lifesimulator #geography #didyouknow #fyp #viral",
+    "scenes": [
+      {
+        "kind": "globe",
+        "text": "Where will you be born this time?",
+        "highlights": [
+          "born"
+        ]
+      },
+      {
+        "kind": "ticket",
+        "text": "Peru. Roughly a 1 in 240 chance. About 550,000 babies are born here every year.",
+        "highlights": [
+          "1 in 240",
+          "550,000"
+        ]
+      },
+      {
+        "kind": "parents",
+        "text": "Your name is Valeria.",
+        "highlights": [
+          "Valeria."
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "3,800 potato varieties!",
+        "pill": "POTATO BIRTHPLACE",
+        "big_num": "3,800",
+        "big_sub": "DIFFERENT POTATOES GROWN",
+        "big_note": "PURPLE, BLUE & PINK",
+        "text": "Every single french fry on Earth traces back here—Peru grows almost four thousand colorful varieties of potatoes high in the Andes.",
+        "highlights": [
+          "four thousand"
+        ]
+      },
+      {
+        "kind": "rank_shield",
+        "age": "age 7",
+        "header": "food capital of south america",
+        "rank_big": "CEVICHE",
+        "rank_title": "WORLDS TOP RATED DISHES",
+        "rank_sub": "FUSION OF INCA, ASIA & SPAIN",
+        "text": "Lima regularly wins best food city on the continent—mixing fresh citrus ceviche with Inca corn and sizzling stir-fry fusions.",
+        "highlights": [
+          "best food city"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "age": "age 11",
+        "header": "city in the clouds!",
+        "pill": "MACHU PICCHU",
+        "big_num": "7,970 FT",
+        "big_sub": "INCA CITADEL ABOVE JUNGLE",
+        "big_note": "BUILT WITHOUT MORTAR",
+        "text": "High above cloud forests sits Machu Picchu, cut out of giant granite blocks fitted so tightly not even a knife blade slides between them.",
+        "highlights": [
+          "knife blade"
+        ]
+      },
+      {
+        "kind": "list_law",
+        "age": "age 14",
+        "header": "three worlds in one day",
+        "card_title": "DESERT, PEAKS, JUNGLE",
+        "rows": [
+          [
+            "Lima Coast",
+            "BONE DRY DESERT"
+          ],
+          [
+            "Cusco Highs",
+            "RAINBOW PEAKS"
+          ],
+          [
+            "East Side",
+            "AMAZON JUNGLE"
+          ]
+        ],
+        "text": "Drive straight east across Peru and cross arid coastal desert, rainbow-striped glaciers, and deep Amazon rainforest in one trip.",
+        "highlights": [
+          "rainbow-striped"
+        ]
+      },
+      {
+        "kind": "phone_card",
+        "age": "age 17",
+        "header": "yellow soda beats coke!",
+        "card_kicker": "INCA KOLA",
+        "card_main": "GOLD SODA",
+        "card_sub": "TASTES LIKE BUBBLEGUM · OUTSELLS COCA-COLA HERE",
+        "text": "Weird supermarket fact: Peru is one of the rare spots on Earth where Coca-Cola gets beaten by a bright neon-yellow bubblegum soda called Inca Kola.",
+        "highlights": [
+          "neon-yellow"
+        ]
+      },
+      {
+        "kind": "big_stat",
+        "header": "3,000-yr reed boats",
+        "pill": "LAKE TITICACA",
+        "big_num": "12,500 FT",
+        "big_sub": "HIGHEST NAVIGABLE LAKE",
+        "big_note": "FLOATING HANDMADE ISLANDS",
+        "text": "Wait till Lake Titicaca—families literally weave floating islands and curved fishing boats straight from golden reeds.",
+        "highlights": [
+          "floating islands"
+        ]
+      },
+      {
+        "kind": "ban_sign",
+        "header": "lima grey blanket",
+        "icon": "sun",
+        "pill": "NO RAIN YET CLOUDY",
+        "rank_extra": "MISTY WINTER FOG",
+        "text": "Lima rarely sees a single drop of rain, yet a thick coastal fog called La Garúa blankets the city for months every winter.",
+        "highlights": [
+          "coastal fog"
+        ]
+      },
+      {
+        "kind": "compare_split",
+        "top_label": "HIGH ALTITUDE + CHAOTIC TRAFFIC",
+        "bot_label": "TOP FOOD + INCA WONDERS",
+        "text": "Mountain altitude leaves visitors breathless, yet unmatched cuisine, alpacas, and cloud citadels steal your heart.",
+        "highlights": [
+          "cloud citadels"
+        ],
+        "top_bg": "#475569",
+        "bot_bg": "#2a9d8f"
+      },
+      {
+        "kind": "finale",
+        "text": "A 1 in 240 roll, and that's what growing up in Peru looks like. Would you keep this life or spin again?",
+        "highlights": [
+          "1 in 240",
+          "Peru",
+          "spin again"
+        ]
+      }
+    ]
   }
 ]
