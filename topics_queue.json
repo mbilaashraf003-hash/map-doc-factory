@@ -1685,7 +1685,7 @@
   },
   {
     "slug": "born-in-new-zealand",
-    "status": "pending",
+    "status": "posted",
     "country_label": "New Zealand",
     "region_label": "Oceania",
     "lon": 172.5,
@@ -1840,7 +1840,9 @@
           "New Zealand"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-07T15:54:31+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-07/8d754d8d-7172-4e7c-8f10-0e01f3833315/born-in-new-zealand_tiktok.mp4"
   },
   {
     "slug": "born-in-denmark",
