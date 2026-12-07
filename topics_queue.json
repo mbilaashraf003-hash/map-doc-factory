@@ -1846,7 +1846,7 @@
   },
   {
     "slug": "born-in-denmark",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Denmark",
     "region_label": "Nordics",
     "lon": 9.5,
@@ -2014,7 +2014,9 @@
           "Denmark"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-07T23:19:22+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-07/88c9293d-9c66-4eb6-8a0e-deb17c8ad9d9/born-in-denmark_tiktok.mp4"
   },
   {
     "slug": "born-in-luxembourg",
