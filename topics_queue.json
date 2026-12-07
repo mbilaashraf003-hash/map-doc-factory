@@ -1525,7 +1525,7 @@
   },
   {
     "slug": "born-in-south-korea",
-    "status": "pending",
+    "status": "posted",
     "country_label": "South Korea",
     "region_label": "East Asia",
     "lon": 127.8,
@@ -1679,7 +1679,9 @@
           "South Korea"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-07T06:55:15+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-07/641d6429-58fd-4e2c-bb99-b317351cff10/born-in-south-korea_tiktok.mp4"
   },
   {
     "slug": "born-in-new-zealand",
