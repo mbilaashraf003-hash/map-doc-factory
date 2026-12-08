@@ -2020,7 +2020,7 @@
   },
   {
     "slug": "born-in-luxembourg",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Luxembourg",
     "region_label": "Europe",
     "lon": 6.13,
@@ -2187,7 +2187,9 @@
           "Luxembourg"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-08T06:56:00+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-08/89329e00-ec3f-452a-988b-9771fc6bf02b/born-in-luxembourg_tiktok.mp4"
   },
   {
     "slug": "born-in-uae",
