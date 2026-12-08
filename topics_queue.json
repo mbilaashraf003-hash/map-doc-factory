@@ -2193,7 +2193,7 @@
   },
   {
     "slug": "born-in-uae",
-    "status": "pending",
+    "status": "posted",
     "country_label": "United Arab Emirates",
     "region_label": "Middle East",
     "lon": 54.3,
@@ -2359,7 +2359,9 @@
           "United Arab Emirates"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-08T15:55:39+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-08/19b687bc-4e0d-48ba-b0d9-9d3992ebc83f/born-in-uae_tiktok.mp4"
   },
   {
     "slug": "born-in-canada",
