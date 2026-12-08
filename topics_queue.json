@@ -2365,7 +2365,7 @@
   },
   {
     "slug": "born-in-canada",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Canada",
     "region_label": "North America",
     "lon": -96.0,
@@ -2533,7 +2533,9 @@
           "Canada"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-08T22:55:44+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-08/01b938fa-52b3-45c4-8dcf-dc672e5af665/born-in-canada_tiktok.mp4"
   },
   {
     "slug": "born-in-costa-rica",
