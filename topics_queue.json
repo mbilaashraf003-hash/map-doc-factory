@@ -2539,7 +2539,7 @@
   },
   {
     "slug": "born-in-costa-rica",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Costa Rica",
     "region_label": "Americas",
     "lon": -84.0,
@@ -2693,7 +2693,9 @@
           "Costa Rica"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-09T06:53:06+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-09/670eed23-ab78-4cb3-aa97-e72ea56951e6/born-in-costa-rica_tiktok.mp4"
   },
   {
     "slug": "born-in-estonia",
