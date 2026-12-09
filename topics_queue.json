@@ -2699,7 +2699,7 @@
   },
   {
     "slug": "born-in-estonia",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Estonia",
     "region_label": "Europe",
     "lon": 25.0,
@@ -2867,7 +2867,9 @@
           "Estonia"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-09T22:55:50+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-09/28e0251f-3b5d-4a60-940f-678614f670be/born-in-estonia_tiktok.mp4"
   },
   {
     "slug": "born-in-liechtenstein",
