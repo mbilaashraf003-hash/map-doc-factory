@@ -2873,7 +2873,7 @@
   },
   {
     "slug": "born-in-liechtenstein",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Liechtenstein",
     "region_label": "Alps",
     "lon": 9.55,
@@ -3027,7 +3027,9 @@
           "Liechtenstein"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-10T06:56:50+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-10/40eb3118-f74c-4fa9-9535-51444f473b1d/born-in-liechtenstein_tiktok.mp4"
   },
   {
     "slug": "born-in-india",
