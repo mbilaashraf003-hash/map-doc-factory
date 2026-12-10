@@ -3033,7 +3033,7 @@
   },
   {
     "slug": "born-in-india",
-    "status": "pending",
+    "status": "posted",
     "country_label": "India",
     "region_label": "South Asia",
     "lon": 78.9,
@@ -3208,7 +3208,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-10T15:54:44+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-10/99457ce9-e458-4009-b29b-b4216d65a671/born-in-india_tiktok.mp4"
   },
   {
     "slug": "born-in-united-states",
