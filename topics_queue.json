@@ -3214,7 +3214,7 @@
   },
   {
     "slug": "born-in-united-states",
-    "status": "pending",
+    "status": "posted",
     "country_label": "United States",
     "region_label": "North America",
     "lon": -98.5,
@@ -3377,7 +3377,9 @@
         ]
       }
     ],
-    "globe_key": "United States of America"
+    "globe_key": "United States of America",
+    "posted_at": "2026-12-10T22:55:14+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-10/67122895-ded2-4692-90e9-206d8414ef60/born-in-united-states_tiktok.mp4"
   },
   {
     "slug": "born-in-brazil",
