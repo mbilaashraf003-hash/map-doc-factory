@@ -3727,7 +3727,7 @@
   },
   {
     "slug": "born-in-germany",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Germany",
     "region_label": "Europe",
     "lon": 10.4,
@@ -3899,7 +3899,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-11T22:58:34+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-11/c27d58c3-c32e-4da8-bbc6-b2576f3351f8/born-in-germany_tiktok.mp4"
   },
   {
     "slug": "born-in-china",
