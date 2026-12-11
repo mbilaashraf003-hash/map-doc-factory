@@ -3549,7 +3549,7 @@
   },
   {
     "slug": "born-in-australia",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Australia",
     "region_label": "Oceania",
     "lon": 133.8,
@@ -3721,7 +3721,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-11T15:55:07+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-11/ec654864-c7f2-40cc-9e5e-76c017e0b1fd/born-in-australia_tiktok.mp4"
   },
   {
     "slug": "born-in-germany",
