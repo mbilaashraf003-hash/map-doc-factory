@@ -4068,7 +4068,7 @@
   },
   {
     "slug": "born-in-qatar",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Qatar",
     "region_label": "Middle East",
     "lon": 51.18,
@@ -4237,7 +4237,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-12T15:55:03+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-12/7d001886-cbf7-4685-85f0-0a6a9292ec45/born-in-qatar_tiktok.mp4"
   },
   {
     "slug": "born-in-ethiopia",
