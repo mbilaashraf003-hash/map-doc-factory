@@ -3905,7 +3905,7 @@
   },
   {
     "slug": "born-in-china",
-    "status": "pending",
+    "status": "posted",
     "country_label": "China",
     "region_label": "East Asia",
     "lon": 104.1,
@@ -4062,7 +4062,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-12T06:57:53+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-12/9580781c-ef8b-43bf-b12e-b12c318c0ebb/born-in-china_tiktok.mp4"
   },
   {
     "slug": "born-in-qatar",
