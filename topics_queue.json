@@ -4243,7 +4243,7 @@
   },
   {
     "slug": "born-in-ethiopia",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Ethiopia",
     "region_label": "East Africa",
     "lon": 40.48,
@@ -4400,7 +4400,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-12T22:55:21+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-12/649078ad-3fff-4476-a449-881c02e69aeb/born-in-ethiopia_tiktok.mp4"
   },
   {
     "slug": "born-in-greenland",
