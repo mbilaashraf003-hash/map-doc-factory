@@ -4406,7 +4406,7 @@
   },
   {
     "slug": "born-in-greenland",
-    "status": "pending",
+    "status": "posted",
     "country_label": "Greenland",
     "region_label": "Arctic",
     "lon": -42.6,
@@ -4577,7 +4577,9 @@
           "spin again"
         ]
       }
-    ]
+    ],
+    "posted_at": "2026-12-13T06:53:28+00:00",
+    "last_video_url": "https://d.tmpfile.link/public/2026-12-13/02482f4c-3f4d-4f12-b201-44db24a064ad/born-in-greenland_tiktok.mp4"
   },
   {
     "slug": "born-in-mongolia",
